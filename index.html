@@ -1666,7 +1666,7 @@ const SKMAX=9999,SKG=1.15,SKK=2.5;
 const skL=s=>S.sl[s.id]||1;
 const oilCost=s=>Math.round(s.o*(1+.04*(skL(s)-1)));
 const oilMax=()=>(50+.6*S.best)*(1+.1*R('lWell'));
-const oilRegen=()=>(.5+.012*S.best)*(1+.1*R('lDrip'));
+const oilRegen=()=>(.1+.0024*S.best)*(1+.1*R('lDrip'));
 const SKD=id=>SKILLS.find(x=>x.id===id);
 const spw=s=>skPow()*Math.pow(SKG,skL(s)-1);
 const skCost=(s,L)=>GOLD(s.u+SKK*(L-1))*30*Math.max(.6,1-hs('costS'));
