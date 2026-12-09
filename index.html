@@ -852,7 +852,7 @@ const HP=s=>15*(s<=60?Math.pow(1.32,s-1):Math.pow(1.32,59)*Math.pow(1.45,s-60));
 const GOLD=s=>HP(s)*0.022+0.4;
 const MPW=[[500,5],[300,4],[150,3],[50,2]];const mpw=st=>{for(const m of MPW)if(st>=m[0])return m[1];return 1};const KN=st=>{const b=Math.min(50,10+Math.floor(Math.max(0,st-50)/25));if(!S||!S.tree||!S.tree.l)return b;return Math.max(3,Math.round(b*(1-R('wRoot')/100)*(R('wPath')?.5:1)))};
 const BOSS_HP=7,BOSS_GOLD=6;
-const wTap=L=>L*Math.pow(2,Math.floor(L/25));
+const wTap=L=>2*L*Math.pow(2.5,Math.floor(L/25));
 const wCost=L=>8*Math.pow(1.075,L-1)*(1-hv('purse'));
 const MS=[10,25,50,75,100,150,200,250,300,400,500,600,800,1000,1250,1500,2000,2500,3000,3500,4000,5000,6000,8000];
 const ms=L=>{let m=1;for(const t of MS){if(L>=t)m*=3;else break}return m};
@@ -1621,7 +1621,7 @@ const eggOdds=t=>{const e=EGI[t],tot=e.w.reduce((a,b)=>a+b);return e.w.map((w,k)
 const freeNest=()=>nests().findIndex((x,i)=>!x&&S.best>=NESTU[i]);
 function nestPut(t){const k=freeNest();if(k<0){toast('All open nests are busy');return}if(!eggs()[t])return;eggs()[t]--;{const du=EGI[t].min*6e4*Math.max(.4,1-hs('hatch'))*(res('w',2)?.8:1);nests()[k]={t,end:Date.now()+du,dur:du}};sfx('skill');dirty=true;save()}
 const nestLeft=k=>{const n=nests()[k];return n?Math.max(0,n.end-Date.now()):0};
-const crackCost=k=>Math.max(1,Math.ceil(nestLeft(k)/12e4));
+const crackCost=k=>Math.max(10,Math.ceil(nestLeft(k)/6e3));
 function hatch(k,pay,quiet){const N=nests(),n=N[k];if(!n)return;if(nestLeft(k)>0){if(!pay)return;const c=crackCost(k);if(S.gems<c){toast('Not enough Starglass');return}S.gems-=c}
  N[k]=null;const id=!S.st.hatch&&!S.own.marrow&&n.t==='wild'?'marrow':eggPick(n.t),i=CI[id],nw=findComp(id);let sh=0;if(!nw){sh=5*(1+Math.floor(CR[i]/2));cx(id).sh+=sh}
  S.st.hatch=(S.st.hatch||0)+1;dirty=true;save();
@@ -1691,7 +1691,7 @@ const cDps=i=>COMPS[i].b*S.cl[i]*ms(S.cl[i])*starMul(i)*bondMul(i);
 function dps(ee,boss){let s=0;for(const id of activeForm()){const i=CI[id];s+=cDps(i)*elMod(COMPS[i].el,ee)*hm(ELH[COMPS[i].el])*gm('el_'+COMPS[i].el)}return s*bond().m*compMul()*glob()*(boss?bossMul():hm('hunt')*hx('norm')*gm('huntD'))}
 const dpsN=()=>dps(null,false);
 const tapBase=()=>wTap(S.wl)*(1+.08*trk('tap'))*(res('f',0)?1.5:1)*(res('f',3)?3:1)*hm('crown')*hm('cloak')*hm('knuck')*hx('tap')*(1+(.04+hv('tome'))*mRank())*(B.still>0?1+spw(SKD('still'))*hm('bowl'):1)*(sty('fist')?1.5:sty('kin')?.8:1)*(sty('gild')?.9:1)*RX('fRoot')*gMul('w')*glob()*(1+.01*B.oh);
-const tapDmg=boss=>(tapBase()+dpsN()*.01*R('fHands'))*(boss?bossMul():hm('hunt')*hx('norm')*gm('huntD'));
+const tapDmg=boss=>(tapBase()+dpsN()*(.05+.01*R('fHands')))*(boss?bossMul():hm('hunt')*hx('norm')*gm('huntD'));
 const critCh=()=>.03+gs('critC')/100+.01*trk('crit')+hv('whet')+.02*R('fCrit')+.01*Math.floor(mRank()/10);
 const glintMul=()=>4*(1+.15*trk('glint'))*(res('f',2)?2:1)*hm('prism')*hx('glint')*(B.frenzy>0?1+.5*spw(SKD('frenzy')):1)*RX('fSear')*gX('w',0);
 const skPow=()=>(1+.1*trk('skill'))*RX('lPow')*(res('l',2)?1.5:1)*hm('sunst')*hx('skill')*gX('c',1);
@@ -2242,7 +2242,7 @@ function renderPanel(){
   reg('wl',el=>setText(el,'Lv '+S.wl));
   reg('wtap',el=>setText(el,fmt(tapDmg(false))));
   reg('wcrit',el=>setText(el,pct(critCh())));
-  reg('wnext',el=>{const b=wB(),ms2=Math.floor((S.wl+b.n)/25)>Math.floor(S.wl/25);setText(el,`Base tap ${fmt(wTap(S.wl))} → ${fmt(wTap(S.wl+b.n))}${ms2?'  ×2 milestone!':''}`)});
+  reg('wnext',el=>{const b=wB(),ms2=Math.floor((S.wl+b.n)/25)>Math.floor(S.wl/25);setText(el,`Base tap ${fmt(wTap(S.wl))} → ${fmt(wTap(S.wl+b.n))}${ms2?'  ×2.5 milestone!':''}`)});
   reg('wxp',el=>{el.style.width=pct((S.wl%25)/25)});
   reg('wxpt',el=>setText(el,`${25-S.wl%25} levels to ×2 damage`));
   regBuy('bw',wB);
@@ -2529,7 +2529,7 @@ function renderPanel(){
   h+=`<div class="card"><p>First playable build. Balance numbers are guesses. Gear, dungeons, guilds, seasons and the second prestige are planned next.</p></div>`;
   P.innerHTML=h;
   reg('acN',el=>setText(el,CLD.u?(CLD.name||'Signed in'):'Playing offline'));reg('acS',el=>setText(el,CLD.u?(CLD.u.email||'')+' · saved online':'Progress stays on this device'));reg('acB',el=>setText(el,CLD.u?'Sign out':'Sign in'));
-  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Flame tree tap bonus','×'+RX('fRoot').toFixed(2)],['Heirloom damage','×'+fmt(hDmg())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Bond','×'+bond().m.toFixed(2)],['Boss multiplier','×'+bossMul().toFixed(2)],['Gold multiplier','×'+goldMul().toFixed(2)],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit','×'+glintMul().toFixed(1)],['Boss timer',bossTime()+' s']];
+  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN()*.05)],['Flame tree tap bonus','×'+RX('fRoot').toFixed(2)],['Heirloom damage','×'+fmt(hDmg())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Bond','×'+bond().m.toFixed(2)],['Boss multiplier','×'+bossMul().toFixed(2)],['Gold multiplier','×'+goldMul().toFixed(2)],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit','×'+glintMul().toFixed(1)],['Boss timer',bossTime()+' s']];
    const v=rows.map(r=>r.join('|')).join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
   reg('stt',el=>{const s=S.st,rows=[['Best stage',S.best],['Taps',fmt(s.taps)],['Glints hit',fmt(s.glints)],['Enemies defeated',fmt(s.kills)],['Bosses defeated',fmt(s.bosses)],['Flares',fmt(s.flares)],['Golden moths',fmt(s.moths)],['Time played',Math.floor(s.time/60)+' min']];
    const v=rows.join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
