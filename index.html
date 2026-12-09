@@ -2219,7 +2219,7 @@ const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
 const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy);if(S.cl[i]+b.n>cap){let c=0;for(let L=S.cl[i];L<cap;L++)c+=compCost(i,L);return{n:cap-S.cl[i],cost:c,short:S.gold<c}}return b};
 
 function renderPanel(){
- UP=[];const P=$('#panel');let h='';{const k=tab+gView+qView+treeTab;if(P._t!==k){P._t=k;P.scrollTop=0}}
+ UP=[];const P=$('#panel');let h='';{const k=tab+gView+qView+treeTab+cView+(tab==='comp'&&cDet?'|det:'+cDet:'');if(P._t!==k){P._s=P._s||{};const was=P._t||'';P._s[was]=P.scrollTop;const back=was.includes('|det:')&&!k.includes('|det:');P._t=k;P._back=back?(P._s[k]||0):0;P.scrollTop=0;if(P._back)requestAnimationFrame(()=>{P.scrollTop=P._back})}}
  if(tab==='warden'){
   h+=`<div class="row" style="margin-bottom:10px"><span class="sub">Buy amount</span>${buyMode()}</div>`;
   h+=`<div class="card hero"><div class="row"><div class="who"><div class="pw">${WPOR}<i class="lv g" id="wl"></i></div><div><h3>Lantern Warden</h3><div class="stats"><span class="st" title="Tap damage">${IC.sword}<b id="wtap"></b></span><span class="st" title="Crit chance">${IC.crit}<b id="wcrit"></b></span></div><p class="nx" id="wnext"></p></div></div>${buyBtn('bw','')}</div><div class="xp"><i id="wxp"></i><span id="wxpt"></span></div></div>`;
