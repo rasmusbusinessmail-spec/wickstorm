@@ -717,7 +717,7 @@ td{color:var(--inkm)}
 .lbl{list-style:none;margin:0;padding:0}
 .lbl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed #cdb48a;font:500 15px 'Nunito',sans-serif;color:var(--ink)}
 .lbl li:last-child{border-bottom:0}
-.lbl li.me{background:#fff1c4;border-radius:8px}
+.lbl li.lbm{background:#fff1c4;border-radius:8px}
 .lbl .rk{font:600 16px 'Fredoka',sans-serif;text-align:center;color:var(--inkm)}
 .lbl .rk i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;color:#fff;text-shadow:var(--ol);border:2px solid #3a2414}
 .lbl .lbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -2497,7 +2497,7 @@ function renderPanel(){
   else{const me=L.find(r=>r.me);
    if(CLD.u)h+=`<div class="card lbme"><div><p class="sub" style="margin:0">Your rank</p><div class="lbbig">${me?'#'+me.rank:'–'}</div></div><div style="margin-left:auto;text-align:right"><p class="sub" style="margin:0">${LB.k==='week'?'Best this week':'Best stage'}</p><div class="lbbig">${me?me.stage:'–'}</div></div></div>`;
    if(!L.length)h+=`<div class="card"><p>No Wardens ranked yet. Be the first!</p></div>`;
-   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${esc(r.name)}</span><span class="sg">Stage ${r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="me"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">Stage ${me.stage}</span></li>`:''}</ol></div>`}
+   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${esc(r.name)}</span><span class="sg">Stage ${r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">Stage ${me.stage}</span></li>`:''}</ol></div>`}
   P.innerHTML=h;
  }
  if(tab==='more'){
