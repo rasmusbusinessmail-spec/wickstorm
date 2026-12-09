@@ -723,6 +723,20 @@ td{color:var(--inkm)}
 .lbl .lbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .lbl .sg{font:600 15px 'Fredoka',sans-serif;white-space:nowrap}
 .lbbig{font:600 30px 'Fredoka',sans-serif;color:var(--ink);line-height:1}
+
+.tmb{display:flex;gap:6px}
+#mcard:has(.swp) .mbtn{display:grid;grid-template-columns:1fr;gap:8px}
+#mcard .swb{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:6px 10px}
+#mcard .swb .por{width:40px;height:40px;flex:none}
+#mcard .swb span{display:flex;flex-direction:column;line-height:1.15}
+#mcard .swb small{font:500 12px 'Nunito',sans-serif;color:var(--inkm)}.tmb .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.tmed{box-shadow:inset 0 0 0 2px #fbf1da,0 0 0 3px #e08a1e,0 3px 0 rgba(0,0,0,.4)!important}
+.tmhint{margin:6px 0 0;font:500 13px 'Nunito',sans-serif;color:var(--inkm)}
+.slot.ed{position:relative;animation:tmwig .9s ease-in-out infinite}
+.slot .rmx{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#c8361f;color:#fff;border:2px solid #3a1208;font:600 12px/18px 'Fredoka',sans-serif;font-style:normal;text-align:center}
+.tog.rmv{background:#f6d6cc;border-color:#a8321c;color:#7a1e0e}
+@keyframes tmwig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.slot.ed{animation:none}}
 /* ---------- title / login screen ---------- */
 #title{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;pointer-events:none;max-width:560px;margin:0 auto}
 #title[hidden]{display:none}
@@ -1287,6 +1301,9 @@ function collectStack(quiet){const fs=lootFx.filter(f=>f.it.k==='gear'&&f.age>=.
  lootFx=lootFx.filter(f=>!fs.includes(f));save();dirty=true;gDirty=1;
  if(quiet){toast(`Picked up ${fs.length} gear pieces`);return}
  sfx('flare');showPulls({title:`Loot pile ×${fs.length}`,sub:()=>sold?`Bag full: ${sold} sold`:'All added to your bag',cost:0,count:cards.length,noAgain:1,again:()=>{},msg:b=>b>=5?'A legendary glow!':b>=3?'The pile blazes!':'You open the pile...'},cards)}
+function teamSwap(id,f){const nc=COMPS[CI[id]];
+ modal(`<h2 class="swp">Team is full</h2><p>Choose who ${esc(nc.n)} replaces. The one you pick moves to the bench and keeps all levels.</p>`,
+  f.map(x=>[`${portrait(x)}<span>${esc(COMPS[CI[x]].n)}<small>Lv ${S.cl[CI[x]]} · tap to swap out</small></span>`,'ghost swb',()=>{S.form=S.form.map(y=>y===x?id:y);dirty=true;save();toast(`${nc.n} joined, ${COMPS[CI[x]].n} is resting`)}]).concat([['Cancel','',null]]))}
 let lxBusy=0,lxT=[];
 function showLoot(it,o){const X=$('#lootx');lxT.forEach(clearTimeout);lxT=[];const r=lootR(it),c=RAR[r].c,egg=it.k==='egg';
  let info='',btns='';
@@ -1629,7 +1646,7 @@ function kSummon(count){const cost=count===11?500:1500;if(S.gems<cost){toast('No
  dirty=true;save();
  showPulls({title:`Kindred Shrine ×${count}`,sub:()=>`Shards go straight to each companion · ${fmt(S.gems)} Starglass left`,cost,count,again:()=>kSummon(count)},
   out.map(([i,n])=>({r:CR[i],front:`${portrait(COMPS[i].id)}<span class="gs n">+${n}</span>`,nw:false,label:COMPS[i].n.split(' ').pop(),name:`${COMPS[i].n} +${n} shards`})))}
-let cView='team',cDet=null;
+let cView='team',cDet=null,teamEd=false,teamSnap=null;
 let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:null};
 
 /* ---------- state ---------- */
@@ -2289,9 +2306,9 @@ function renderPanel(){
   nests().forEach((n,k)=>{if(!n)return;reg('nt'+k,el=>{const m=nestLeft(k);if(m<=0){setText(el,'Ready to hatch!');if(!n._d){n._d=1;dirty=true}return}const hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;setText(el,hh?`${hh} h ${mm} min`:`${mm}:${String(ss).padStart(2,'0')}`)});reg('nc'+k,el=>setText(el,String(crackCost(k))))});
  }else if(tab==='comp'){
   const bd=bond(),ne=nextBossEl(),adv=advM().toFixed(1);
-  h+=`<div class="card"><div class="row"><h3>Your team</h3><span class="tag">${activeForm().length}/${slots()}</span></div><div class="form">`;
+  h+=`<div class="card ${teamEd?'tmed':''}"><div class="row"><h3>Your team <span class="tag">${activeForm().length}/${slots()}</span></h3><div class="tmb">${teamEd?'<button class="btn ghost" id="tmCx">Cancel</button><button class="btn grn" id="tmOk">Done</button>':'<button class="btn ghost" id="tmEd">Edit team</button>'}</div></div>${teamEd?'<p class="tmhint">Tap a companion to remove them, or use Add / Remove below. Cancel puts your old team back.</p>':''}<div class="form">`;
   for(let i=0;i<6;i++){const id=S.form[i];if(i>=slots()){h+=`<div class="slot x">${IC.lock}<span>Sixth Light</span></div>`;continue}
-   if(id&&unlockedC(CI[id])){const c=COMPS[CI[id]];h+=`<button class="slot f" data-rm="${id}" title="Remove ${esc(c.n)}" aria-label="Remove ${esc(c.n)}">${portrait(id)}${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</button>`}else h+=`<div class="slot">Empty</div>`}
+   if(id&&unlockedC(CI[id])){const c=COMPS[CI[id]];h+=teamEd?`<button class="slot f ed" data-rm="${id}" aria-label="Remove ${esc(c.n)}"><i class="rmx">✕</i>${portrait(id)}${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</button>`:`<button class="slot f" data-cd="${id}" aria-label="${esc(c.n)} details">${portrait(id)}${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</button>`}else h+=`<div class="slot">Empty</div>`}
   h+=`</div><div class="boss"><span class="bshield" style="--e:${ELC[ne]}">${IC.shield}<b>Next boss: ${ELN[ne]}</b></span><span class="st good">${IC.up}<b>${ELN[BEATEN[ne]]} ×${adv}</b></span><span class="st bad">${IC.down}<b>${ELN[BEATS[ne]]} ×${penM().toFixed(2)}</b></span></div>`;
   h+=`<div class="bonds">${EL.map(k=>`<span class="bond ${bd.c[k]>=2?'on':''}" style="--e:${ELC[k]}">${ELN[k]} ${bd.c[k]||0}</span>`).join('')}<span class="sub2">2 of an element = +${25+10*R('kBond')}% team damage${bd.n?` · now ×${bd.m.toFixed(2)}`:''}</span></div></div>`;
   h+=`<div class="row" style="margin:6px 0 10px"><span class="st dark">${IC.paw}<b id="cdps"></b></span>${buyMode()}</div>`;
@@ -2299,7 +2316,7 @@ function renderPanel(){
    if(!unlockedC(i))return;
    const inF=S.form.slice(0,slots()).includes(c.id);
    h+=`<div class="card cc ${inF?'':'rest'}"><div class="row"><div class="who"><button class="pw pbtn" data-cd="${c.id}" aria-label="${esc(c.n)} details">${portrait(c.id)}<i class="lv g" id="cl${i}"></i></button><div><h3><button class="pbtn" data-cd="${c.id}" style="font:inherit;color:inherit">${esc(c.n)}</button> <span class="el" style="background:${ELC[c.el]}">${ELN[c.el]}</span></h3><p class="ti">${cStars(cx(c.id).st)} <span class="bondh">♥ ${bondLv(c.id)}</span> ${isAway(c.id)?'<span class="away">Away</span>':''} ${cx(c.id).st<5&&cx(c.id).sh>=STAR_NEED[cx(c.id).st]?'<span class="away" style="background:#9a62f0">Can ascend</span>':''}</p><div class="stats"><span class="st">${IC.paw}<b id="cv${i}"></b></span><span class="st"><b id="cap${i}"></b></span></div><p class="nx" id="cd${i}"></p></div></div>
-    <div class="acts">${buyBtn('bc'+i,'')}<button class="tog ${inF?'on':''}" data-tog="${c.id}">${isAway(c.id)?'Away':inF?'✓ In team':'+ Add to team'}</button></div></div></div>`;
+    <div class="acts">${buyBtn('bc'+i,'')}${isAway(c.id)?'<span class="tog">Away</span>':inF?(teamEd?`<button class="tog rmv" data-tog="${c.id}">Remove</button>`:'<span class="tog on">✓ In team</span>'):`<button class="tog" data-tog="${c.id}">+ Add to team</button>`}</div></div></div>`;
   });
   {const nf=COMPS.filter((c,i)=>!unlockedC(i));if(nf.length)h+=`<div class="ttl">Not found yet · ${COMPS.length-nf.length}/${COMPS.length}</div><div class="card"><div class="unf">${nf.map(c=>`<div class="uf"><div class="por" style="--e:${ELC[c.el]};filter:brightness(.25) saturate(0)">${portrait(c.id).replace(/^<div class="por"[^>]*>|<\/div>$/g,'')}</div><div><b>??? <span class="el" style="background:${ELC[c.el]}">${ELN[c.el]}</span> <span class="rn2" style="color:${RAR[CR[CI[c.id]]].c}">${RAR[CR[CI[c.id]]].n}</span></b><small>${srcTxt(c.id)}</small></div></div>`).join('')}</div></div>`}
   P.innerHTML=h;
@@ -2556,9 +2573,13 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.tog&&isAway(t.dataset.tog)){toast(`${COMPS[CI[t.dataset.tog]].n} is on an expedition`);return}
  if(t.dataset.tog){const id=t.dataset.tog,f=S.form.slice(0,slots()).filter(x=>unlockedC(CI[x]));
   if(f.includes(id))S.form=S.form.filter(x=>x!==id);
-  else{if(f.length>=slots()){toast('Formation is full. Remove someone first.');return}S.form=[...f,id,...S.form.filter(x=>!f.includes(x)&&x!==id)]}
+  else{if(f.length>=slots()){if(teamEd){toast('Team is full. Remove someone first.');return}teamSwap(id,f);return}S.form=[...f,id,...S.form.filter(x=>!f.includes(x)&&x!==id)];if(!teamEd)toast(`${COMPS[CI[id]].n} joined the team`)}
   dirty=true;return}
- if(t.dataset.rm){S.form=S.form.filter(x=>x!==t.dataset.rm);dirty=true;return}
+ if(t.dataset.rm){if(!teamEd)return;S.form=S.form.filter(x=>x!==t.dataset.rm);dirty=true;return}
+ if(t.id==='tmEd'){teamEd=true;teamSnap=S.form.slice();dirty=true;return}
+ if(t.id==='tmCx'){if(teamSnap)S.form=teamSnap;teamEd=false;teamSnap=null;dirty=true;toast('Changes cancelled');return}
+ if(t.id==='tmOk'){const done=()=>{teamEd=false;teamSnap=null;dirty=true;save();toast('Team saved')};
+  if(!activeForm().length){modal('<h2>Leave your team empty?</h2><p>Companions only fight while they are in your team. With an empty team you deal tap damage only.</p>',[['Keep editing','ghost',null],['Save anyway','danger',done]]);return}done();return}
  if(t.dataset.load){S.tree.a=+t.dataset.load;dirty=true;buildSkills();return}
  if(t.dataset.tt){treeTab=t.dataset.tt;dirty=true;return}
  if(t.dataset.reset){const L=S.tree.l[S.tree.a];TREES.find(x=>x.id===t.dataset.reset).nodes.forEach(n=>delete L[n.id]);dirty=true;return}
