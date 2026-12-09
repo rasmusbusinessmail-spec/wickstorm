@@ -2358,6 +2358,7 @@ function renderPanel(){
   reg('tdBuy',el=>{const st=nodeState(sn);setText(el.firstChild,st.r?'Level up':'Learn');setText(document.getElementById('tdCost'),st.full?'Maxed':st.lock?'Locked':`${st.c} point${st.c>1?'s':''}`);el.disabled=!st.can;el.classList.toggle('can',!!st.can)});
  }
  if(tab==='gear'){
+  for(const p of S.inv)if(p.nw&&!p.sn){p.sn=1;dirty=true}
   h+=`<div class="wallet stk"><span>${GEMI}<b id="gwG"></b></span><span>${FSI}<b id="gwF"></b></span></div>`;
   h+=`<div class="seg gseg">${[['eq','Equip'],['sets','Sets'],['craft','Craft']].map(([k,n])=>`<button data-gv="${k}" class="${gView===k?'on':''}">${n}${k==='bag'&&S.inv.some(p=>p.nw)?' •':''}</button>`).join('')}</div>`;
   if(gView==='sum')gView='eq';if(false){
@@ -2712,7 +2713,7 @@ function tick(){
  // tab dots
  const canC=COMPS.some((c,i)=>unlockedC(i)&&S.gold>=compCost(i,S.cl[i]));
  const dots={warden:S.gold>=wCost(S.wl)||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold>=skCost(sk,skL(sk))),comp:canC||expReady()>0||nestReady()>0||!!pondReady()||COMPS.some((c,i)=>unlockedC(i)&&cx(c.id).st<5&&cx(c.id).sh>=STAR_NEED[cx(c.id).st]),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb>=discCost())};
- const gearDot=S.inv.some(p=>p.nw);dots.gear=gearDot;
+ const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;
  S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
  {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+aReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
