@@ -1668,7 +1668,7 @@ const goldMul=()=>(1+.15*trk('gold'))*(res('g',0)?1.5:1)*(res('g',3)?3:1)*gX('w'
 const bossTime=()=>30+2*trk('timer')+2*R('gFuse')+hv('glass');
 const cdOf=s=>s.cd*(1-gs('cdR')/100)*(1-hv('taper'))*(1-.05*Math.min(10,Math.floor((skL(s)-1)/10)))*(sty('ward')?.85:1)*(1-.02*R('lRoot'))*Math.max(.5,1-.03*trk('cd'));
 const durOf=s=>s.dur*gm('durS')*hm('lwick')*(sty('ward')?1.3:1)*(1+.1*R('lBurn'));
-const compCost=(i,L)=>COMPS[i].c*(1+3*Math.min(1,Math.max(0,L-1)/30))*Math.pow(1.095,L)*(1-.03*R('kThrift'))*(1-hv('purse'));
+const compCost=(i,L)=>COMPS[i].c*(1+Math.min(1,Math.max(0,L-1)/100))*Math.pow(1.08,Math.min(L,100))*Math.pow(1.095,Math.max(0,L-100))*(1-.03*R('kThrift'))*(1-hv('purse'));
 const offMul=()=>gm('goldO')*RX('gIdle')*(res('g',2)?1.5:1)*(1+.25*hv('quilt'))*(1+hs('offl'))*(res('w',0)?1.5:1);
 const nextBossEl=()=>EL[(S.stage*7+3)%4];
 
