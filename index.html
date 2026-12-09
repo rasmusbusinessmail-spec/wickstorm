@@ -2711,13 +2711,12 @@ function tick(){
  for(const s of SKILLS){const c=document.getElementById('skc-'+s.id);if(!c)continue;const cd=SK[s.id],act=s.id!=='sun'&&B[s.id==='gold'?'gh':s.id]>0;
   setText(c,SKSH[s.id]);setText(document.getElementById('skt-'+s.id),act?Math.ceil(B[s.id==='gold'?'gh':s.id])+'s':cd>0?Math.ceil(cd)+'s':'');c.parentNode.style.setProperty('--c',(cd>0?cd/cdOf(s)*360:0)+'deg');c.parentNode.classList.toggle('on',act)}
  // tab dots
- const canC=COMPS.some((c,i)=>unlockedC(i)&&S.gold>=compCost(i,S.cl[i]));
- const dots={warden:S.gold>=wCost(S.wl)||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold>=skCost(sk,skL(sk))),comp:canC||expReady()>0||nestReady()>0||!!pondReady()||COMPS.some((c,i)=>unlockedC(i)&&cx(c.id).st<5&&cx(c.id).sh>=STAR_NEED[cx(c.id).st]),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb>=discCost())};
+ const dots={warden:S.gold>=wCost(S.wl)||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold>=skCost(sk,skL(sk))),comp:nestReady()>0||!!pondReady(),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb>=discCost())};
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;
  S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
  {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+aReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
- const cnt={gear:'!',warden:'!',comp:String(COMPS.filter((c,i)=>unlockedC(i)&&S.gold>=compCost(i,S.cl[i])).length||'!'),tree:String(ptsFree()),rek:'!'};
+ const cnt={gear:'!',warden:'!',comp:String(nestReady()+(pondReady()?1:0)),tree:String(ptsFree()),rek:'!'};
  for(const k in dots){const d=document.getElementById('dot-'+k);if(d){d.hidden=!dots[k]||(open&&tab===k);setText(d,cnt[k])}}
  for(const f of UP)f();
 }
