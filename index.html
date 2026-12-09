@@ -710,6 +710,19 @@ td{color:var(--inkm)}
 .card p{line-height:1.45}
 .card .row{gap:12px}
 
+
+.hb.lbb{top:178px;width:58px;height:62px;background:linear-gradient(#e0a54a,#a8681f)}
+.hb.lbb small{font:500 10px 'Fredoka',sans-serif}
+.lbme{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff3cf,#f5dc9c)!important}
+.lbl{list-style:none;margin:0;padding:0}
+.lbl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed #cdb48a;font:500 15px 'Nunito',sans-serif;color:var(--ink)}
+.lbl li:last-child{border-bottom:0}
+.lbl li.me{background:#fff1c4;border-radius:8px}
+.lbl .rk{font:600 16px 'Fredoka',sans-serif;text-align:center;color:var(--inkm)}
+.lbl .rk i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;color:#fff;text-shadow:var(--ol);border:2px solid #3a2414}
+.lbl .lbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lbl .sg{font:600 15px 'Fredoka',sans-serif;white-space:nowrap}
+.lbbig{font:600 30px 'Fredoka',sans-serif;color:var(--ink);line-height:1}
 /* ---------- title / login screen ---------- */
 #title{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;pointer-events:none;max-width:560px;margin:0 auto}
 #title[hidden]{display:none}
@@ -773,6 +786,7 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
   <div id="combo" hidden><b id="cbN"></b><span id="cbM"></span></div>
   <button class="hb" id="qBtn" style="left:8px" aria-label="Daily quests"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H7a2 2 0 0 1-2-2V4z" fill="#fff4d6"/><path d="M5 18a3 3 0 0 0 3 3" fill="none"/></g><g stroke="#8a5a32" stroke-width="1.6" stroke-linecap="round"><path d="M9 8h7M9 12h7M9 16h4"/></g><path d="M16 15l1.5 1.5L21 13" stroke="#4fae44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Quests<i class="badge" id="qDot" hidden></i></button>
   <button class="hb chest" id="cBtn" style="left:8px" aria-label="Free chest"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="10" width="19" height="11" rx="1.5" fill="#a5672f"/><path d="M2.5 10c0-5 3-6.5 9.5-6.5s9.5 1.5 9.5 6.5z" fill="#c98a4a"/><path d="M2.5 10h19" /><rect x="10" y="8.5" width="4" height="5.5" rx="1" fill="#ffcf4a"/></g><path d="M5 6l1-2M19 6l-1-2M12 3V1" stroke="#ffe08a" stroke-width="1.6" stroke-linecap="round"/></svg><small id="cT">Open!</small></button>
+  <button class="hb lbb" id="lbBtn" style="right:8px" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcf4a"/><path d="M7 5H3.5c0 3 1.5 5 4 5M17 5h3.5c0 3-1.5 5-4 5" fill="none"/><path d="M10 13h4l.6 4h-5.2z" fill="#e0a020"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a5672f"/></g><path d="M10 5.5l1 2" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round"/></svg><small>Ranks</small></button>
   <button class="hb" id="mBtn" style="right:8px" aria-label="Mailbox"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff4d6"/><path d="M2.5 6.5L12 13l9.5-6.5" fill="none"/></g><circle cx="12" cy="13" r="2.6" fill="#e0503f" stroke="#3a2414" stroke-width="1"/></svg>Mail<i class="badge" id="mDot" hidden></i></button>
  </section>
  <section id="dock">
@@ -1623,7 +1637,7 @@ function fresh(){return{v:1,gold:0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMP
  tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1},emb:0,embTot:0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,rek:0,farm:false,flare:0,run:0,peak:0,fails:0,farmKills:0,
  st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',
  mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it on Kin Crates or the Kindred Shrine in Team.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{}}}
-let S=fresh();let ATT=true;try{if(sessionStorage.getItem('ws-go'))ATT=false}catch(e){}if(location.hash==='#play')ATT=false;const CLD={d:0,u:null,name:''};let sb=null,ttMode='in',ttBusy=0,ATTI=[];
+let S=fresh();let ATT=true;try{if(sessionStorage.getItem('ws-go'))ATT=false}catch(e){}if(location.hash==='#play')ATT=false;const CLD={d:0,u:null,name:''};const LB={k:'all',all:null,week:null,err:'',at:0};let sb=null,ttMode='in',ttBusy=0,ATTI=[];
 const B={fury:0,after:0,gh:0,rain:0,storm:0,frenzy:0,still:0,oh:0,ohT:0,rainAcc:0,hotAcc:0};
 const SK={sun:0,rain:0,gold:0,storm:0,frenzy:0,still:0};
 const SKMAX=9999,SKG=1.15,SKK=2.5;
@@ -2152,7 +2166,7 @@ const treeSel={f:'fRoot',l:'lRoot',k:'kRoot',g:'gRoot'};
 let tab='warden',treeTab='f',UP=[];
 const TABS=[['warden','Warden','Hero'],['comp','Companions','Team'],['gear','Gear','Gear'],['tree','Skill trees','Skills'],['rek','Rekindle','Rekindle'],['shop','Shop','Shop']];
 const phone=()=>true;let open=false;
-function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
+function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
 const TABC={warden:'#d98e1f',comp:'#2f9e8f',gear:'#3a7fc4',tree:'#7457c9',rek:'#d4472f',shop:'#2f8fd0',more:'#56698f'};
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2162,6 +2176,7 @@ $('#sheetX').onclick=()=>{open=false;buildTabs()};
 $('#meBtn').onclick=()=>{open=!(open&&tab==='warden');tab='warden';dirty=true;buildTabs()};
 $('#qBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='q');tab='quest';qView='q';dirty=true;buildTabs()};
 $('#cBtn').onclick=()=>{audioInit();chestOpen()};
+$('#lbBtn').onclick=()=>{open=!(open&&tab==='lb');tab='lb';dirty=true;buildTabs();if(open)lbLoad()};
 $('#mBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='m');tab='quest';qView='m';dirty=true;buildTabs()};
 $('#menuBtn').onclick=()=>{open=!(open&&tab==='more');tab='more';dirty=true;buildTabs()};
 $('#autoBtn').onclick=()=>{if(!R('lAuto')){toast('Learn Clockwork Wick in the Lantern skill tree to unlock AUTO');return}S.set.autoSk=!S.set.autoSk};
@@ -2472,6 +2487,19 @@ function renderPanel(){
   if(rView==='a'&&$('#hAtt'))reg('hAtt',el=>{const c=attCost();setText($('#hAttC'),fmt(c)+' Embers');el.disabled=S.emb<c;el.classList.toggle('can',S.emb>=c)});
   if(rView==='b')for(const x of HEIR)if(S.hb[x.id])reg('hr-'+x.id,el=>{el.disabled=S.emb<discCost();el.classList.toggle('can',S.emb>=discCost())});
  }
+ if(tab==='lb'){
+  h+=`<div class="seg gseg"><button data-lbk="all" class="${LB.k==='all'?'on':''}">All time</button><button data-lbk="week" class="${LB.k==='week'?'on':''}">This week</button></div>`;
+  h+=hw('Leaderboard',`All time ranks Wardens by their best stage ever. This week ranks the highest stage reached since Monday (UTC), so a fresh Rekindle run can still climb. Ranks update about every 30 seconds while you play signed in.`);
+  const L=LB[LB.k];
+  if(!CLD.u)h+=`<div class="card"><h3>Join the leaderboard</h3><p>Sign in or create an account to get a rank and compete with other Wardens.</p><button class="btn grn" id="acB">Sign in</button></div>`;
+  if(LB.err)h+=`<div class="card"><p>${esc(LB.err)}</p><button class="btn ghost" id="lbR">Try again</button></div>`;
+  else if(!L)h+=`<div class="card"><p class="sub">Loading ranks…</p></div>`;
+  else{const me=L.find(r=>r.me);
+   if(CLD.u)h+=`<div class="card lbme"><div><p class="sub" style="margin:0">Your rank</p><div class="lbbig">${me?'#'+me.rank:'–'}</div></div><div style="margin-left:auto;text-align:right"><p class="sub" style="margin:0">${LB.k==='week'?'Best this week':'Best stage'}</p><div class="lbbig">${me?me.stage:'–'}</div></div></div>`;
+   if(!L.length)h+=`<div class="card"><p>No Wardens ranked yet. Be the first!</p></div>`;
+   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${esc(r.name)}</span><span class="sg">Stage ${r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="me"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">Stage ${me.stage}</span></li>`:''}</ol></div>`}
+  P.innerHTML=h;
+ }
  if(tab==='more'){
   h+=`<div class="ttl" style="margin-top:0">Account</div><div class="card"><div class="row"><div><b id="acN"></b><p class="sub" id="acS"></p></div><button class="btn ghost" id="acB"></button></div></div>`;
   h+=`<div class="ttl">Power breakdown</div><div class="card"><table id="pb"></table></div>`;
@@ -2584,6 +2612,8 @@ $('#panel').addEventListener('click',e=>{
  if(t.id==='imp'){$('#sbox').innerHTML=`<textarea id="icode" placeholder="Paste a save code"></textarea><button class="btn" id="iload" style="margin-top:6px">Load</button>`;return}
  if(t.id==='iload'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#icode').value.trim()))));load(o);toast('Save loaded');dirty=true;buildSkills()}catch(err){toast('That code did not work')}return}
  if(t.id==='acB'){acctBtn();return}
+ if(t.dataset.lbk){LB.k=t.dataset.lbk;dirty=true;lbLoad();return}
+ if(t.id==='lbR'){lbLoad();return}
  if(t.id==='wipe'){modal('<h2>Start over?</h2><p>This deletes all progress, including Embers and skill trees.</p>',[['Cancel','ghost',null],['Delete everything','',()=>{load(fresh());gDirty=1;GC={};gPick=null;save();en=null;respawn=.2;dirty=true;buildSkills()}]]);return}
 });
 function doBuy(t){
@@ -2742,6 +2772,8 @@ async function enterOnline(u){CLD.u=u;await sbName();
  try{if(use)localStorage.setItem(SAVE_KEY,JSON.stringify(use));else localStorage.removeItem(SAVE_KEY);localStorage.setItem('ws-owner',u.id)}catch(e){}
  if(use&&use!==cl){const r=await sb.from('saves').upsert({user_id:u.id,data:use,best:use.best|0});if(r.error)throw r.error}
  go()}
+async function lbLoad(){const c=sbGet();if(!c){LB.err="Leaderboards need the game's website. They can't load on this link.";dirty=true;return}
+ LB.err='';dirty=true;try{if(CLD.u){CLD.d=1;await cloudPush()}const {data,error}=await c.rpc('leaderboard',{kind:LB.k});if(error)throw error;LB[LB.k]=data||[];LB.at=Date.now()}catch(e){LB.err=niceErr(e).replace('Play offline for now.','Leaderboards need the game\'s website.')}dirty=true}
 async function cloudPush(){if(ATT||!CLD.u||!CLD.d||!sb)return;CLD.d=0;try{const r=await sb.from('saves').upsert({user_id:CLD.u.id,data:S,best:S.best|0});if(r.error)CLD.d=1}catch(e){CLD.d=1}}
 async function acctBtn(){if(CLD.u){await cloudPush();try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('ws-owner')}catch(e){}}
  try{sessionStorage.removeItem('ws-go')}catch(e){}history.replaceState?location.replace(location.href.split('#')[0]):location.reload();setTimeout(()=>location.reload(),200)}
