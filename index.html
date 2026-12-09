@@ -820,7 +820,7 @@ function fmt(n){
 const pct=x=>Math.round(x*100)+'%';
 
 /* ---------- balance ---------- */
-const HP=s=>15*Math.pow(1.45,s-1);
+const HP=s=>15*(s<=60?Math.pow(1.32,s-1):Math.pow(1.32,59)*Math.pow(1.45,s-60));
 const GOLD=s=>HP(s)*0.022+0.4;
 const MPW=[[500,5],[300,4],[150,3],[50,2]];const mpw=st=>{for(const m of MPW)if(st>=m[0])return m[1];return 1};const KN=st=>{const b=Math.min(50,10+Math.floor(Math.max(0,st-50)/25));if(!S||!S.tree||!S.tree.l)return b;return Math.max(3,Math.round(b*(1-R('wRoot')/100)*(R('wPath')?.5:1)))};
 const BOSS_HP=7,BOSS_GOLD=6;
