@@ -881,7 +881,8 @@ const BOSS_HP=7,BOSS_GOLD=6;
 const wTap=L=>2*L*Math.pow(2.5,Math.floor(L/25));
 const wCost=L=>8*Math.pow(1.075,L-1)*(1-hv('purse'));
 const MS=[10,25,50,75,100,150,200,250,300,400,500,600,800,1000,1250,1500,2000,2500,3000,3500,4000,5000,6000,8000];
-const ms=L=>{let m=1;for(const t of MS){if(L>=t)m*=3;else break}return m};
+// ×3 at level 10, then every 25 levels forever (sparser milestones made companions fall behind taps past stage ~120)
+const ms=L=>L<10?1:Math.pow(3,1+Math.floor(L/25));
 const embBase=st=>st<25?0:Math.floor(0.2*Math.pow(st-20,1.5)*Math.pow(1.06,st-25)+1);
 const embersFor=st=>{const b=embBase(st);return b?Math.floor(b*(1+((S&&S.h)?hv('ledger')+hs('emb'):0))):0};
 
@@ -917,7 +918,7 @@ const COMPS=[
 ];
 const SRC={pip:'start',marrow:'crate',sable:'crate',volta:'gRoot',cinder:'fRoot',rime:'crate',zephra:'lRoot',nox:'crate',thistle:'crate',bub:'pond',quill:'crate',flick:'pond',fen:'kRoot',bram:'crate',murk:'pond',koi:'pond',glim:'crate',sol:'kPack',tide:'pond',ash:'fWild',lumen:'lMulti',aurum:'gAge'};
 const TREEC={};for(const k in SRC)if(SRC[k]!=='start'&&SRC[k]!=='crate'&&SRC[k]!=='pond')TREEC[SRC[k]]=k;
-const CAPS=[500,1000,2000,3000,4000,Infinity];
+const CAPS=[1000,2000,4000,6000,8000,Infinity];
 const capOf=i=>CAPS[(S.cx&&S.cx[COMPS[i].id]?S.cx[COMPS[i].id].st:0)];
 const eggsFor=id=>EGGS.filter(e=>e.w[CR[CI[id]]]>0).map(e=>e.n).join(' or ');
 const srcTxt=id=>SRC[id]==='crate'?eggsFor(id):SRC[id]==='pond'?'Fishing at the Pond':SRC[id]==='start'?'Starter':`Skill tree: ${NODE[SRC[id]]?NODE[SRC[id]].n:''} (${TREES.find(t=>t.id===SRC[id][0]).n})`;
@@ -2776,7 +2777,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v48.1 2026-12-10';
+const GAME_V='v48.2 2026-12-10';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -2999,7 +3000,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
-window.WT={get CLD(){return CLD},NODE,lvCost,NFB,nfImg,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={get CLD(){return CLD},NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.cl[i]+=b.n}}};
 }
 </script>
