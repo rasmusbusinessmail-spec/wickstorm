@@ -758,6 +758,7 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
 .tt-seg button.on{background:#fff8e8;color:var(--ink);box-shadow:0 2px 0 #b9a27f}
 .tt-card label{display:block;font:600 13px 'Nunito',sans-serif;color:var(--inkm);margin:0 0 8px}
 .tt-card input{display:block;width:100%;margin-top:3px;font:500 16px 'Nunito',sans-serif;color:var(--ink);background:#fffaf0;border:2px solid #b9915f;border-radius:10px;padding:9px 11px;user-select:text;-webkit-user-select:text}
+#mcard textarea{display:block;width:100%;min-height:130px;margin-top:10px;font:500 16px 'Nunito',sans-serif;color:var(--ink);background:#fffaf0;border:2px solid #b9915f;border-radius:10px;padding:9px 11px;resize:vertical;user-select:text;-webkit-user-select:text}#mcard textarea:focus{outline:none;border-color:#e08a1e;box-shadow:0 0 0 3px rgba(255,170,60,.3)}#mcard .fbk{margin-top:8px;background:#e0c896;border-color:var(--edge)}#mcard .fbk button:not(.on){color:var(--inkm)}#mcard .fbk button{flex:1;padding:6px 4px;font-size:14px}.fbb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fbb .btn{flex:1 1 30%;min-width:96px}
 .tt-card input:focus{outline:none;border-color:#e08a1e;box-shadow:0 0 0 3px rgba(255,170,60,.3)}
 .tt-go{width:100%;min-height:50px!important;font-size:19px!important;margin-top:4px}
 .tt-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
@@ -2096,7 +2097,7 @@ function catchMoth(){
  else if(pick===1){B.fury=30*m;toast(`Golden moth: all damage ×3 for ${Math.round(30*m)} s`)}
  else{S.flare=1;toast('Golden moth: Flare meter full')}
 }
-document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.code==='Space'){e.preventDefault();const p=en?enPos():{x:0,y:0};tapAt(p.x,p.y,false)}if(e.key==='f'||e.key==='F')fireFlare();const i='123456'.indexOf(e.key);if(i>=0&&SKILLS[i])castSkill(SKILLS[i].id)});
+document.addEventListener('keydown',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();const p=en?enPos():{x:0,y:0};tapAt(p.x,p.y,false)}if(e.key==='f'||e.key==='F')fireFlare();const i='123456'.indexOf(e.key);if(i>=0&&SKILLS[i])castSkill(SKILLS[i].id)});
 $('#flareBtn').onclick=fireFlare;
 $('#fightBoss').onclick=()=>{S.farm=false;S.wave=10;en=null;respawn=.1};
 
@@ -2531,6 +2532,7 @@ function renderPanel(){
  }
  if(tab==='more'){
   h+=`<div class="ttl" style="margin-top:0">Account</div><div class="card"><div class="row"><div><b id="acN"></b><p class="sub" id="acS"></p></div><button class="btn ghost" id="acB"></button></div></div>`;
+  h+=`<div class="ttl">Feedback</div><div class="card"><p>Found a bug, or have an idea to make the game better? Tell us. Every message is read.</p><div class="fbb">${FBK.map(([k,n])=>`<button class="btn ghost" data-fb="${k}">${n}</button>`).join('')}</div></div>`;
   h+=`<div class="ttl">Power breakdown</div><div class="card"><table id="pb"></table></div>`;
   h+=`<div class="ttl">Settings</div><div class="card">
    ${[['snd','Sound'],['vib','Vibration on crits and bosses (phones that support it)'],['autoBoss','Retry a failed boss automatically'],['autoW','Auto-upgrade Warden (Apprentice)'],['autoC','Auto-upgrade companions (Quartermaster)'],['autoS','Auto-upgrade spells (Spellwright)'],['autoF','Auto-Flare (Steady Flame)'],['autoL','Auto-pick up loot (Magpie)'],['autoE','Auto-hatch eggs (Hatchkeeper)'],['autoSk','Auto-cast skills (needs Clockwork Wick)']].map(([k,n])=>`<div class="tg"><span>${n}</span><button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}" aria-label="${n}"></button></div>`).join('')}</div>`;
@@ -2645,6 +2647,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.id==='imp'){$('#sbox').innerHTML=`<textarea id="icode" placeholder="Paste a save code"></textarea><button class="btn" id="iload" style="margin-top:6px">Load</button>`;return}
  if(t.id==='iload'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#icode').value.trim()))));load(o);toast('Save loaded');dirty=true;buildSkills()}catch(err){toast('That code did not work')}return}
  if(t.id==='acB'){acctBtn();return}
+ if(t.dataset.fb){fbOpen(t.dataset.fb);return}
  if(t.dataset.lbk){LB.k=t.dataset.lbk;dirty=true;lbLoad();return}
  if(t.id==='lbR'){lbLoad();return}
  if(t.id==='wipe'){modal('<h2>Start over?</h2><p>This deletes all progress, including Embers and skill trees.</p>',[['Cancel','ghost',null],['Delete everything','',()=>{load(fresh());gDirty=1;GC={};gPick=null;save();en=null;respawn=.2;dirty=true;buildSkills()}]]);return}
@@ -2703,6 +2706,23 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
+const GAME_V='v42 2026-12-10';
+const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
+const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
+let fbBusy=false;
+function fbOpen(kind,text){kind=FBK.some(x=>x[0]===kind)?kind:'bug';
+ modal(`<h2>Feedback</h2><div class="seg fbk">${FBK.map(([k,n])=>`<button data-fbk="${k}" class="${k===kind?'on':''}">${n.replace('Report a bug','Bug')}</button>`).join('')}</div><textarea id="fbT" maxlength="2000" placeholder="${FBH[kind]}"></textarea><p class="sub" style="font-size:12px">Your stage, game version and device type are sent with it, so we can reproduce bugs.</p>`,[['Cancel','ghost',null],['Send','grn',()=>fbSend()]]);
+ const c=$('#mcard'),ta=$('#fbT');ta.value=text||'';c.dataset.fbk=kind;
+ c.querySelectorAll('[data-fbk]').forEach(b=>b.onclick=e=>{e.stopPropagation();c.dataset.fbk=b.dataset.fbk;c.querySelectorAll('[data-fbk]').forEach(x=>x.classList.toggle('on',x===b));ta.placeholder=FBH[b.dataset.fbk]});
+ setTimeout(()=>ta.focus(),50)}
+async function fbSend(){const kind=$('#mcard').dataset.fbk||'bug',msg=($('#fbT').value||'').trim();
+ if(msg.length<5){toast('Please write a bit more');fbOpen(kind,msg);return}
+ if(fbBusy)return;const c=sbGet();if(!c){toast('Feedback needs an internet connection. Play on the website to send it.');fbOpen(kind,msg);return}
+ fbBusy=true;toast('Sending…');
+ try{const {error}=await c.from('feedback').insert({kind,message:msg.slice(0,2000),player:(CLD.name||'').slice(0,40)||null,stage:S.best|0,version:GAME_V,device:(`${innerWidth}x${innerHeight} · `+navigator.userAgent).slice(0,300)});
+  if(error)throw error;toast('Thanks! Your feedback was sent.')}
+ catch(e){toast((e&&e.message&&/Too many/.test(e.message))?e.message:'Could not send. Check your connection and try again.');fbOpen(kind,msg)}
+ finally{fbBusy=false}}
 function modal(html,btns){const m=$('#modal'),c=$('#mcard');c.innerHTML=html+`<div class="mbtn">${btns.map((b,i)=>`<button class="btn ${b[1]}" data-mb="${i}">${b[0]}</button>`).join('')}</div>`;m.hidden=false;
  c.onclick=e=>{const b=e.target.closest('[data-mb]');if(!b)return;m.hidden=true;const f=btns[+b.dataset.mb][2];if(f)f()};c.querySelector('[data-mb]:last-child').focus()}
 
