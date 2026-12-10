@@ -1026,7 +1026,7 @@ function buildName(){const a=TREES.map(t=>[t.id,spentIn(t.id)]).sort((x,y)=>y[1]
 const topTier=t=>{let o=1;for(let k=2;k<=5;k++)if(spentIn(t)>=TP(t)[k])o=k;return o};
 const TSP={1:0,2:4,3:10,4:20,5:36},TST={1:0,2:0,3:0,4:0,5:0};
 const TP=id=>{const t=TREES.find(x=>x.id===id);return t&&t.tsp||TSP};
-const lvCost=(n,L)=>Math.ceil(TBASE[n.t]*(n.tree==='w'?.5:1))*Math.pow(2,L);
+const lvCost=(n,L)=>n.t===1?1:Math.ceil(TBASE[n.t]*(n.tree==='w'?.5:1))*Math.pow(2,L);
 const nodeSpent=(n,L)=>{let a=0;for(let i=0;i<L;i++)a+=lvCost(n,i);return a};
 const PTS_EVERY=50;
 
@@ -2366,7 +2366,7 @@ function renderPanel(){
  }
  if(tab==='tree'){
   const tr=TREES.find(t=>t.id===treeTab),L=S.tree.l[S.tree.a];
-  h+=`<div class="card" style="padding:8px 10px"><div class="row"><div><h3 id="spH"></h3><p style="font-size:13px;margin:0">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p>${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Each level of a skill costs twice the one before. Higher tiers cost more per level. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<p class="bld">Build: <b id="bldN"></b></p></div><div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div>`;
+  h+=`<div class="card" style="padding:8px 10px"><div class="row"><div><h3 id="spH"></h3><p style="font-size:13px;margin:0">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p>${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Tier 1 skills cost 1 point per level. In higher tiers, each level costs twice the one before. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<p class="bld">Build: <b id="bldN"></b></p></div><div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div>`;
   h+=`<div class="tbr">${TREES.map(t=>`<button data-tt="${t.id}" class="${treeTab===t.id?'on':''}" style="--tc:${t.col}">${NIC[t.ic]}${t.n}<small id="tsp-${t.id}"></small></button>`).join('')}</div>`;
   h+=`<div class="card resc" style="--tc:${tr.col}"><h3>${tr.n} Resonance <span class="sub">bonuses for points spent in this tree</span></h3><div class="resg">${RES[tr.id].map((r,i)=>`<div class="rs" id="rs-${i}"><b>${RES_T[i]}</b><div><span>${r.n}</span><small>${r.d}</small></div></div>`).join('')}</div></div>`;
   const rows=5,HH=RH*rows+6;
