@@ -721,14 +721,14 @@ td{color:var(--inkm)}
 .nfboss{display:flex;gap:12px;align-items:center}.nfboss .bs{width:84px;height:84px;flex:none}.nfboss h3{margin:0}.nfhp{position:relative;height:16px;background:#3a2414;border-radius:8px;overflow:hidden;margin-top:6px}.nfhp i{display:block;height:100%;background:linear-gradient(#ff8a7a,#d8432f)}.nfhp span{position:absolute;inset:0;font:500 11px 'Fredoka',sans-serif;color:#fff;text-align:center;line-height:16px;text-shadow:var(--ol)}
 .nfwk{display:flex;gap:4px;margin:6px 0}.nfwk i{width:16px;height:22px;border-radius:8px 8px 4px 4px;background:#d9c49a;border:2px solid #8a6a4a}.nfwk i.on{background:linear-gradient(#ffe08a,#ff8a2a);border-color:#3a2414;box-shadow:0 0 6px #ffb347}
 .nfshop .omem{gap:10px}.nfshop .btn{min-width:84px}
-#nfx{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 40%,#2b1a4d,#07040d 75%);color:#fff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#nfx .top{width:100%;max-width:520px;padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;font:600 20px 'Fredoka',sans-serif;text-shadow:var(--ol)}#nfx .top small{display:block;font:500 13px 'Fredoka',sans-serif;opacity:.85}
-#nfx .bar{width:min(90%,480px);height:12px;background:#1a0f08;border:2px solid #6b4329;border-radius:7px;overflow:hidden;margin:3px 0}#nfx .bar i{display:block;height:100%;width:100%;background:linear-gradient(#d9e2f0,#7d8aa0);transition:width .1s}#nfx .bar.hp i{background:linear-gradient(#ff8a7a,#d8432f)}
+#nfx{position:fixed;inset:0;z-index:12;background:var(--wood0);color:#fff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#nfx .top{width:100%;max-width:560px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;background:linear-gradient(#5a3820,#3a2416);border-bottom:3px solid var(--wood0);box-shadow:inset 0 2px 0 rgba(255,220,160,.2);display:flex;justify-content:space-between;align-items:center;font:600 20px 'Fredoka',sans-serif;text-shadow:var(--ol)}#nfx .top small{display:block;font:500 13px 'Fredoka',sans-serif;opacity:.85}
+#nfx .lbl,#nfx .bar{position:relative;z-index:1}#nfx .bar{width:min(90%,480px);height:12px;background:#1a0f08;border:2px solid #6b4329;border-radius:7px;overflow:hidden;margin:3px 0}#nfx .bar i{display:block;height:100%;width:100%;background:linear-gradient(#d9e2f0,#7d8aa0);transition:width .1s}#nfx .bar.hp i{background:linear-gradient(#ff8a7a,#d8432f)}
 #nfx .lbl{font:500 12px 'Fredoka',sans-serif;opacity:.9}
-#nfx .arena{position:relative;flex:1;width:100%;max-width:520px;display:grid;place-items:center;cursor:pointer}#nfx .arena svg.bs{width:min(78vw,340px);height:auto;transition:transform .06s,filter .2s}#nfx .arena.arm svg.bs{filter:grayscale(.75) brightness(.8) drop-shadow(0 0 0 #fff)}#nfx .arena.hit svg.bs{transform:scale(.96) rotate(-1deg)}
+#nfx .arena{position:relative;flex:1;width:100%;max-width:560px;cursor:pointer;border-top:3px solid var(--wood0);border-bottom:3px solid var(--wood0);overflow:hidden}#nfx .arena canvas.bs{position:absolute;inset:0;width:100%;height:100%}
 #nfx .weak{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;background:radial-gradient(#fff6c8,#ffb347 55%,rgba(255,120,40,.2));box-shadow:0 0 22px #ffcf4a;animation:nfpulse .5s ease-in-out infinite alternate;pointer-events:none}@keyframes nfpulse{to{transform:scale(1.15)}}
 #nfx .fl{position:absolute;font:600 18px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol);pointer-events:none;animation:nffl .7s ease-out forwards}#nfx .fl.w{color:#ffe08a;font-size:24px}@keyframes nffl{to{transform:translateY(-50px);opacity:0}}
-#nfx .bot{padding:8px 0 22px;text-align:center}#nfx .bot b{display:block;font:600 34px 'Fredoka',sans-serif;color:#ffe08a;text-shadow:var(--ol)}
+#nfx .bot{width:100%;max-width:560px;padding:8px 0 calc(18px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(#4a2e1c,#2e1d12)}#nfx .bot b{display:block;font:600 34px 'Fredoka',sans-serif;color:#ffe08a;text-shadow:var(--ol)}
 .otag{font-style:normal;color:#b5562b;font-weight:800;margin-right:3px}
 .oem{--oc:#e0503f;display:inline-grid;place-items:center;flex:none;width:44px;height:48px;background:var(--oc);border:2.5px solid #3a2414;border-radius:10px 10px 22px 22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}.oem svg{width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}.oem.big{width:64px;height:70px}.oem.big svg{width:38px;height:38px}
 .ocard{display:flex;gap:10px;align-items:center}.ocard .oi{flex:1;min-width:0}.ocard h3{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ocard p{margin:2px 0;font-size:13px}
@@ -2071,8 +2071,10 @@ function drawCompanions(){
   if(en0&&!RM&&Math.random()<.018&&orbs.length<16)orbs.push({x0:X+r,y0:Y,x1:en0.x+rnd(-en0.r*.4,en0.r*.4),y1:en0.y+rnd(-en0.r*.4,en0.r*.2),t:0,c:col});
  });
 }
-function drawEnemy(){
- const p=enPos(),e=en,col=ELC[e.el],age=clamp((T-e.born)*5,0,1),bob=Math.sin(T*3+e.seed)*3*K,kb=(e.kb||0)*12*K;
+function drawEnemy(){drawEnemyOn(ctx,en,enPos(),glints,K)}
+// params shadow the globals so the Nightfall fight can draw a boss on its own canvas
+function drawEnemyOn(ctx,e,p,glints,K){
+ const col=ELC[e.el],age=clamp((T-e.born)*5,0,1),bob=Math.sin(T*3+e.seed)*3*K,kb=(e.kb||0)*12*K;
  const r=p.r*(1+e.sq*.5);
  ctx.save();ctx.translate(p.x+kb,p.y+(1-age)*30+bob);ctx.globalAlpha=age;
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(-kb*.5,p.r*.95-bob,p.r*.85,p.r*.15,0,0,7);ctx.fill();
@@ -2774,7 +2776,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v48 2026-12-10';
+const GAME_V='v48.1 2026-12-10';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -2893,11 +2895,22 @@ async function enterOnline(u){CLD.u=u;await sbName();
  try{if(use)localStorage.setItem(SAVE_KEY,JSON.stringify(use));else localStorage.removeItem(SAVE_KEY);localStorage.setItem('ws-owner',u.id)}catch(e){}
  if(use&&use!==cl){const r=await sb.from('saves').upsert({user_id:u.id,data:use,best:use.best|0});if(r.error)throw r.error}
  go()}
-const NFB=[{n:'Gloamwyrm',el:'Shade',c:'#8a5ad9'},{n:'The Ashen Maw',el:'Flame',c:'#e0503f'},{n:'Rimeheart',el:'Frost',c:'#4fb8e0'},{n:'Thundercrown',el:'Storm',c:'#f0c325'}];
+const NFB=[{n:'Gloamwyrm',el:'Shade',e:'shade',k:{wings:1,horns:1},lb:5},{n:'The Ashen Maw',el:'Flame',e:'flame',k:{spikes:1,wide:1},lb:6},{n:'Rimeheart',el:'Frost',e:'frost',k:{horns:1,spikes:1},lb:4},{n:'Thundercrown',el:'Storm',e:'storm',k:{wings:1,ears:1},lb:3}];
 const NFS=[{id:'sharp',n:'Sharp Wick',d:L=>`Nightfall damage +${25*L}% (next +${25*(L+1)}%)`,c:L=>Math.ceil(60*Math.pow(1.4,L))},{id:'ward',n:'Dusk Ward',d:L=>`All damage in the main game +${5*L}% (next +${5*(L+1)}%). Yours to keep.`,c:L=>Math.ceil(100*Math.pow(1.5,L))},{id:'deep',n:'Deep Wick',d:L=>`Store up to ${6+L} Wicks`,c:L=>Math.ceil(400*Math.pow(2,L)),max:3},{id:'glass',n:'200 Starglass',d:()=>'Delivered right away',c:()=>120},{id:'egg',n:'Glowing Egg',d:()=>'Delivered right away',c:()=>200}];
 const NF={s:null,err:'',t:0,busy:0};
 const nfBoss=()=>NFB[(parseInt(((NF.s&&NF.s.week)||'0-0').split('-')[1])||0)%4];
-const nfSvg=c=>`<svg class="bs" viewBox="0 0 200 200"><ellipse cx="100" cy="122" rx="82" ry="70" fill="${c}" stroke="#1a0f08" stroke-width="5"/><ellipse cx="100" cy="100" rx="58" ry="30" fill="rgba(255,255,255,.14)"/><path d="M42 72L26 18l46 40zM158 72l16-54-46 40z" fill="#f3e6c8" stroke="#1a0f08" stroke-width="5" stroke-linejoin="round"/><ellipse cx="72" cy="108" rx="15" ry="18" fill="#fff6c8" stroke="#1a0f08" stroke-width="4"/><ellipse cx="128" cy="108" rx="15" ry="18" fill="#fff6c8" stroke="#1a0f08" stroke-width="4"/><circle cx="76" cy="112" r="6.5" fill="#1a0f08"/><circle cx="124" cy="112" r="6.5" fill="#1a0f08"/><path d="M56 88l26 8M144 88l-26 8" stroke="#1a0f08" stroke-width="5" stroke-linecap="round"/><path d="M62 152q38 22 76 0" stroke="#1a0f08" stroke-width="5" fill="none"/><path d="M74 156l6 11 6-9M114 158l6 9 6-11" fill="#fff" stroke="#1a0f08" stroke-width="3" stroke-linejoin="round"/></svg>`;
+// Nightfall boss in the battle style: night-tinted battle background, element aura, armour plates, then the normal enemy drawing
+const nfE=b=>({boss:true,el:b.e,k:b.k,seed:1.3,lobes:b.lb,flash:0,sq:0,born:-99,kb:0});
+function nfDraw(g,w,h,b,e,arm,bg){const r=Math.min(w*.3,h*.3),x=w*.5,y=h*.52,col=ELC[b.e];g.clearRect(0,0,w,h);
+ if(bg&&bgC){const sw=bgC.width,sh=bgC.height,s=Math.max(w/sw,h/sh);g.drawImage(bgC,(w-sw*s)/2,(h-sh*s)/2,sw*s,sh*s);g.fillStyle='rgba(18,8,32,.55)';g.fillRect(0,0,w,h)}
+ const a=g.createRadialGradient(x,y,r*.4,x,y,r*1.9);a.addColorStop(0,mix(col,'#000000',.2)+'aa');a.addColorStop(1,col+'00');g.fillStyle=a;g.beginPath();g.arc(x,y,r*1.9,0,7);g.fill();
+ if(bg)for(let i=0;i<14;i++){const t=(T*.25+i/14)%1,px=x+Math.sin(i*2.4+T*.6)*r*1.4,py=y+r*1.1-t*r*2.6;g.globalAlpha=Math.sin(t*Math.PI)*.8;g.fillStyle=col;g.beginPath();g.arc(px,py,(2+i%3)*w/400,0,7);g.fill()}g.globalAlpha=1;
+ drawEnemyOn(g,e,{x,y,r},[],r/60);
+ if(arm>0){const k=r/60,dk='#120a06';g.save();g.translate(x+(e.kb||0)*12*k,y+Math.sin(T*3+e.seed)*3*k);g.globalAlpha=.35+.65*arm;
+  const plate=(px,py,pw,ph,rot)=>{g.save();g.translate(px,py);g.rotate(rot);const m=g.createLinearGradient(0,-ph/2,0,ph/2);m.addColorStop(0,'#c9d1dc');m.addColorStop(1,'#6d7686');g.fillStyle=m;g.beginPath();g.roundRect(-pw/2,-ph/2,pw,ph,ph*.35);g.fill();g.lineWidth=4*k;g.strokeStyle=dk;g.stroke();
+   g.fillStyle='#4a5160';for(const s of[-1,1]){g.beginPath();g.arc(s*pw*.36,0,ph*.12,0,7);g.fill()}if(arm<.6){g.strokeStyle=dk;g.lineWidth=2*k;g.beginPath();g.moveTo(-pw*.1,-ph/2);g.lineTo(pw*.02,-ph*.05);g.lineTo(-pw*.08,ph*.2);g.stroke()}g.restore()};
+  plate(-r*.24,-r*.46,r*.9,r*.24,-.05);plate(-r*.95,r*.18,r*.42,r*.3,-.5);plate(r*.8,r*.18,r*.42,r*.3,.5);plate(-r*.24,r*.66,r*.7,r*.2,0);g.restore()}}
+const nfImgC={};const nfImg=b=>{if(!nfImgC[b.n]){const c=document.createElement('canvas');c.width=c.height=200;nfDraw(c.getContext('2d'),200,200,b,nfE(b),0,false);nfImgC[b.n]=c.toDataURL()}return`<img class="bs" src="${nfImgC[b.n]}" alt="">`};
 async function nfSync(){if(!CLD.u||!sbGet())return;try{const s=await ordRpc('nf_state',{});NF.s=s;NF.err='';NF.t=Date.now();
   S.nf={ol:s.solo?0:s.olv,ward:(s.shop&&s.shop.ward)||0};
   if(s.gems||s.eggs){const c=await ordRpc('nf_claim',{});if(c.gems){S.gems+=c.gems;toast(`Nightfall: +${c.gems} Starglass`)}if(c.eggs){eggs().glow+=c.eggs;toast(`Nightfall: +${c.eggs} Glowing Egg${c.eggs>1?'s':''}`)}save()}
@@ -2906,7 +2919,7 @@ async function nfBuy(id){if(NF.busy)return;NF.busy=1;try{await ordRpc('nf_buy',{
 function nfView(){const s=NF.s;if(NF.err)return`<div class="card"><p>${esc(NF.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;if(!s)return`<div class="card"><p class="sub">Loading Nightfall…</p></div>`;
  const b=nfBoss(),now=Date.now(),wkEnd=(()=>{const d=new Date();const day=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day+7)})(),left=wkEnd-now;
  const nextW=s.wicks>=s.cap?'':` · next in ${Math.max(0,Math.ceil((new Date(s.wick_at).getTime()+288e5-now)/36e5))} h`;
- let h=`<div class="card nfboss">${nfSvg(b.c)}<div class="oi" style="flex:1;min-width:0"><h3>${b.n}</h3><p class="sub" style="margin:0">${b.el} · Tier ${s.tier} · ends in ${Math.floor(left/864e5)} d ${Math.floor(left/36e5)%24} h</p><div class="nfhp"><i style="width:${(100*Math.max(0,1-s.dmg/s.hp)).toFixed(1)}%"></i><span>${fmt(Math.max(0,s.hp-s.dmg))} / ${fmt(s.hp)}</span></div></div></div>`;
+ let h=`<div class="card nfboss">${nfImg(b)}<div class="oi" style="flex:1;min-width:0"><h3>${b.n}</h3><p class="sub" style="margin:0">${b.el} · Tier ${s.tier} · ends in ${Math.floor(left/864e5)} d ${Math.floor(left/36e5)%24} h</p><div class="nfhp"><i style="width:${(100*Math.max(0,1-s.dmg/s.hp)).toFixed(1)}%"></i><span>${fmt(Math.max(0,s.hp-s.dmg))} / ${fmt(s.hp)}</span></div></div></div>`;
  h+=`<div class="card"><div class="row"><div><h3>Wicks ${s.wicks}/${s.cap}</h3><div class="nfwk">${Array.from({length:s.cap},(_,i)=>`<i class="${i<s.wicks?'on':''}"></i>`).join('')}</div><p class="sub" style="margin:0">One Wick per fight · 3 a day${nextW}</p></div><button class="btn grn" id="nfGo" ${s.wicks<1?'disabled':''}>Fight!</button></div>${hw('Nightfall',`Every week a new Nightfall boss rises. Each fight costs 1 Wick and lasts 30 seconds: tap the boss as fast as you can. Break its armour first (grey), then hit the glowing weak spot for ×3 damage.<br><br>Your Wicks are your own, so switching Order doesn't give you more fights. Every fight gives Duskmarks. Every tier your ${s.solo?'solo boss':'Order'} clears gives everyone who fought this week 30 Duskmarks and 50 Starglass${s.solo?' (half when solo)':''}.${s.solo?'':' It also raises the Order level: +10% all damage (multiplying) for every member, up to 5 levels a week. You only have Order power while you are in that Order.'}`)}</div>`;
  h+=s.solo?`<div class="card"><h3>Solo Nightfall</h3><p>You're not in an Order, so you fight your own boss for half the rewards. Join an Order to share a boss and earn Order power.</p></div>`
   :`<div class="card"><h3>Order power · level ${s.olv}</h3><p>All members deal <b>×${fmt(Math.pow(1.1,s.olv))}</b> damage while in this Order.</p><p class="sub">This week: +${s.ogain} of 5 levels</p></div>`;
@@ -2914,18 +2927,18 @@ function nfView(){const s=NF.s;if(NF.err)return`<div class="card"><p>${esc(NF.er
  h+=`<div class="card nfshop"><div class="row"><h3>Dusk shop</h3><b>${fmt(s.marks)} Duskmarks</b></div>${NFS.map(x=>{const L=(s.shop&&s.shop[x.id])||0,c=x.c(L),mx=x.max&&L>=x.max;return`<div class="omem"><div style="flex:1;min-width:0"><b>${x.n}${x.max||x.id==='sharp'||x.id==='ward'?` <span class="sub">Lv ${L}</span>`:''}</b><p class="sub" style="margin:0;white-space:normal">${x.d(L)}</p></div><button class="btn ${s.marks>=c&&!mx?'grn':'ghost'}" data-nfb="${x.id}" ${s.marks<c||mx?'disabled':''}>${mx?'Max':fmt(c)}</button></div>`}).join('')}</div>`;
  return h}
 async function nfFight(){if(NF.busy||!NF.s)return;NF.busy=1;let id;try{id=await ordRpc('nf_start',{})}catch(e){toast(e.message);NF.busy=0;return}
- const b=nfBoss(),D=NF.s.d,ARM=40;let dmg=0,arm=ARM,t=30,last=0,wk=null,wkT=1.2,ended=false,t0=performance.now();
- const x=document.createElement('div');x.id='nfx';x.innerHTML=`<div class="top"><div>${b.n}<small>${b.el} · Tier ${NF.s.tier}</small></div><div id="nfT">30.0</div></div><div class="lbl" id="nfAL">Armour</div><div class="bar" id="nfAB"><i id="nfA"></i></div><div class="arena arm" id="nfB">${nfSvg(b.c)}</div><div class="bot"><b id="nfD">0</b><span class="lbl">damage</span><br><button class="btn ghost" id="nfQ" style="margin-top:8px">End fight</button></div>`;
+ const b=nfBoss(),E=nfE(b),D=NF.s.d,ARM=40;let dmg=0,arm=ARM,t=30,last=0,wk=null,wkT=1.2,ended=false,t0=performance.now();
+ const x=document.createElement('div');x.id='nfx';x.innerHTML=`<div class="top"><div>${b.n}<small>${b.el} · Tier ${NF.s.tier}</small></div><div id="nfT">30.0</div></div><div class="lbl" id="nfAL">Armour</div><div class="bar" id="nfAB"><i id="nfA"></i></div><div class="arena" id="nfB"><canvas class="bs"></canvas></div><div class="bot"><b id="nfD">0</b><span class="lbl">damage</span><br><button class="btn ghost" id="nfQ" style="margin-top:8px">End fight</button></div>`;
  document.body.appendChild(x);const A=x.querySelector('#nfB'),fl=(px,py,txt,w)=>{if(A.querySelectorAll('.fl').length>10)return;const f=document.createElement('i');f.className='fl'+(w?' w':'');f.textContent=txt;f.style.left=px+'px';f.style.top=py+'px';A.appendChild(f);setTimeout(()=>f.remove(),700)};
  const weak=()=>{if(wk)wk.remove();wk=document.createElement('i');wk.className='weak';wk.style.left=(20+Math.random()*60)+'%';wk.style.top=(25+Math.random()*50)+'%';A.appendChild(wk);wkT=1.2};
  A.addEventListener('pointerdown',e=>{if(ended)return;const n=performance.now();if(n-last<66)return;last=n;const r=A.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
   let w=false;if(wk){const q=wk.getBoundingClientRect();w=Math.hypot(e.clientX-(q.left+q.width/2),e.clientY-(q.top+q.height/2))<q.width*.75}
-  const d=D*(arm>0?.4:1)*(w?3:1);dmg+=d;if(arm>0){arm=Math.max(0,arm-(w?3:1));if(!arm){A.classList.remove('arm');x.querySelector('#nfAL').textContent='Armour broken!';sfx('crit')}}
-  fl(px,py,(w?'WEAK! ':'')+fmt(d),w);if(w&&wk){wk.remove();wk=null}A.classList.add('hit');setTimeout(()=>A.classList.remove('hit'),60);sfx('hit');setText(x.querySelector('#nfD'),fmt(dmg));x.querySelector('#nfA').style.width=(100*arm/ARM)+'%'});
+  const d=D*(arm>0?.4:1)*(w?3:1);dmg+=d;if(arm>0){arm=Math.max(0,arm-(w?3:1));if(!arm){x.querySelector('#nfAL').textContent='Armour broken!';sfx('crit')}}E.flash=.15;E.kb=w?1:.5;
+  fl(px,py,(w?'WEAK! ':'')+fmt(d),w);if(w&&wk){wk.remove();wk=null}sfx('hit');setText(x.querySelector('#nfD'),fmt(dmg));x.querySelector('#nfA').style.width=(100*arm/ARM)+'%'});
  const end=async()=>{if(ended)return;ended=true;try{const r=await ordRpc('nf_finish',{p_id:id,p_dmg:Math.round(dmg)});x.remove();
    modal(`<h2>${r.cleared?'Tier cleared!':'Fight over'}</h2><p>You dealt <b>${fmt(r.dmg)}</b> damage.</p><p>+${r.marks} Duskmarks${r.cleared?` and Starglass for everyone who fought this week`:''}.</p>`,[['Nice','grn',null]])}catch(e){x.remove();toast(e.message)}NF.busy=0;nfSync()};
  x.querySelector('#nfQ').onclick=end;
- const loop=n=>{if(ended)return;t=Math.max(0,30-(n-t0)/1000);setText(x.querySelector('#nfT'),t.toFixed(1));if(wk){wkT-=.016;if(wkT<=0){wk.remove();wk=null}}else if(Math.random()<.02)weak();if(t<=0){end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+ const cv=A.querySelector('canvas'),cg=cv.getContext('2d');const loop=n=>{if(ended)return;t=Math.max(0,30-(n-t0)/1000);{const dp=Math.min(2,devicePixelRatio||1),cw=cv.clientWidth,ch=cv.clientHeight;if(cv.width!==Math.round(cw*dp)||cv.height!==Math.round(ch*dp)){cv.width=Math.round(cw*dp);cv.height=Math.round(ch*dp)}cg.setTransform(dp,0,0,dp,0,0);E.flash=Math.max(0,E.flash-.016);E.kb=Math.max(0,E.kb-.08);nfDraw(cg,cw,ch,b,E,arm/ARM,true)}setText(x.querySelector('#nfT'),t.toFixed(1));if(wk){wkT-=.016;if(wkT<=0){wk.remove();wk=null}}else if(Math.random()<.02)weak();if(t<=0){end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 const OCOST=0,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
 const ORL={leader:'Lightbearer',officer:'Wickkeeper',member:'Ember'};
 const ORD={me:undefined,v:'find',cv:'mem',q:'',list:null,chat:[],err:'',d:{em:'flame',col:'#e0503f',jt:'open'},t:0};
@@ -2986,7 +2999,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
-window.WT={get CLD(){return CLD},NODE,lvCost,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={get CLD(){return CLD},NODE,lvCost,NFB,nfImg,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.cl[i]+=b.n}}};
 }
 </script>
