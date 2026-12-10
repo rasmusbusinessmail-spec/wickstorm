@@ -2538,10 +2538,10 @@ function renderPanel(){
   else if(me===undefined)h+=`<div class="card"><p class="sub">Loading…</p></div>`;
   else if(!me){
    h+=`<div class="seg gseg"><button data-ov="find" class="${ORD.v==='find'?'on':''}">Find an Order</button><button data-ov="new" class="${ORD.v==='new'?'on':''}">Create</button></div>`;
-   if(ORD.v==='new'){h+=`<div class="card"><h3>Create an Order</h3><p class="sub">You become its Lightbearer. Costs ${OCOST} Starglass.</p>
+   if(ORD.v==='new'){h+=`<div class="card"><h3>Create an Order</h3><p class="sub">You become its Lightbearer. ${OCOST?`Costs ${OCOST} Starglass.`:'Free to create for now!'}</p>
     <label class="ofld">Name (3–20 letters)<input id="ocN" maxlength="20" autocomplete="off"></label><label class="ofld">Tag (2–4 letters, shown as [TAG])<input id="ocT" maxlength="4" autocomplete="off" style="text-transform:uppercase"></label>
     <label class="ofld">Description<textarea id="ocD" maxlength="200"></textarea></label>${pick()}<label class="ofld">Lowest best stage to join<input id="ocM" type="number" min="0" inputmode="numeric" value="0"></label>
-    <button class="btn grn" id="ocGo" style="margin-top:12px;width:100%">Create for ${OCOST} Starglass</button></div>`}
+    <button class="btn grn" id="ocGo" style="margin-top:12px;width:100%">${OCOST?`Create for ${OCOST} Starglass`:'Create Order (free)'}</button></div>`}
    else{h+=`<div class="card"><div class="osrch"><input id="ordQ" placeholder="Search by name or tag" autocomplete="off"><button class="btn ghost" id="ordS">Search</button></div></div>`;
     if(!ORD.list)h+=`<div class="card"><p class="sub">Loading Orders…</p></div>`;
     else if(!ORD.list.length)h+=`<div class="card"><p>No Orders found. Create the first one!</p></div>`;
@@ -2871,7 +2871,7 @@ async function enterOnline(u){CLD.u=u;await sbName();
  try{if(use)localStorage.setItem(SAVE_KEY,JSON.stringify(use));else localStorage.removeItem(SAVE_KEY);localStorage.setItem('ws-owner',u.id)}catch(e){}
  if(use&&use!==cl){const r=await sb.from('saves').upsert({user_id:u.id,data:use,best:use.best|0});if(r.error)throw r.error}
  go()}
-const OCOST=1000,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
+const OCOST=0,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
 const ORL={leader:'Lightbearer',officer:'Wickkeeper',member:'Ember'};
 const ORD={me:undefined,v:'find',cv:'mem',q:'',list:null,chat:[],err:'',d:{em:'flame',col:'#e0503f',jt:'open'},t:0};
 const oEm=(o,big)=>`<span class="oem${big?' big':''}" style="--oc:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#e0503f'}">${NIC[o.emblem]||NIC.flame}</span>`;
