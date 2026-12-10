@@ -1159,7 +1159,9 @@ const hs=c=>{let a=0;if(S.h)for(const id of HFX[c]||[])if(S.h[id])a+=hv(id);retu
 const ELH={flame:'sala',frost:'pearl',storm:'horn',shade:'veil'};
 const hW=h=>h.p<=7?.1*(1+.5*h.p):.45+.025*(h.p-7);
 const hDmg=()=>{let d=1;for(const id in S.h)d*=Math.pow(1+hW(HI[id]),S.h[id]);return d};
-const hCost=(h,L)=>Math.ceil((1+h.p)*8*Math.pow(L+1,1.5)*Math.pow(1.1,L));
+// level cost also scales with what the heirloom cost to discover (S.hd; old saves estimate it from the pool), so late finds can't be maxed at once
+const hBase=h=>(S.hd&&S.hd[h.id])||10*Math.pow(2,6*h.p);
+const hCost=(h,L)=>Math.ceil(Math.pow(L+1,1.5)*Math.pow(1.1,L)*Math.max((1+h.p)*8,.005*hBase(h)));
 const hFound=()=>Object.keys(S.h).length+Object.keys(S.hb).length;
 const discCost=()=>Math.ceil(10*Math.pow(2,hFound()));
 const curPool=()=>{for(let p=0;p<POOLS.length;p++)if(HEIR.some(h=>h.p===p&&!S.h[h.id]&&!S.hb[h.id]))return p;return -1};
@@ -2633,7 +2635,7 @@ function hFav(){const fs=HEIR.filter(x=>S.h[x.id]&&S.hfav[x.id]);if(!fs.length){
  let bud=hBudget();if(bud==null)bud=S.emb*.05;let spent=0,n=0;
  for(let g=0;g<20000;g++){let best=null,bc=Infinity;for(const x of fs){if(x.max&&hL(x.id)>=x.max)continue;const k=hCost(x,hL(x.id));if(k<bc){bc=k;best=x}}if(!best||spent+bc>bud||bc>S.emb)break;S.emb-=bc;spent+=bc;S.h[best.id]++;n++}
  if(n){sfx('buy');toast(`+${n} heirloom levels for ${fmt(spent)} Embers`)}else toast('Not enough Embers');dirty=true}
-function hDiscover(){const cp=curPool(),c=discCost();if(cp<0||S.emb<c)return;const left=HEIR.filter(x=>x.p===cp&&!S.h[x.id]&&!S.hb[x.id]);const x=left[Math.floor(Math.random()*left.length)];
+function hDiscover(){const cp=curPool(),c=discCost();if(cp<0||S.emb<c)return;const left=HEIR.filter(x=>x.p===cp&&!S.h[x.id]&&!S.hb[x.id]);const x=left[Math.floor(Math.random()*left.length)];(S.hd=S.hd||{})[x.id]=c;
  S.emb-=c;S.h[x.id]=1;sfx('flare');dirty=true;
  modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n}</h2><p class="sub">${POOLS[x.p]} heirloom</p><p>${x.d(hv(x.id))}${x.max?` (max level ${x.max})`:''}</p><p class="sub">Each level also multiplies all damage by ${xm(1+hW(x))}.</p>${curPool()!==cp&&curPool()>=0?`<p><b>${POOLS[cp]} pool complete! The ${POOLS[curPool()]} pool is open.</b></p>`:''}</div>`,[['Nice','',null]])}
 function hDetail(id){const x=HI[id],L=hL(id);let spent=0;for(let l=0;l<L;l++)spent+=hCost(x,l);const bc=buryCost();
@@ -2642,7 +2644,7 @@ function hDetail(id){const x=HI[id],L=hL(id);let spent=0;for(let l=0;l<L;l++)spe
  [['Close','ghost',null],[`Bury (${fmt(bc)} Starglass)`,'',()=>{if(S.gems<bc){toast('Not enough Starglass');return}S.gems-=bc;S.emb+=spent;delete S.h[id];delete S.hfav[id];S.hb[id]=1;toast(`${x.n} buried. +${fmt(spent)} Embers`);rekindle(true)}]])}
 function hAttune(){const c=attCost();if(S.emb<c)return;let el=HEIR.filter(x=>attOK(x)&&!S.att[x.id]);if(!el.length)return;const x=!S.att.ledger&&el.some(y=>y.id==='ledger')?HI.ledger:el[Math.floor(Math.random()*el.length)];
  S.emb-=c;S.att[x.id]=1;sfx('flare');dirty=true;modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n} attuned!</h2><p>Its effect is doubled: ${x.d(hv(x.id))}.</p></div>`,[['Nice','',null]])}
-function hRestore(id){const c=discCost();if(S.emb<c||!S.hb[id])return;S.emb-=c;delete S.hb[id];S.h[id]=1;sfx('buy');toast(`${HI[id].n} restored`);dirty=true}
+function hRestore(id){const c=discCost();if(S.emb<c||!S.hb[id])return;S.emb-=c;delete S.hb[id];S.h[id]=1;(S.hd=S.hd||{})[id]=c;sfx('buy');toast(`${HI[id].n} restored`);dirty=true}
 function advice(){
  const e=runEmb();if(!e)return{ok:false,msg:'Not yet available'};
  const rate=e/Math.max(1,S.run/60);
@@ -2787,7 +2789,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v49 2026-12-10';
+const GAME_V='v49.1 2026-12-10';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3010,7 +3012,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
-window.WT={get CLD(){return CLD},NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={get CLD(){return CLD},hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.cl[i]+=b.n}}};
 }
 </script>
