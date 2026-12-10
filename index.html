@@ -495,7 +495,7 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 .lg div.got::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font:600 34px 'Fredoka',sans-serif;color:#4fae44;text-shadow:none}
 .lg div.now{border-color:#f0a325;box-shadow:0 0 0 3px #ffd866,0 0 16px #ffcf4a;animation:tglow 1.4s ease-in-out infinite}
 .hb.shopb{top:178px;width:58px;height:62px;background:linear-gradient(#5aa0d8,#2f6aa0)}
-.hb.chest{top:178px;width:58px;height:62px;background:linear-gradient(#c98a4a,#8a5530)}
+.hb.chest{top:202px;width:58px;height:62px;background:linear-gradient(#c98a4a,#8a5530)}
 .hb.chest small{font:500 10px 'Fredoka',sans-serif}
 .hb.chest.ready{animation:chestbob 1s ease-in-out infinite;box-shadow:0 0 0 3px #ffd866,0 0 18px #ffcf4a,0 3px 0 #3e2615}
 @keyframes chestbob{50%{transform:translateY(-4px) rotate(-3deg)}}
@@ -717,6 +717,16 @@ td{color:var(--inkm)}
 .hb.lbb small{font:500 10px 'Fredoka',sans-serif}
 .lbme{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff3cf,#f5dc9c)!important}
 .lbl{list-style:none;margin:0;padding:0}
+#mcard:has(.omod) .mbtn{display:grid;grid-template-columns:1fr;gap:8px}
+.otag{font-style:normal;color:#b5562b;font-weight:800;margin-right:3px}
+.oem{--oc:#e0503f;display:inline-grid;place-items:center;flex:none;width:44px;height:48px;background:var(--oc);border:2.5px solid #3a2414;border-radius:10px 10px 22px 22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}.oem svg{width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}.oem.big{width:64px;height:70px}.oem.big svg{width:38px;height:38px}
+.ocard{display:flex;gap:10px;align-items:center}.ocard .oi{flex:1;min-width:0}.ocard h3{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ocard p{margin:2px 0;font-size:13px}
+.ofld{display:block;margin-top:10px;font:500 14px 'Fredoka',sans-serif;color:var(--inkm)}.ofld input,.ofld textarea,.osrch input,.ochat input{display:block;width:100%;margin-top:3px;font:500 16px 'Nunito',sans-serif;color:var(--ink);background:#fffaf0;border:2px solid #b9915f;border-radius:10px;padding:8px 10px;user-select:text;-webkit-user-select:text}.ofld textarea{min-height:64px;resize:vertical}
+.opick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.opick button{width:40px;height:40px;border-radius:10px;border:2px solid #b9915f;background:#fffaf0;padding:0;display:grid;place-items:center}.opick button svg{width:24px;height:24px}.opick button.on{border-color:#3a2414;box-shadow:0 0 0 3px #ffcf4a}
+.osrch{display:flex;gap:6px;align-items:center}.osrch input{margin:0;flex:1}
+.omem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3cfa3;padding:8px 2px;font:inherit;color:inherit}.omem:last-child{border-bottom:0}.omem b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.omem small{color:var(--inkm);font-size:12px;text-align:right}
+.orole{font:500 11px 'Fredoka',sans-serif;color:#fff;border-radius:6px;padding:1px 6px;background:#8a6a4a;text-shadow:var(--ol)}.orole.leader{background:#e0a020}.orole.officer{background:#3d8fd9}
+.ochat .msgs{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.ochat .m{background:#fffaf0;border:1px solid #e3cfa3;border-radius:10px;padding:5px 9px;font-size:14px;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}.ochat .m.mine{align-self:flex-end;background:#ffe9b8}.ochat .m b{font-size:12px;color:#b5562b;display:block}.ochat .m small{font-size:11px;color:var(--inkm);margin-left:6px}.ochat .send{display:flex;gap:6px;margin-top:8px}.ochat .send input{margin:0;flex:1}
 .lbl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed #cdb48a;font:500 15px 'Nunito',sans-serif;color:var(--ink)}
 .lbl li:last-child{border-bottom:0}
 .lbl li.lbm{background:#fff1c4;border-radius:8px}
@@ -804,6 +814,7 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
   <button class="hb" id="qBtn" style="left:8px" aria-label="Daily quests"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H7a2 2 0 0 1-2-2V4z" fill="#fff4d6"/><path d="M5 18a3 3 0 0 0 3 3" fill="none"/></g><g stroke="#8a5a32" stroke-width="1.6" stroke-linecap="round"><path d="M9 8h7M9 12h7M9 16h4"/></g><path d="M16 15l1.5 1.5L21 13" stroke="#4fae44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Quests<i class="badge" id="qDot" hidden></i></button>
   <button class="hb chest" id="cBtn" style="left:8px" aria-label="Free chest"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="10" width="19" height="11" rx="1.5" fill="#a5672f"/><path d="M2.5 10c0-5 3-6.5 9.5-6.5s9.5 1.5 9.5 6.5z" fill="#c98a4a"/><path d="M2.5 10h19" /><rect x="10" y="8.5" width="4" height="5.5" rx="1" fill="#ffcf4a"/></g><path d="M5 6l1-2M19 6l-1-2M12 3V1" stroke="#ffe08a" stroke-width="1.6" stroke-linecap="round"/></svg><small id="cT">Open!</small></button>
   <button class="hb" id="lbBtn" style="left:8px;top:74px" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcf4a"/><path d="M7 5H3.5c0 3 1.5 5 4 5M17 5h3.5c0 3-1.5 5-4 5" fill="none"/><path d="M10 13h4l.6 4h-5.2z" fill="#e0a020"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a5672f"/></g><path d="M10 5.5l1 2" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round"/></svg>Ranks</button>
+  <button class="hb" id="ordBtn" style="left:8px;top:138px" aria-label="Order"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M5 2.5v19" fill="none" stroke-width="2"/><path d="M6 3.5h13l-3 5 3 5H6z" fill="#e0503f"/></g><circle cx="11" cy="8.5" r="2.2" fill="#ffcf4a" stroke="#3a2414" stroke-width="1"/></svg>Order</button>
   <button class="hb" id="mBtn" style="right:8px" aria-label="Mailbox"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff4d6"/><path d="M2.5 6.5L12 13l9.5-6.5" fill="none"/></g><circle cx="12" cy="13" r="2.6" fill="#e0503f" stroke="#3a2414" stroke-width="1"/></svg>Mail<i class="badge" id="mDot" hidden></i></button>
  </section>
  <section id="dock">
@@ -2194,7 +2205,7 @@ const treeSel={f:'fRoot',l:'lRoot',k:'kRoot',g:'gRoot'};
 let tab='warden',treeTab='f',UP=[];
 const TABS=[['warden','Warden','Hero'],['comp','Companions','Team'],['gear','Gear','Gear'],['tree','Skill trees','Skills'],['rek','Rekindle','Rekindle'],['shop','Shop','Shop']];
 const phone=()=>true;let open=false;
-function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
+function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':tab==='ord'?'Order':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
 const TABC={warden:'#d98e1f',comp:'#2f9e8f',gear:'#3a7fc4',tree:'#7457c9',rek:'#d4472f',shop:'#2f8fd0',more:'#56698f'};
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2204,6 +2215,7 @@ $('#sheetX').onclick=()=>{open=false;buildTabs()};
 $('#meBtn').onclick=()=>{open=!(open&&tab==='warden');tab='warden';dirty=true;buildTabs()};
 $('#qBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='q');tab='quest';qView='q';dirty=true;buildTabs()};
 $('#cBtn').onclick=()=>{audioInit();chestOpen()};
+$('#ordBtn').onclick=()=>{open=!(open&&tab==='ord');tab='ord';dirty=true;buildTabs();if(open)ordLoad()};
 $('#lbBtn').onclick=()=>{open=!(open&&tab==='lb');tab='lb';dirty=true;buildTabs();if(open)lbLoad()};
 $('#mBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='m');tab='quest';qView='m';dirty=true;buildTabs()};
 $('#menuBtn').onclick=()=>{open=!(open&&tab==='more');tab='more';dirty=true;buildTabs()};
@@ -2517,6 +2529,39 @@ function renderPanel(){
   if(rView==='a'&&$('#hAtt'))reg('hAtt',el=>{const c=attCost();setText($('#hAttC'),fmt(c)+' Embers');el.disabled=S.emb<c;el.classList.toggle('can',S.emb>=c)});
   if(rView==='b')for(const x of HEIR)if(S.hb[x.id])reg('hr-'+x.id,el=>{el.disabled=S.emb<discCost();el.classList.toggle('can',S.emb>=discCost())});
  }
+ if(tab==='ord'){
+  const keep={};P.querySelectorAll('input[id],textarea[id]').forEach(e=>keep[e.id]=[e.value,document.activeElement===e,e.selectionStart]);
+  const me=ORD.me,o=me&&me.order,d=ORD.d;
+  const pick=()=>`<div class="ofld">Emblem<div class="opick">${OEM.map(k=>`<button data-oem="${k}" class="${d.em===k?'on':''}" aria-label="${k}">${NIC[k]}</button>`).join('')}</div></div><div class="ofld">Colour<div class="opick">${OCOL.map(c=>`<button data-ocol="${c}" class="${d.col===c?'on':''}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div></div><div class="ofld">Who can join<div class="seg" style="margin-top:4px">${[['open','Anyone'],['request','By request'],['closed','Closed']].map(([k,n])=>`<button data-ojt="${k}" class="${d.jt===k?'on':''}">${n}</button>`).join('')}</div></div>`;
+  if(!CLD.u)h+=`<div class="card"><h3>Orders</h3><p>An Order is a team of up to 30 Wardens. Join one to chat and, soon, to fight together. Orders need an account.</p><button class="btn grn" id="acB">Sign in</button></div>`;
+  else if(ORD.err)h+=`<div class="card"><p>${esc(ORD.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;
+  else if(me===undefined)h+=`<div class="card"><p class="sub">Loading…</p></div>`;
+  else if(!me){
+   h+=`<div class="seg gseg"><button data-ov="find" class="${ORD.v==='find'?'on':''}">Find an Order</button><button data-ov="new" class="${ORD.v==='new'?'on':''}">Create</button></div>`;
+   if(ORD.v==='new'){h+=`<div class="card"><h3>Create an Order</h3><p class="sub">You become its Lightbearer. Costs ${OCOST} Starglass.</p>
+    <label class="ofld">Name (3–20 letters)<input id="ocN" maxlength="20" autocomplete="off"></label><label class="ofld">Tag (2–4 letters, shown as [TAG])<input id="ocT" maxlength="4" autocomplete="off" style="text-transform:uppercase"></label>
+    <label class="ofld">Description<textarea id="ocD" maxlength="200"></textarea></label>${pick()}<label class="ofld">Lowest best stage to join<input id="ocM" type="number" min="0" inputmode="numeric" value="0"></label>
+    <button class="btn grn" id="ocGo" style="margin-top:12px;width:100%">Create for ${OCOST} Starglass</button></div>`}
+   else{h+=`<div class="card"><div class="osrch"><input id="ordQ" placeholder="Search by name or tag" autocomplete="off"><button class="btn ghost" id="ordS">Search</button></div></div>`;
+    if(!ORD.list)h+=`<div class="card"><p class="sub">Loading Orders…</p></div>`;
+    else if(!ORD.list.length)h+=`<div class="card"><p>No Orders found. Create the first one!</p></div>`;
+    else for(const x of ORD.list){const full=x.members>=30,low=S.best<x.min_stage;
+     h+=`<div class="card ocard">${oEm(x)}<div class="oi"><h3><i class="otag">[${esc(x.tag)}]</i>${esc(x.name)}</h3><p>${x.members}/30 members · strength ${fmt(x.strength)} · ${x.min_stage?'stage '+x.min_stage+'+':'any stage'}</p>${x.descr?`<p class="sub">${esc(x.descr)}</p>`:''}</div>${x.requested?`<button class="btn ghost" data-ocx="${x.id}">Cancel request</button>`:x.join_type==='closed'||full||low?`<span class="sub">${full?'Full':low?'Stage '+x.min_stage:'Closed'}</span>`:`<button class="btn grn" data-ojoin="${x.id}">${x.join_type==='open'?'Join':'Request'}</button>`}</div>`}}
+  }else{const lead=me.my_role==='leader',off=lead||me.my_role==='officer',str=me.members.reduce((a,m)=>a+m.best,0);
+   h+=`<div class="card ocard">${oEm(o,1)}<div class="oi"><h3><i class="otag">[${esc(o.tag)}]</i>${esc(o.name)}</h3><p>${me.members.length}/30 members · strength ${fmt(str)}</p><p>You are ${ORL[me.my_role]}</p>${o.descr?`<p class="sub">${esc(o.descr)}</p>`:''}</div></div>`;
+   const tabs=[['mem','Members'],['chat','Chat']];if(off)tabs.push(['req','Requests'+(me.requests.length?` (${me.requests.length})`:'')]);if(lead)tabs.push(['set','Settings']);
+   if(!tabs.some(x=>x[0]===ORD.cv))ORD.cv='mem';
+   h+=`<div class="seg gseg">${tabs.map(([k,n])=>`<button data-ocv="${k}" class="${ORD.cv===k?'on':''}">${n}</button>`).join('')}</div>`;
+   if(ORD.cv==='mem'){h+=`<div class="card">${me.members.map(m=>`<button class="omem" data-omem="${m.id}"><span class="orole ${m.role}">${ORL[m.role]}</span><b>${esc(m.name)}${m.id===CLD.u.id?' (you)':''}</b><small>Stage ${m.best}<br>${ago(m.last)}</small></button>`).join('')}</div>${hw('Roles',`<b>Lightbearer</b> leads the Order: changes settings, promotes and removes anyone, and can hand the light to another member.<br><b>Wickkeepers</b> accept join requests and remove Embers.<br><b>Embers</b> are members.<br><br>If the Lightbearer leaves, the longest-serving Wickkeeper takes over (or the longest-serving Ember).`)}<button class="btn ghost" id="oLeave" style="margin-top:10px;width:100%">Leave Order</button>`}
+   else if(ORD.cv==='chat'){h+=`<div class="card ochat"><div class="msgs" id="ochL">${ORD.chat.length?ORD.chat.map(m=>`<div class="m ${m.user_id===CLD.u.id?'mine':''}"><b>${esc(m.name||'Warden')}<small>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></b>${esc(m.msg)}</div>`).join(''):'<p class="sub">No messages yet. Say hello!</p>'}</div><div class="send"><input id="ochI" maxlength="200" placeholder="Write a message" autocomplete="off" enterkeyhint="send"><button class="btn grn" id="ochGo">Send</button></div></div>`}
+   else if(ORD.cv==='req'){h+=`<div class="card">${me.requests.length?me.requests.map(r=>`<div class="omem"><b>${esc(r.name)}</b><small>Stage ${r.best}</small><button class="btn grn" data-oacc="${r.id}">Accept</button><button class="btn ghost" data-odec="${r.id}">No</button></div>`).join(''):'<p class="sub">No requests right now.</p>'}</div>`}
+   else{h+=`<div class="card"><h3>Order settings</h3><label class="ofld">Description<textarea id="oeD" maxlength="200">${esc(o.descr)}</textarea></label>${pick()}<label class="ofld">Lowest best stage to join<input id="oeM" type="number" min="0" inputmode="numeric" value="${o.min_stage}"></label><button class="btn grn" id="oeGo" style="margin-top:12px;width:100%">Save</button></div>`}
+  }
+  P.innerHTML=h;
+  for(const id in keep){const e=document.getElementById(id);if(!e)continue;e.value=keep[id][0];if(keep[id][1]){e.focus();try{e.setSelectionRange(keep[id][2],keep[id][2])}catch(_){}}}
+  {const L=document.getElementById('ochL');if(L&&ORD.chatNew){L.scrollTop=L.scrollHeight;ORD.chatNew=0}}
+  {const i=document.getElementById('ochI');if(i)i.onkeydown=e=>{if(e.key==='Enter')ordSay()};const q=document.getElementById('ordQ');if(q){if(!keep.ordQ)q.value=ORD.q;q.onkeydown=e=>{if(e.key==='Enter')document.getElementById('ordS').click()}}}
+ }
  if(tab==='lb'){
   h+=`<div class="seg gseg"><button data-lbk="all" class="${LB.k==='all'?'on':''}">All time</button><button data-lbk="week" class="${LB.k==='week'?'on':''}">This week</button></div>`;
   h+=hw('Leaderboard',`All time ranks Wardens by their best stage ever. This week ranks the highest stage reached since Monday (UTC), so a fresh Rekindle run can still climb. Ranks update about every 30 seconds while you play signed in.`);
@@ -2527,7 +2572,7 @@ function renderPanel(){
   else{const me=L.find(r=>r.me);
    if(CLD.u)h+=`<div class="card lbme"><div><p class="sub" style="margin:0">Your rank</p><div class="lbbig">${me?'#'+me.rank:'–'}</div></div><div style="margin-left:auto;text-align:right"><p class="sub" style="margin:0">${LB.k==='week'?'Best this week':'Best stage'}</p><div class="lbbig">${me?me.stage:'–'}</div></div></div>`;
    if(!L.length)h+=`<div class="card"><p>No Wardens ranked yet. Be the first!</p></div>`;
-   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${esc(r.name)}</span><span class="sg">Stage ${r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">Stage ${me.stage}</span></li>`:''}</ol></div>`}
+   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${r.tag?`<i class="otag">[${esc(r.tag)}]</i>`:''}${esc(r.name)}</span><span class="sg">Stage ${r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">Stage ${me.stage}</span></li>`:''}</ol></div>`}
   P.innerHTML=h;
  }
  if(tab==='more'){
@@ -2650,6 +2695,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.fb){fbOpen(t.dataset.fb);return}
  if(t.dataset.lbk){LB.k=t.dataset.lbk;dirty=true;lbLoad();return}
  if(t.id==='lbR'){lbLoad();return}
+ if(tab==='ord'&&ordClick(t))return;
  if(t.id==='wipe'){modal('<h2>Start over?</h2><p>This deletes all progress, including Embers and skill trees.</p>',[['Cancel','ghost',null],['Delete everything','',()=>{load(fresh());gDirty=1;GC={};gPick=null;save();en=null;respawn=.2;dirty=true;buildSkills()}]]);return}
 });
 function doBuy(t){
@@ -2825,8 +2871,44 @@ async function enterOnline(u){CLD.u=u;await sbName();
  try{if(use)localStorage.setItem(SAVE_KEY,JSON.stringify(use));else localStorage.removeItem(SAVE_KEY);localStorage.setItem('ws-owner',u.id)}catch(e){}
  if(use&&use!==cl){const r=await sb.from('saves').upsert({user_id:u.id,data:use,best:use.best|0});if(r.error)throw r.error}
  go()}
+const OCOST=1000,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
+const ORL={leader:'Lightbearer',officer:'Wickkeeper',member:'Ember'};
+const ORD={me:undefined,v:'find',cv:'mem',q:'',list:null,chat:[],err:'',d:{em:'flame',col:'#e0503f',jt:'open'},t:0};
+const oEm=(o,big)=>`<span class="oem${big?' big':''}" style="--oc:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#e0503f'}">${NIC[o.emblem]||NIC.flame}</span>`;
+const ago=t=>{if(!t)return'';const m=(Date.now()-new Date(t))/6e4;return m<5?'online':m<60?Math.floor(m)+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'};
+async function ordRpc(fn,args){const c=sbGet();if(!c)throw new Error("Orders need the game's website. They can't load on this link.");const {data,error}=await c.rpc(fn,args||{});if(error)throw new Error(error.message||'Something went wrong');return data}
+async function ordLoad(){if(!CLD.u){dirty=true;return}ORD.err='';try{if(CLD.u){CLD.d=1;await cloudPush()}const v=await ordRpc('order_view',{});ORD.me=v||null;if(v){const o=v.order;if(ORD.cv!=='set')ORD.d={em:o.emblem,col:o.color,jt:o.join_type};if(ORD.cv==='chat')await ordChat()}else{ORD.d={em:'flame',col:'#e0503f',jt:'open'};await ordList()}}catch(e){ORD.err=e.message}ORD.t=Date.now();dirty=true}
+async function ordList(){try{ORD.list=await ordRpc('order_list',{p_q:ORD.q||null})||[]}catch(e){ORD.err=e.message}dirty=true}
+async function ordChat(){if(!ORD.me)return;const {data,error}=await sb.from('order_chat').select('id,user_id,name,msg,created_at').eq('order_id',ORD.me.order.id).order('id',{ascending:false}).limit(60);if(error)return;const L=(data||[]).reverse(),a=ORD.chat.length?ORD.chat[ORD.chat.length-1].id:0,b=L.length?L[L.length-1].id:0;if(a!==b||L.length!==ORD.chat.length){ORD.chat=L;ORD.chatNew=1;dirty=true}}
+async function ordDo(fn,args,ok){try{const r=await ordRpc(fn,args);if(ok)toast(typeof ok==='function'?ok(r):ok);await ordLoad();return r}catch(e){toast(e.message);return null}}
+async function ordSay(){const i=document.getElementById('ochI');const m=(i&&i.value||'').trim();if(!m)return;i.value='';try{await ordRpc('order_say',{p_msg:m});await ordChat()}catch(e){toast(e.message);i.value=m}}
+function ordClick(t){const D=t.dataset;
+ if(t.id==='ordR'){ordLoad();return 1}
+ if(D.ov){ORD.v=D.ov;dirty=true;if(D.ov==='find')ordList();return 1}
+ if(D.ocv){ORD.cv=D.ocv;ORD.chatNew=1;dirty=true;if(D.ocv==='chat')ordChat();if(D.ocv==='set'&&ORD.me){const o=ORD.me.order;ORD.d={em:o.emblem,col:o.color,jt:o.join_type}}return 1}
+ if(D.oem){ORD.d.em=D.oem;dirty=true;return 1}if(D.ocol){ORD.d.col=D.ocol;dirty=true;return 1}if(D.ojt){ORD.d.jt=D.ojt;dirty=true;return 1}
+ if(t.id==='ordS'){ORD.q=(document.getElementById('ordQ').value||'').trim();ORD.list=null;dirty=true;ordList();return 1}
+ if(D.ojoin){ordDo('order_join',{p_id:D.ojoin},r=>r==='joined'?'Welcome to your new Order!':'Request sent');return 1}
+ if(D.ocx){ordDo('order_cancel_request',{p_id:D.ocx},'Request cancelled');return 1}
+ if(t.id==='ocGo'){const g=id=>(document.getElementById(id).value||'').trim(),n=g('ocN').replace(/\s+/g,' '),tg=g('ocT').toUpperCase(),mn=Math.max(0,Math.floor(+g('ocM')||0));
+  if(!/^[A-Za-z0-9 '-]{3,20}$/.test(n)){toast('Name: 3–20 letters, numbers or spaces');return 1}if(!/^[A-Z0-9]{2,4}$/.test(tg)){toast('Tag: 2–4 letters or numbers');return 1}
+  if(S.gems<OCOST){toast(`You need ${OCOST} Starglass`);return 1}
+  // shortcut: Starglass is only checked on this device (saves are client-side); move the charge to the server if cheating shows up.
+  ordRpc('order_create',{p_name:n,p_tag:tg,p_emblem:ORD.d.em,p_color:ORD.d.col,p_descr:g('ocD'),p_join:ORD.d.jt,p_min:mn}).then(()=>{S.gems-=OCOST;save();toast(`[${tg}] ${n} is founded!`);ORD.cv='mem';ordLoad()}).catch(e=>toast(e.message));return 1}
+ if(t.id==='oeGo'){ordDo('order_edit',{p_descr:document.getElementById('oeD').value,p_emblem:ORD.d.em,p_color:ORD.d.col,p_join:ORD.d.jt,p_min:Math.max(0,Math.floor(+document.getElementById('oeM').value||0))},'Settings saved');return 1}
+ if(t.id==='ochGo'){ordSay();return 1}
+ if(D.oacc){ordDo('order_answer',{p_user:D.oacc,p_accept:true},'Accepted');return 1}
+ if(D.odec){ordDo('order_answer',{p_user:D.odec,p_accept:false},'Declined');return 1}
+ if(t.id==='oLeave'){const alone=ORD.me.members.length===1;modal(`<h2>Leave Order?</h2><p>${alone?'You are the last member, so the Order will be disbanded.':ORD.me.my_role==='leader'?'Your role passes to the longest-serving Wickkeeper or Ember.':'You can join another Order right away.'}</p>`,[['Stay','ghost',null],['Leave','red',()=>ordDo('order_leave',{},'You left the Order').then(()=>{ORD.chat=[];ORD.cv='mem'})]]);return 1}
+ if(D.omem){const me=ORD.me,m=me.members.find(x=>x.id===D.omem);if(!m||m.id===CLD.u.id)return 1;const lead=me.my_role==='leader',off=me.my_role==='officer',B=[];
+  if(lead){if(m.role==='member')B.push(['Make Wickkeeper','grn',()=>ordDo('order_set_role',{p_user:m.id,p_role:'officer'},`${m.name} is now a Wickkeeper`)]);else B.push(['Make Ember','ghost',()=>ordDo('order_set_role',{p_user:m.id,p_role:'member'},`${m.name} is now an Ember`)]);
+   B.push(['Hand over the light','ghost',()=>modal(`<h2>Make ${esc(m.name)} Lightbearer?</h2><p>They lead the Order and you become a Wickkeeper.</p>`,[['Cancel','ghost',null],['Hand over','grn',()=>ordDo('order_set_role',{p_user:m.id,p_role:'leader'},`${m.name} is the new Lightbearer`)]])])}
+  if(lead||(off&&m.role==='member'))B.push(['Remove','red',()=>modal(`<h2>Remove ${esc(m.name)}?</h2>`,[['Cancel','ghost',null],['Remove','red',()=>ordDo('order_kick',{p_user:m.id},`${m.name} was removed`)]])]);
+  B.push(['Close','ghost',null]);modal(`<h2 class="omod">${esc(m.name)}</h2><p>${ORL[m.role]} · best stage ${m.best} · ${ago(m.last)||'not seen yet'}</p>`,B);return 1}
+ return 0}
+setInterval(()=>{if(!open||tab!=='ord'||!CLD.u||!sb||document.hidden)return;if(ORD.me&&ORD.cv==='chat')ordChat();if(Date.now()-ORD.t>30000)ordLoad()},5000);
 async function lbLoad(){const c=sbGet();if(!c){LB.err="Leaderboards need the game's website. They can't load on this link.";dirty=true;return}
- LB.err='';dirty=true;try{if(CLD.u){CLD.d=1;await cloudPush()}const {data,error}=await c.rpc('leaderboard',{kind:LB.k});if(error)throw error;LB[LB.k]=data||[];LB.at=Date.now()}catch(e){LB.err=niceErr(e).replace('Play offline for now.','Leaderboards need the game\'s website.')}dirty=true}
+ LB.err='';dirty=true;try{if(CLD.u){CLD.d=1;await cloudPush()}const {data,error}=await c.rpc('ranks',{kind:LB.k});if(error)throw error;LB[LB.k]=data||[];LB.at=Date.now()}catch(e){LB.err=niceErr(e).replace('Play offline for now.','Leaderboards need the game\'s website.')}dirty=true}
 async function cloudPush(){if(ATT||!CLD.u||!CLD.d||!sb)return;CLD.d=0;try{const r=await sb.from('saves').upsert({user_id:CLD.u.id,data:S,best:S.best|0});if(r.error)CLD.d=1}catch(e){CLD.d=1}}
 async function acctBtn(){if(CLD.u){await cloudPush();try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('ws-owner')}catch(e){}}
  try{sessionStorage.removeItem('ws-go')}catch(e){}history.replaceState?location.replace(location.href.split('#')[0]):location.reload();setTimeout(()=>location.reload(),200)}
@@ -2847,7 +2929,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
-window.WT={rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={get CLD(){return CLD},rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold-=b.cost;S.cl[i]+=b.n}}};
 }
 </script>
