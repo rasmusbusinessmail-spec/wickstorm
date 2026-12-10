@@ -1134,14 +1134,14 @@ const pc=x=>(x*100>=1e7?fmt(x*100):x*100>=1000?Math.round(x*100).toLocaleString(
 const HI={};HEIR.forEach(h=>HI[h.id]=h);
 const hL=id=>(S.h&&S.h[id])||0;
 const EXPH=new Set(["rimeb","snowo","icic","glach","frostp","gscep","gcoin","gmirr","gfeat","thw","brier","rose","bramb","sap","mbow","mtide","mlamp","mwolf","mveil","anvil","tongs","fbell","hammer","abeye","abfang","abcrown","abcoin","abpearl","dspear","dharp","dprism","dsun","dlark","eflame","ecrown","eblade","epack","eskull","crown", "bell", "lamp", "fang", "prism", "gaunt", "sunst", "flint", "cloak", "heart", "sala", "pearl", "horn", "veil", "chal", "dial", "jar", "bowl", "hunt", "comet", "root", "knuck", "banner", "skull"]);const xm=v=>'×'+(v<100?v.toFixed(2):fmt(v));
-const HEXK=.2;const hvL=(h,L,at)=>{const n=L*(at?2:1);return EXPH.has(h.id)?Math.pow(1+h.v*HEXK,n)-1:n*h.v};
+const HEXK=.5;const hvL=(h,L,at)=>{const n=L*(at?2:1);return EXPH.has(h.id)?Math.pow(1+h.v*HEXK,n)-1:n*h.v};
 const hv=id=>hvL(HI[id],hL(id),S.att&&S.att[id]);
 const hm=id=>1+hv(id);
 const HFX={};HEIR.forEach(h=>{if(h.fx)(HFX[h.fx]=HFX[h.fx]||[]).push(h.id)});
 const hx=c=>{let m=1;if(S.h)for(const id of HFX[c]||[])if(S.h[id])m*=hm(id);return m};
 const hs=c=>{let a=0;if(S.h)for(const id of HFX[c]||[])if(S.h[id])a+=hv(id);return a};
 const ELH={flame:'sala',frost:'pearl',storm:'horn',shade:'veil'};
-const hW=h=>h.p<=7?.02*(1+.5*h.p):.09+.005*(h.p-7);
+const hW=h=>h.p<=7?.1*(1+.5*h.p):.45+.025*(h.p-7);
 const hDmg=()=>{let d=1;for(const id in S.h)d*=Math.pow(1+hW(HI[id]),S.h[id]);return d};
 const hCost=(h,L)=>Math.ceil((1+h.p)*8*Math.pow(L+1,1.5)*Math.pow(1.1,L));
 const hFound=()=>Object.keys(S.h).length+Object.keys(S.hb).length;
