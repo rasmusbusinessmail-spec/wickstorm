@@ -1037,7 +1037,7 @@ const HEIR=[
  {id:'bell',p:0,g:'bell',c:'#ffd36b',n:'Kindred Bell',v:.2,d:x=>`Companion damage ${xm(1+x)}`},
  {id:'lamp',p:0,g:'lamp',c:'#ffcf4a',n:"Miser's Lamp",v:.2,d:x=>`Gold ${xm(1+x)}`},
  {id:'glass',p:0,g:'glass',c:'#f0d9a8',n:'Ember Hourglass',v:.5,max:20,d:x=>`Boss timer +${x.toFixed(1)} s`},
- {id:'boots',p:0,g:'boot',c:'#b5793e',n:'Wayfarer Boots',v:3,max:20,d:x=>`Runs start at stage ${1+Math.round(x)}`},
+ {id:'boots',p:0,g:'boot',c:'#b5793e',n:'Wayfarer Boots',v:.01,max:20,d:x=>`Runs start at ${Math.round(70+100*x)}% of the stage you reached`},
  {id:'mothl',p:0,g:'moth',c:'#ffe08a',n:'Moth Lantern',v:.25,max:20,d:x=>`Golden moth rewards +${pc(x)}`},
  {id:'whet',p:1,g:'gem',c:'#9fb7c9',n:'Spark Whetstone',v:.005,max:30,d:x=>`Crit chance +${(100*x).toFixed(1)}%`},
  {id:'fang',p:1,g:'fang',c:'#f3ead8',n:'Wolf Fang',v:.25,d:x=>`Crit damage ${xm(1+x)}`},
@@ -1898,7 +1898,7 @@ function update(dt){
  for(let i=rings.length-1;i>=0;i--)if(rings[i].life<=0)rings.splice(i,1);
  if(en){en.flash=Math.max(0,en.flash-dt);en.sq=Math.max(0,en.sq-dt);en.kb=Math.max(0,(en.kb||0)-dt*6)}
  lanternPulse=Math.max(0,lanternPulse-dt*3);shake=Math.max(0,shake-dt);
- advT-=dt;if(advT<=0){advT=1;const e=embersFor(S.maxStage);if(e>0){const r=e/Math.max(1,S.run/60);if(r>S.peak)S.peak=r}}
+ advT-=dt;if(advT<=0){advT=1;const e=runEmb();if(e>0){const r=e/Math.max(1,S.run/60);if(r>S.peak)S.peak=r}}
  saveT+=dt;if(saveT>10){saveT=0;save()}
 }
 
@@ -2484,7 +2484,7 @@ function renderPanel(){
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
  }
  if(tab==='rek'){
-  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${1+Math.round(hv('boots'))}. You earn Embers to spend on Heirlooms. Gold, Warden, companion and skill levels reset. Heirlooms, skill trees, gear and companions stay.`)}
+  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${rekStart()}. You earn Embers to spend on Heirlooms. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay.`)}
    <div class="big" id="advE" style="margin-top:8px"></div><p id="advT"></p><div class="row" style="margin-top:10px"><span class="sub" id="advR"></span><button class="btn" id="rekBtn">Rekindle</button></div></div>`;
   const all=hFound()>=HEIR.length;
   h+=`<div class="seg gseg">${[['h','Heirlooms'],['a','Attune'],['b','Barrow']].map(([k,n])=>`<button data-rv="${k}" class="${rView===k?'on':''}">${n}${k==='b'&&Object.keys(S.hb).length?` (${Object.keys(S.hb).length})`:''}${k==='a'&&!all?' 🔒':''}</button>`).join('')}</div>`;
@@ -2513,10 +2513,10 @@ function renderPanel(){
    for(const x of bl)h+=`<div class="card hcard"><div class="row"><span class="hib">${hIco(x)}</span><div class="hmid"><h3>${x.n}</h3><p>${x.d(hvL(x,1,0))} per level</p></div><button class="buy emb" data-hr="${x.id}" id="hr-${x.id}"><span>Restore</span><small>${fmt(discCost())}</small></button></div></div>`;
   }
   P.innerHTML=h;
-  reg('advE',el=>setText(el,'+'+fmt(embersFor(S.maxStage))+' Embers'));
-  reg('advT',el=>{const e=embersFor(S.maxStage);if(!e){setText(el,`Reach stage 25 in this run to Rekindle. Best this run: ${S.maxStage}.`);return}setText(el,`Best this run: stage ${S.maxStage}.${hL('ledger')?` Includes +${pc(hv('ledger'))} from The Ashen Ledger.`:''} You have ${fmt(S.emb)} Embers.`)});
+  reg('advE',el=>setText(el,'+'+fmt(runEmb())+' Embers'));
+  reg('advT',el=>{const e=runEmb();if(!e){setText(el,S.maxStage<25?`Reach stage 25 in this run to Rekindle. Best this run: ${S.maxStage}.`:`Get past stage ${S.rs} (where this run started) to Rekindle again.`);return}setText(el,`Best this run: stage ${S.maxStage}.${hL('ledger')?` Includes +${pc(hv('ledger'))} from The Ashen Ledger.`:''} You have ${fmt(S.emb)} Embers.`)});
   reg('advR',el=>{const a=advice();setText(el,a.msg);$('#advc').classList.toggle('go',a.ok)});
-  reg('rekBtn',el=>{el.disabled=!embersFor(S.maxStage)});
+  reg('rekBtn',el=>{el.disabled=!runEmb()});
   if(rView==='h'){
    reg('hdmV',el=>setText(el,'×'+fmt(hDmg())));
    if($('#hDisc'))reg('hDisc',el=>{const c=discCost();setText($('#hDiscC'),fmt(c)+' Embers');el.disabled=S.emb<c;el.classList.toggle('can',S.emb>=c)});
@@ -2615,7 +2615,7 @@ function hAttune(){const c=attCost();if(S.emb<c)return;let el=HEIR.filter(x=>att
  S.emb-=c;S.att[x.id]=1;sfx('flare');dirty=true;modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n} attuned!</h2><p>Its effect is doubled: ${x.d(hv(x.id))}.</p></div>`,[['Nice','',null]])}
 function hRestore(id){const c=discCost();if(S.emb<c||!S.hb[id])return;S.emb-=c;delete S.hb[id];S.h[id]=1;sfx('buy');toast(`${HI[id].n} restored`);dirty=true}
 function advice(){
- const e=embersFor(S.maxStage);if(!e)return{ok:false,msg:'Not yet available'};
+ const e=runEmb();if(!e)return{ok:false,msg:'Not yet available'};
  const rate=e/Math.max(1,S.run/60);
  if(S.fails>=2)return{ok:true,msg:'Good time: you are stuck at a boss'};
  if(S.peak>0&&rate<.7*S.peak)return{ok:true,msg:'Good time: your Ember gain is slowing down'};
@@ -2685,7 +2685,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.sel){treeSel[NODE[t.dataset.sel].tree]=t.dataset.sel;dirty=true;return}
  if(t.dataset.et){const e=ETREE.find(x=>x.id===t.dataset.et),l=E(e.id),c=etCost(e,l);if(l<e.max&&S.emb>=c){S.emb-=c;S.et[e.id]=l+1;sfx('buy');dirty=true}return}
  if(t.id==='etReset'){let back=0;ETREE.forEach(e=>{for(let l=0;l<E(e.id);l++)back+=etCost(e,l)});S.emb+=back;S.et={};dirty=true;toast(`Refunded ${back} Embers`);return}
- if(t.id==='rekBtn'){const e=embersFor(S.maxStage);if(!e)return;modal(`<h2>Rekindle?</h2><p>You will get <b>${fmt(e)} Embers</b> and restart from stage ${1+Math.round(hv('boots'))}. Gold, Warden, companion and skill levels reset. Heirlooms, skill trees, gear and companions stay.</p>`,[['Not yet','ghost',null],['Rekindle','',()=>rekindle()]]);return}
+ if(t.id==='rekBtn'){const e=runEmb();if(!e)return;modal(`<h2>Rekindle?</h2><p>You will get <b>${fmt(e)} Embers</b> and restart from stage ${rekStart()}. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay.</p>`,[['Not yet','ghost',null],['Rekindle','',()=>rekindle()]]);return}
  if(t.dataset.set){const k=t.dataset.set;S.set[k]=!S.set[k];t.setAttribute('aria-checked',S.set[k]);if(k==='snd'&&S.set.snd)audioInit();return}
  if(t.id==='exp'){$('#sbox').innerHTML=`<textarea id="code" readonly></textarea><button class="btn ghost" id="copy" style="margin-top:6px">Copy</button>`;$('#code').value=exportCode();return}
  if(t.id==='copy'){navigator.clipboard.writeText($('#code').value).then(()=>toast('Copied'),()=>{$('#code').select();toast('Select and copy the code')});return}
@@ -2744,11 +2744,15 @@ function treeClick(id,ui){
  if(id==='lAuto'||id==='kSix')dirty=true;
  if(!ui)dirty=true;
 }
+// Rekindle restarts at 70% of this run's best stage (+1%/Wayfarer Boots level) with a slice of this run's Warden and companion spending back as Gold.
+const runEmb=()=>S.maxStage>(S.rs||1)?embersFor(S.maxStage):0;
+const REKG=.03,rekStart=()=>Math.max(1,Math.floor(S.maxStage*(.7+hv('boots'))));
+const runSpent=()=>{let g=0;for(let L=1;L<S.wl;L++)g+=wCost(L);S.cl.forEach((L,i)=>{for(let k=1;k<L;k++)g+=compCost(i,k)});return g};
 function rekindle(force){
- const e=embersFor(S.maxStage);if(!e&&!force)return;
+ const e=runEmb();if(!e&&!force)return;
  S.emb+=e;S.embTot+=e;S.rek++;S.st.reks++;{const g=Math.min(500,embBase(S.maxStage)*2);S.gems+=g;setTimeout(()=>toast(`Rekindle bonus: +${g} Starglass`),600)}
- const st=1+Math.round(hv('boots'));
- Object.assign(S,{sl:{},gold:st>1?GOLD(st)*60:0,stage:st,wave:1,wk:0,maxStage:st,wl:1,cl:COMPS.map(c=>S.own[c.id]?1:0),farm:false,flare:0,run:0,peak:0,fails:0,farmKills:0});
+ const st=rekStart(),g0=st>1?Math.max(GOLD(st)*60,REKG*runSpent()):0;
+ Object.assign(S,{rs:st,sl:{},gold:g0,stage:st,wave:1,wk:0,maxStage:st,wl:1,cl:COMPS.map(c=>S.own[c.id]?1:0),farm:false,flare:0,run:0,peak:0,fails:0,farmKills:0});
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
