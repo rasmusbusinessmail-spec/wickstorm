@@ -1819,7 +1819,7 @@ function kill(){
 function goldTarget(){const g=document.getElementById('cGold'),c=cv.getBoundingClientRect();if(!g)return{x:W,y:0};const r=g.getBoundingClientRect();return{x:r.left-c.left+8,y:r.top-c.top+10}}
 let bumpT=0;function bumpGold(){const now=performance.now();if(now-bumpT<120)return;bumpT=now;const el=document.getElementById('cGold').parentNode;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function onBest(ob){
- if(Math.floor((S.best-1)/10)>Math.floor((ob-1)/10)){const isl=Math.floor((S.best-1)/10),g=20+Math.min(180,4*isl);S.gems+=g;const et=isl%50===0?'star':isl%10===0?'glow':'wild';eggs()[et]++;S.fs+=3;toast(`Island cleared! +${g} Starglass, a ${EGI[et].n} and 3 Forge Shards`)}
+ if(Math.floor((S.best-1)/10)>Math.floor((ob-1)/10)){const isl=Math.floor((S.best-1)/10),g=20+Math.min(180,4*isl);S.gems+=g;const et=isl%50===0?'star':isl%10===0?'glow':'wild';eggs()[et]++;toast(`Island cleared! +${g} Starglass and a ${EGI[et].n}`)}
  SKILLS.forEach(s=>{if(ob<s.u&&S.best>=s.u){toast(`New skill: ${s.n}`);buildSkills()}});
  if(Math.floor(ob/PTS_EVERY)<Math.floor(S.best/PTS_EVERY)){toast('+1 skill point! Spend it in Skills');sfx('flare')}
  if(ob<25&&S.best>=25)toast('Rekindle unlocked: see the Rekindle tab');
@@ -2789,7 +2789,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v49.2 2026-12-11';
+const GAME_V='v49.3 2026-12-11';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
