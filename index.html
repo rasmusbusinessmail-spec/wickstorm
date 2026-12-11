@@ -1060,23 +1060,23 @@ const etCost=(e,l)=>Math.ceil(e.base*Math.pow(1.45,l));
 const POOLS=['Hearth','Wilds','Lore','Kin','Stars','Tides','Ashes','Void','Rime','Gilded','Thorns','Moon','Forge','Abyss','Dawn','Eternal'];
 const PCOL=['#c98a4b','#4fae44','#3d8fe0','#a35be0','#e8b31f','#2fcfc0','#8a8f98','#dd3b34','#7fc8f0','#e2b93b','#4f8f3a','#9a9cf0','#d9622f','#2d5c9a','#f09a5a','#c7b8ff'];
 const HEIR=[
- {id:'crown',p:0,g:'crown',c:'#ffb547',n:'Cinder Crown',v:.2,d:x=>`Tap damage ${xm(1+x)}`},
- {id:'bell',p:0,g:'bell',c:'#ffd36b',n:'Kindred Bell',v:.2,d:x=>`Companion damage ${xm(1+x)}`},
- {id:'lamp',p:0,g:'lamp',c:'#ffcf4a',n:"Miser's Lamp",v:.2,d:x=>`Gold ${xm(1+x)}`},
+ {id:'crown',p:0,g:'crown',c:'#ffb547',n:'Cinder Crown',v:.2,d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'bell',p:0,g:'bell',c:'#ffd36b',n:'Kindred Bell',v:.2,d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'lamp',p:0,g:'lamp',c:'#ffcf4a',n:"Miser's Lamp",v:.2,d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'glass',p:0,g:'glass',c:'#f0d9a8',n:'Ember Hourglass',v:.5,max:20,d:x=>`Boss timer +${x.toFixed(1)} s`},
  {id:'boots',p:0,g:'boot',c:'#b5793e',n:'Wayfarer Boots',v:.01,max:20,d:x=>`Runs start at ${Math.round(70+100*x)}% of the stage you reached`},
  {id:'mothl',p:0,g:'moth',c:'#ffe08a',n:'Moth Lantern',v:.25,max:20,d:x=>`Golden moth rewards +${pc(x)}`},
  {id:'whet',p:1,g:'gem',c:'#9fb7c9',n:'Spark Whetstone',v:.005,max:30,d:x=>`Crit chance +${(100*x).toFixed(1)}%`},
- {id:'fang',p:1,g:'fang',c:'#f3ead8',n:'Wolf Fang',v:.25,d:x=>`Crit damage ${xm(1+x)}`},
- {id:'prism',p:1,g:'prism',c:'#a9e4ff',n:'Glint Prism',v:.2,d:x=>`Glint damage ${xm(1+x)}`},
+ {id:'fang',p:1,g:'fang',c:'#f3ead8',n:'Wolf Fang',v:.25,d:x=>`Crit damage ${xm(D(x).add(1))}`},
+ {id:'prism',p:1,g:'prism',c:'#a9e4ff',n:'Glint Prism',v:.2,d:x=>`Glint damage ${xm(D(x).add(1))}`},
  {id:'bellow',p:1,g:'bellows',c:'#d08a52',n:'Dawn Bellows',v:.04,max:50,d:x=>`Flare charges +${pc(x)} faster`},
- {id:'gaunt',p:1,g:'fist',c:'#9aa0a6',n:'Iron Gauntlet',v:.15,d:x=>`Boss damage ${xm(1+x)}`},
+ {id:'gaunt',p:1,g:'fist',c:'#9aa0a6',n:'Iron Gauntlet',v:.15,d:x=>`Boss damage ${xm(D(x).add(1))}`},
  {id:'quilt',p:1,g:'quilt',c:'#e07a8a',n:'Patchwork Quilt',v:1,max:8,d:x=>`Offline time +${Math.round(x)} h, offline Gold +${pc(x*.25)}`},
  {id:'ledger',p:2,g:'book',c:'#6b4fa0',n:'The Ashen Ledger',v:.15,d:x=>`+${pc(x)} Embers from every Rekindle`},
- {id:'sunst',p:2,g:'sun',c:'#ffcf4a',n:'Sunstone',v:.05,d:x=>`Skill power ${xm(1+x)}`},
+ {id:'sunst',p:2,g:'sun',c:'#ffcf4a',n:'Sunstone',v:.05,d:x=>`Skill power ${xm(D(x).add(1))}`},
  {id:'taper',p:2,g:'candle',c:'#f6ead0',n:'Quick Taper',v:.01,max:30,d:x=>`Skill cooldowns −${pc(x)}`},
  {id:'lwick',p:2,g:'candle',c:'#ffb547',n:'Long Wick',v:.02,max:50,d:x=>`Skills last +${pc(x)} longer`},
- {id:'flint',p:2,g:'gem',c:'#ff7a3d',n:'Flint and Steel',v:.25,d:x=>`Flare damage ${xm(1+x)}`},
+ {id:'flint',p:2,g:'gem',c:'#ff7a3d',n:'Flint and Steel',v:.25,d:x=>`Flare damage ${xm(D(x).add(1))}`},
  {id:'seal',p:2,g:'coin',c:'#dd3b34',n:'Wax Seal',v:.1,max:30,d:x=>`Forge Shards from selling gear +${pc(x)}`},
  {id:'collar',p:3,g:'knot',c:'#5fd4ff',n:'Star Collar',v:.03,max:30,d:x=>`Companion specials charge +${pc(x)} faster`},
  {id:'map',p:3,g:'map',c:'#e8d3a0',n:"Wanderer's Map",v:.1,d:x=>`Expedition rewards +${pc(x)}`},
@@ -1084,84 +1084,84 @@ const HEIR=[
  {id:'bracer',p:3,g:'fist',c:'#c08bff',n:'Combo Bracer',v:5,max:40,d:x=>`Combo cap +${Math.round(x)} taps`},
  {id:'lcoin',p:3,g:'coin',c:'#ffd36b',n:'Lucky Coin',v:.02,max:25,d:x=>`Golden moths come +${pc(x)} more often`},
  {id:'purse',p:3,g:'lamp',c:'#7a5a2a',n:'Thrifty Purse',v:.02,max:25,d:x=>`Warden and companion levels cost −${pc(x)}`},
- {id:'cloak',p:4,g:'cloak',c:'#3d5fa8',n:'Starwoven Cloak',v:.3,d:x=>`Tap damage ${xm(1+x)}`},
+ {id:'cloak',p:4,g:'cloak',c:'#3d5fa8',n:'Starwoven Cloak',v:.3,d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'compass',p:4,g:'compass',c:'#e8b31f',n:'Moon Compass',v:.03,max:20,d:x=>`Free chest comes −${pc(x)} sooner`},
  {id:'twin',p:4,g:'candle',c:'#fff3c4',n:'Twin Candle',v:.01,max:25,d:x=>`${pc(x)} chance for double Gold per kill`},
  {id:'scale',p:4,g:'gem',c:'#4fae44',n:'Dragon Scale',v:.05,d:x=>`Element advantage +${pc(x)}`},
  {id:'eye',p:4,g:'eye',c:'#a9e4ff',n:'Glass Eye',v:.03,max:30,d:x=>`Glints appear +${pc(x)} more often`},
- {id:'heart',p:4,g:'heart',c:'#ff5a4a',n:'Ember Heart',v:.1,d:x=>`All damage ${xm(1+x)}`},
- {id:'sala',p:5,g:'gem',c:'#ff7a3d',n:'Salamander Scale',v:.25,d:x=>`Flame companions ${xm(1+x)} damage`},
- {id:'pearl',p:5,g:'pearl',c:'#bfe6ff',n:'Frost Pearl',v:.25,d:x=>`Frost companions ${xm(1+x)} damage`},
- {id:'horn',p:5,g:'horn',c:'#ffe04a',n:'Thunder Horn',v:.25,d:x=>`Storm companions ${xm(1+x)} damage`},
- {id:'veil',p:5,g:'cloak',c:'#c08bff',n:'Night Veil',v:.25,d:x=>`Shade companions ${xm(1+x)} damage`},
- {id:'chal',p:5,g:'bell',c:'#ff9b3d',n:'Rain Chalice',v:.2,d:x=>`Ember Rain ${xm(1+x)} taps`},
- {id:'dial',p:5,g:'sun',c:'#ffcf4a',n:'Golden Sundial',v:.15,d:x=>`Golden Hour Gold ${xm(1+x)}`},
- {id:'jar',p:6,g:'lamp',c:'#c9d6ff',n:'Storm Jar',v:.15,d:x=>`Wick Storm power ${xm(1+x)}`},
- {id:'bowl',p:6,g:'pearl',c:'#d9ecff',n:'Stillwater Bowl',v:.15,d:x=>`Stillness power ${xm(1+x)}`},
+ {id:'heart',p:4,g:'heart',c:'#ff5a4a',n:'Ember Heart',v:.1,d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'sala',p:5,g:'gem',c:'#ff7a3d',n:'Salamander Scale',v:.25,d:x=>`Flame companions ${xm(D(x).add(1))} damage`},
+ {id:'pearl',p:5,g:'pearl',c:'#bfe6ff',n:'Frost Pearl',v:.25,d:x=>`Frost companions ${xm(D(x).add(1))} damage`},
+ {id:'horn',p:5,g:'horn',c:'#ffe04a',n:'Thunder Horn',v:.25,d:x=>`Storm companions ${xm(D(x).add(1))} damage`},
+ {id:'veil',p:5,g:'cloak',c:'#c08bff',n:'Night Veil',v:.25,d:x=>`Shade companions ${xm(D(x).add(1))} damage`},
+ {id:'chal',p:5,g:'bell',c:'#ff9b3d',n:'Rain Chalice',v:.2,d:x=>`Ember Rain ${xm(D(x).add(1))} taps`},
+ {id:'dial',p:5,g:'sun',c:'#ffcf4a',n:'Golden Sundial',v:.15,d:x=>`Golden Hour Gold ${xm(D(x).add(1))}`},
+ {id:'jar',p:6,g:'lamp',c:'#c9d6ff',n:'Storm Jar',v:.15,d:x=>`Wick Storm power ${xm(D(x).add(1))}`},
+ {id:'bowl',p:6,g:'pearl',c:'#d9ecff',n:'Stillwater Bowl',v:.15,d:x=>`Stillness power ${xm(D(x).add(1))}`},
  {id:'well',p:6,g:'coin',c:'#a9e4ff',n:'Wishing Well',v:.05,max:20,d:x=>`Free chest Starglass +${pc(x)}`},
- {id:'hunt',p:6,g:'horn',c:'#b5793e',n:"Hunter's Horn",v:.2,d:x=>`Damage to normal enemies ${xm(1+x)}`},
+ {id:'hunt',p:6,g:'horn',c:'#b5793e',n:"Hunter's Horn",v:.2,d:x=>`Damage to normal enemies ${xm(D(x).add(1))}`},
  {id:'plume',p:6,g:'feather',c:'#ff7a3d',n:'Phoenix Plume',v:.01,max:30,d:x=>`A Flare keeps ${pc(x)} more of its meter`},
  {id:'tome',p:6,g:'book',c:'#4fae44',n:'Tome of Masters',v:.005,max:20,d:x=>`Tap Mastery gives +${pc(x)} more tap damage per rank`},
- {id:'comet',p:7,g:'comet',c:'#fff3c4',n:'Comet Tail',v:.15,d:x=>`All damage ${xm(1+x)}`},
- {id:'root',p:7,g:'root',c:'#8a5a2a',n:'Ancient Root',v:.4,d:x=>`Gold ${xm(1+x)}`},
- {id:'knuck',p:7,g:'fist',c:'#ff5a4a',n:'Titan Knuckle',v:.4,d:x=>`Tap damage ${xm(1+x)}`},
- {id:'banner',p:7,g:'banner',c:'#4fc48a',n:'Pack Banner',v:.4,d:x=>`Companion damage ${xm(1+x)}`},
- {id:'skull',p:7,g:'skull',c:'#f3ead8',n:'Boss Skull',v:.3,d:x=>`Boss damage ${xm(1+x)}`},
+ {id:'comet',p:7,g:'comet',c:'#fff3c4',n:'Comet Tail',v:.15,d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'root',p:7,g:'root',c:'#8a5a2a',n:'Ancient Root',v:.4,d:x=>`Gold ${xm(D(x).add(1))}`},
+ {id:'knuck',p:7,g:'fist',c:'#ff5a4a',n:'Titan Knuckle',v:.4,d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'banner',p:7,g:'banner',c:'#4fc48a',n:'Pack Banner',v:.4,d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'skull',p:7,g:'skull',c:'#f3ead8',n:'Boss Skull',v:.3,d:x=>`Boss damage ${xm(D(x).add(1))}`},
  {id:'echo',p:7,g:'shell',c:'#ffb0c8',n:'Echo Shell',v:.0005,max:10,d:x=>`Each combo tap adds +${(100*x).toFixed(2)}% more`},
- {id:'rimeb',p:8,g:'fist',c:'#bfe6ff',n:'Rime Brand',v:.3,fx:'tap',d:x=>`Tap damage ${xm(1+x)}`},
- {id:'snowo',p:8,g:'feather',c:'#f3f6ff',n:'Snow Owl Feather',v:.3,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
- {id:'icic',p:8,g:'crown',c:'#a9e4ff',n:'Icicle Crown',v:.3,fx:'crit',d:x=>`Crit damage ${xm(1+x)}`},
- {id:'glach',p:8,g:'heart',c:'#7fc8f0',n:'Glacier Heart',v:.12,fx:'all',d:x=>`All damage ${xm(1+x)}`},
- {id:'frostp',p:8,g:'lamp',c:'#d9ecff',n:'Frost Purse',v:.35,fx:'gold',d:x=>`Gold ${xm(1+x)}`},
+ {id:'rimeb',p:8,g:'fist',c:'#bfe6ff',n:'Rime Brand',v:.3,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'snowo',p:8,g:'feather',c:'#f3f6ff',n:'Snow Owl Feather',v:.3,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'icic',p:8,g:'crown',c:'#a9e4ff',n:'Icicle Crown',v:.3,fx:'crit',d:x=>`Crit damage ${xm(D(x).add(1))}`},
+ {id:'glach',p:8,g:'heart',c:'#7fc8f0',n:'Glacier Heart',v:.12,fx:'all',d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'frostp',p:8,g:'lamp',c:'#d9ecff',n:'Frost Purse',v:.35,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'mitt',p:8,g:'quilt',c:'#e07a8a',n:'Warm Mittens',v:.25,fx:'offl',max:20,d:x=>`Offline Gold +${pc(x)}`},
- {id:'gscep',p:9,g:'crown',c:'#ffd36b',n:'Gilded Scepter',v:.25,fx:'boss',d:x=>`Boss damage ${xm(1+x)}`},
- {id:'gcoin',p:9,g:'coin',c:'#ffcf4a',n:'Midas Coin',v:.4,fx:'gold',d:x=>`Gold ${xm(1+x)}`},
- {id:'gmirr',p:9,g:'prism',c:'#fff3c4',n:'Gold Mirror',v:.3,fx:'glint',d:x=>`Glint damage ${xm(1+x)}`},
- {id:'gfeat',p:9,g:'feather',c:'#ffb547',n:'Gilded Feather',v:.3,fx:'flare',d:x=>`Flare damage ${xm(1+x)}`},
+ {id:'gscep',p:9,g:'crown',c:'#ffd36b',n:'Gilded Scepter',v:.25,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'gcoin',p:9,g:'coin',c:'#ffcf4a',n:'Midas Coin',v:.4,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
+ {id:'gmirr',p:9,g:'prism',c:'#fff3c4',n:'Gold Mirror',v:.3,fx:'glint',d:x=>`Glint damage ${xm(D(x).add(1))}`},
+ {id:'gfeat',p:9,g:'feather',c:'#ffb547',n:'Gilded Feather',v:.3,fx:'flare',d:x=>`Flare damage ${xm(D(x).add(1))}`},
  {id:'gnest',p:9,g:'shell',c:'#e8d3a0',n:'Golden Nest',v:.04,fx:'hatch',max:15,d:x=>`Eggs hatch ${pc(x)} faster`},
  {id:'gscale',p:9,g:'coin',c:'#c9a052',n:'Merchant Scale',v:.02,fx:'costS',max:20,d:x=>`Skill levels cost −${pc(x)}`},
- {id:'thw',p:10,g:'root',c:'#5a9e3a',n:'Thornwhip',v:.4,fx:'tap',d:x=>`Tap damage ${xm(1+x)}`},
- {id:'brier',p:10,g:'crown',c:'#7fbf5a',n:'Brier Crown',v:.4,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
- {id:'rose',p:10,g:'heart',c:'#dd3b34',n:'Blood Rose',v:.35,fx:'crit',d:x=>`Crit damage ${xm(1+x)}`},
- {id:'bramb',p:10,g:'cloak',c:'#4f8f3a',n:'Bramble Shield',v:.3,fx:'boss',d:x=>`Boss damage ${xm(1+x)}`},
- {id:'sap',p:10,g:'gem',c:'#ffb547',n:'Amber Sap',v:.3,fx:'spec',d:x=>`Companion special attacks ${xm(1+x)}`},
+ {id:'thw',p:10,g:'root',c:'#5a9e3a',n:'Thornwhip',v:.4,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'brier',p:10,g:'crown',c:'#7fbf5a',n:'Brier Crown',v:.4,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'rose',p:10,g:'heart',c:'#dd3b34',n:'Blood Rose',v:.35,fx:'crit',d:x=>`Crit damage ${xm(D(x).add(1))}`},
+ {id:'bramb',p:10,g:'cloak',c:'#4f8f3a',n:'Bramble Shield',v:.3,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'sap',p:10,g:'gem',c:'#ffb547',n:'Amber Sap',v:.3,fx:'spec',d:x=>`Companion special attacks ${xm(D(x).add(1))}`},
  {id:'seedp',p:10,g:'quilt',c:'#b5793e',n:'Seed Pouch',v:.01,fx:'gearC',max:15,d:x=>`Boss gear drop chance +${pc(x)}`},
- {id:'mbow',p:11,g:'horn',c:'#c9cbff',n:'Moonbow',v:.35,fx:'glint',d:x=>`Glint damage ${xm(1+x)}`},
- {id:'mtide',p:11,g:'pearl',c:'#9a9cf0',n:'Moontide Pearl',v:.15,fx:'all',d:x=>`All damage ${xm(1+x)}`},
- {id:'mlamp',p:11,g:'lamp',c:'#e6e6ff',n:'Moon Lamp',v:.1,fx:'skill',d:x=>`Skill power ${xm(1+x)}`},
- {id:'mwolf',p:11,g:'fang',c:'#d9dcf0',n:'Moon Wolf Pelt',v:.3,fx:'norm',d:x=>`Damage to normal enemies ${xm(1+x)}`},
- {id:'mveil',p:11,g:'cloak',c:'#b7b9ff',n:'Silver Veil',v:.45,fx:'gold',d:x=>`Gold ${xm(1+x)}`},
+ {id:'mbow',p:11,g:'horn',c:'#c9cbff',n:'Moonbow',v:.35,fx:'glint',d:x=>`Glint damage ${xm(D(x).add(1))}`},
+ {id:'mtide',p:11,g:'pearl',c:'#9a9cf0',n:'Moontide Pearl',v:.15,fx:'all',d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'mlamp',p:11,g:'lamp',c:'#e6e6ff',n:'Moon Lamp',v:.1,fx:'skill',d:x=>`Skill power ${xm(D(x).add(1))}`},
+ {id:'mwolf',p:11,g:'fang',c:'#d9dcf0',n:'Moon Wolf Pelt',v:.3,fx:'norm',d:x=>`Damage to normal enemies ${xm(D(x).add(1))}`},
+ {id:'mveil',p:11,g:'cloak',c:'#b7b9ff',n:'Silver Veil',v:.45,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'mshard',p:11,g:'gem',c:'#a9e4ff',n:'Moon Shard',v:.05,fx:'gems',max:20,d:x=>`Starglass from the free chest and golden moths +${pc(x)}`},
- {id:'anvil',p:12,g:'fist',c:'#8a8f98',n:'Ember Anvil',v:.5,fx:'tap',d:x=>`Tap damage ${xm(1+x)}`},
- {id:'tongs',p:12,g:'knot',c:'#d9622f',n:'Smith Tongs',v:.5,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
- {id:'fbell',p:12,g:'bellows',c:'#d08a52',n:'Forge Bellows',v:.4,fx:'flare',d:x=>`Flare damage ${xm(1+x)}`},
- {id:'hammer',p:12,g:'fist',c:'#c0c6cc',n:'Titan Hammer',v:.4,fx:'boss',d:x=>`Boss damage ${xm(1+x)}`},
+ {id:'anvil',p:12,g:'fist',c:'#8a8f98',n:'Ember Anvil',v:.5,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'tongs',p:12,g:'knot',c:'#d9622f',n:'Smith Tongs',v:.5,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'fbell',p:12,g:'bellows',c:'#d08a52',n:'Forge Bellows',v:.4,fx:'flare',d:x=>`Flare damage ${xm(D(x).add(1))}`},
+ {id:'hammer',p:12,g:'fist',c:'#c0c6cc',n:'Titan Hammer',v:.4,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
  {id:'cruc',p:12,g:'candle',c:'#ff7a3d',n:'Crucible',v:.1,fx:'fs',max:30,d:x=>`Forge Shards from selling gear +${pc(x)}`},
  {id:'forgem',p:12,g:'map',c:'#e8d3a0',n:'Forgemaster Map',v:.1,fx:'exp',d:x=>`Expedition rewards +${pc(x)}`},
- {id:'abeye',p:13,g:'eye',c:'#5fd4ff',n:'Abyss Eye',v:.45,fx:'crit',d:x=>`Crit damage ${xm(1+x)}`},
- {id:'abfang',p:13,g:'fang',c:'#2d5c9a',n:'Deep Fang',v:.4,fx:'norm',d:x=>`Damage to normal enemies ${xm(1+x)}`},
- {id:'abcrown',p:13,g:'crown',c:'#3d8fe0',n:'Drowned Crown',v:.18,fx:'all',d:x=>`All damage ${xm(1+x)}`},
- {id:'abcoin',p:13,g:'coin',c:'#2fcfc0',n:'Sunken Coin',v:.5,fx:'gold',d:x=>`Gold ${xm(1+x)}`},
- {id:'abpearl',p:13,g:'pearl',c:'#1d2b4d',n:'Black Pearl',v:.4,fx:'spec',d:x=>`Companion special attacks ${xm(1+x)}`},
+ {id:'abeye',p:13,g:'eye',c:'#5fd4ff',n:'Abyss Eye',v:.45,fx:'crit',d:x=>`Crit damage ${xm(D(x).add(1))}`},
+ {id:'abfang',p:13,g:'fang',c:'#2d5c9a',n:'Deep Fang',v:.4,fx:'norm',d:x=>`Damage to normal enemies ${xm(D(x).add(1))}`},
+ {id:'abcrown',p:13,g:'crown',c:'#3d8fe0',n:'Drowned Crown',v:.18,fx:'all',d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'abcoin',p:13,g:'coin',c:'#2fcfc0',n:'Sunken Coin',v:.5,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
+ {id:'abpearl',p:13,g:'pearl',c:'#1d2b4d',n:'Black Pearl',v:.4,fx:'spec',d:x=>`Companion special attacks ${xm(D(x).add(1))}`},
  {id:'abhook',p:13,g:'horn',c:'#8a8f98',n:'Abyss Hook',v:.03,fx:'pond',max:20,d:x=>`Pond bites come ${pc(x)} sooner`},
- {id:'dspear',p:14,g:'comet',c:'#ffcf4a',n:'Dawn Spear',v:.6,fx:'tap',d:x=>`Tap damage ${xm(1+x)}`},
- {id:'dharp',p:14,g:'bell',c:'#ffd36b',n:'Dawn Harp',v:.6,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
- {id:'dprism',p:14,g:'prism',c:'#ffb07a',n:'Daybreak Prism',v:.5,fx:'glint',d:x=>`Glint damage ${xm(1+x)}`},
- {id:'dsun',p:14,g:'sun',c:'#ffcf4a',n:'Rising Sun',v:.15,fx:'skill',d:x=>`Skill power ${xm(1+x)}`},
- {id:'dlark',p:14,g:'feather',c:'#f09a5a',n:'Morning Lark',v:.5,fx:'flare',d:x=>`Flare damage ${xm(1+x)}`},
+ {id:'dspear',p:14,g:'comet',c:'#ffcf4a',n:'Dawn Spear',v:.6,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'dharp',p:14,g:'bell',c:'#ffd36b',n:'Dawn Harp',v:.6,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'dprism',p:14,g:'prism',c:'#ffb07a',n:'Daybreak Prism',v:.5,fx:'glint',d:x=>`Glint damage ${xm(D(x).add(1))}`},
+ {id:'dsun',p:14,g:'sun',c:'#ffcf4a',n:'Rising Sun',v:.15,fx:'skill',d:x=>`Skill power ${xm(D(x).add(1))}`},
+ {id:'dlark',p:14,g:'feather',c:'#f09a5a',n:'Morning Lark',v:.5,fx:'flare',d:x=>`Flare damage ${xm(D(x).add(1))}`},
  {id:'dbell',p:14,g:'bell',c:'#fff3c4',n:'Dawn Bell',v:.002,fx:'eggC',max:20,d:x=>`Boss egg drop chance +${(100*x).toFixed(1)}%`},
- {id:'eflame',p:15,g:'heart',c:'#ff7a3d',n:'Eternal Flame',v:.25,fx:'all',d:x=>`All damage ${xm(1+x)}`},
- {id:'ecrown',p:15,g:'crown',c:'#ffd36b',n:'Crown of Ages',v:.6,fx:'gold',d:x=>`Gold ${xm(1+x)}`},
- {id:'eblade',p:15,g:'fist',c:'#f3ead8',n:'Ageless Blade',v:.75,fx:'tap',d:x=>`Tap damage ${xm(1+x)}`},
- {id:'epack',p:15,g:'banner',c:'#4fc48a',n:'Heart of the Pack',v:.75,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
- {id:'eskull',p:15,g:'skull',c:'#c7b8ff',n:'Endless Skull',v:.5,fx:'boss',d:x=>`Boss damage ${xm(1+x)}`},
+ {id:'eflame',p:15,g:'heart',c:'#ff7a3d',n:'Eternal Flame',v:.25,fx:'all',d:x=>`All damage ${xm(D(x).add(1))}`},
+ {id:'ecrown',p:15,g:'crown',c:'#ffd36b',n:'Crown of Ages',v:.6,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
+ {id:'eblade',p:15,g:'fist',c:'#f3ead8',n:'Ageless Blade',v:.75,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
+ {id:'epack',p:15,g:'banner',c:'#4fc48a',n:'Heart of the Pack',v:.75,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
+ {id:'eskull',p:15,g:'skull',c:'#c7b8ff',n:'Endless Skull',v:.5,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
  {id:'eledg',p:15,g:'book',c:'#6b4fa0',n:'The Second Ledger',v:.1,fx:'emb',d:x=>`+${pc(x)} Embers from every Rekindle`},
 ];
 const pc=x=>(x*100>=1e7?fmt(x*100):x*100>=1000?Math.round(x*100).toLocaleString('en-US'):Math.round(x*100*10)/10)+'%';
 const HI={};HEIR.forEach(h=>HI[h.id]=h);
 const hL=id=>(S.h&&S.h[id])||0;
 const EXPH=new Set(["rimeb","snowo","icic","glach","frostp","gscep","gcoin","gmirr","gfeat","thw","brier","rose","bramb","sap","mbow","mtide","mlamp","mwolf","mveil","anvil","tongs","fbell","hammer","abeye","abfang","abcrown","abcoin","abpearl","dspear","dharp","dprism","dsun","dlark","eflame","ecrown","eblade","epack","eskull","crown", "bell", "lamp", "fang", "prism", "gaunt", "sunst", "flint", "cloak", "heart", "sala", "pearl", "horn", "veil", "chal", "dial", "jar", "bowl", "hunt", "comet", "root", "knuck", "banner", "skull"]);const xm=v=>{if(v instanceof Decimal){if(v.gte(100))return'×'+fmt(v);v=v.toNumber()}return'×'+(v<100?v.toFixed(2):fmt(v))};
-const HEXK=.5;const hvL=(h,L,at)=>{const n=L*(at?2:1);return EXPH.has(h.id)?Math.pow(1+h.v*HEXK,n)-1:n*h.v};
+const HEXK=.5;const hvL=(h,L,at)=>{const n=L*(at?2:1);return EXPH.has(h.id)?Decimal.pow(1+h.v*HEXK,n).sub(1):n*h.v};
 const hv=id=>hvL(HI[id],hL(id),S.att&&S.att[id]);
 const hm=id=>{if(EXPH.has(id)){const n=hL(id)*(S.att&&S.att[id]?2:1);return Decimal.pow(1+HI[id].v*HEXK,n)}return 1+hv(id)};
 const HFX={};HEIR.forEach(h=>{if(h.fx)(HFX[h.fx]=HFX[h.fx]||[]).push(h.id)});
@@ -2565,7 +2565,7 @@ function renderPanel(){
    if($('#hDisc'))reg('hDisc',el=>{const c=discCost();setText($('#hDiscC'),fmt(c)+' Embers');el.disabled=S.emb.lt(c);el.classList.toggle('can',S.emb.gte(c))});
    for(const x of HEIR){if(!S.h[x.id])continue;
     reg('hl-'+x.id,el=>setText(el,'Lv '+hL(x.id)+(x.max?'/'+x.max:'')));
-    reg('he-'+x.id,el=>setText(el,`${x.d(hv(x.id))} · all damage ${xm(Math.pow(1+hW(x),hL(x.id)))}`));
+    reg('he-'+x.id,el=>setText(el,`${x.d(hv(x.id))} · all damage ${xm(Decimal.pow(1+hW(x),hL(x.id)))}`));
     reg('hb-'+x.id,el=>{const q=hBuy(x,true),mx=x.max&&hL(x.id)>=x.max;setText($('#hc-'+x.id),mx?'Maxed':q.n?fmt(q.c):fmt(hCost(x,hL(x.id))));setText($('#hbl-'+x.id),mx?'Max':q.n>1?`+${q.n} Lv`:'Level');const can=!mx&&q.n>0;el.disabled=!can;el.classList.toggle('can',can);
      const nx=$('#hn-'+x.id);if(nx)setText(nx,mx?'':`Next: ${x.d(hvL(x,hL(x.id)+Math.max(1,q.n),S.att[x.id]))}`)})}
   }
@@ -2653,7 +2653,7 @@ function hDiscover(){const cp=curPool(),c=discCost();if(cp<0||S.emb.lt(c))return
  S.emb=S.emb.sub(c);S.h[x.id]=1;sfx('flare');dirty=true;
  modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n}</h2><p class="sub">${POOLS[x.p]} heirloom</p><p>${x.d(hv(x.id))}${x.max?` (max level ${x.max})`:''}</p><p class="sub">Each level also multiplies all damage by ${xm(1+hW(x))}.</p>${curPool()!==cp&&curPool()>=0?`<p><b>${POOLS[cp]} pool complete! The ${POOLS[curPool()]} pool is open.</b></p>`:''}</div>`,[['Nice','',null]])}
 function hDetail(id){const x=HI[id],L=hL(id);let spent=D0;for(let l=0;l<L;l++)spent=spent.add(hCost(x,l));const bc=buryCost();
- modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n}</h2><p class="sub">${POOLS[x.p]} heirloom · Lv ${L}${x.max?'/'+x.max:''}${S.att[id]?' · Attuned':''}</p><p>${x.d(hv(id))}</p><p class="sub">All damage ${xm(Math.pow(1+hW(x),L))} from its levels.</p>
+ modal(`<div class="hnew" style="--pc:${PCOL[x.p]}">${hIco(x,'big')}<h2>${x.n}</h2><p class="sub">${POOLS[x.p]} heirloom · Lv ${L}${x.max?'/'+x.max:''}${S.att[id]?' · Attuned':''}</p><p>${x.d(hv(id))}</p><p class="sub">All damage ${xm(Decimal.pow(1+hW(x),L))} from its levels.</p>
  <p style="margin-top:10px;font-size:13px"><b>Bury:</b> costs ${fmt(bc)} Starglass. Refunds the ${fmt(spent)} Embers spent on its levels, moves it to the Barrow and Rekindles right away.</p></div>`,
  [['Close','ghost',null],[`Bury (${fmt(bc)} Starglass)`,'',()=>{if(S.gems<bc){toast('Not enough Starglass');return}S.gems-=bc;S.emb=S.emb.add(spent);delete S.h[id];delete S.hfav[id];S.hb[id]=1;toast(`${x.n} buried. +${fmt(spent)} Embers`);rekindle(true)}]])}
 function hAttune(){const c=attCost();if(S.emb.lt(c))return;let el=HEIR.filter(x=>attOK(x)&&!S.att[x.id]);if(!el.length)return;const x=!S.att.ledger&&el.some(y=>y.id==='ledger')?HI.ledger:el[Math.floor(Math.random()*el.length)];
@@ -2804,7 +2804,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v51 2026-12-11';
+const GAME_V='v51.1 2026-12-11';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
