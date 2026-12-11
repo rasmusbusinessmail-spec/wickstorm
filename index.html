@@ -1066,7 +1066,7 @@ const HEIR=[
  {id:'taper',p:2,g:'candle',c:'#f6ead0',n:'Quick Taper',v:.01,max:30,d:x=>`Skill cooldowns −${pc(x)}`},
  {id:'lwick',p:2,g:'candle',c:'#ffb547',n:'Long Wick',v:.02,max:50,d:x=>`Skills last +${pc(x)} longer`},
  {id:'flint',p:2,g:'gem',c:'#ff7a3d',n:'Flint and Steel',v:.25,d:x=>`Flare damage ${xm(1+x)}`},
- {id:'seal',p:2,g:'coin',c:'#dd3b34',n:'Wax Seal',v:.1,max:30,d:x=>`Forge Shards from bosses +${pc(x)}`},
+ {id:'seal',p:2,g:'coin',c:'#dd3b34',n:'Wax Seal',v:.1,max:30,d:x=>`Forge Shards from selling gear +${pc(x)}`},
  {id:'collar',p:3,g:'knot',c:'#5fd4ff',n:'Star Collar',v:.03,max:30,d:x=>`Companion specials charge +${pc(x)} faster`},
  {id:'map',p:3,g:'map',c:'#e8d3a0',n:"Wanderer's Map",v:.1,d:x=>`Expedition rewards +${pc(x)}`},
  {id:'knot',p:3,g:'knot',c:'#ef8a1f',n:'Friendship Knot',v:.1,d:x=>`Bond grows +${pc(x)} faster`},
@@ -1125,7 +1125,7 @@ const HEIR=[
  {id:'tongs',p:12,g:'knot',c:'#d9622f',n:'Smith Tongs',v:.5,fx:'comp',d:x=>`Companion damage ${xm(1+x)}`},
  {id:'fbell',p:12,g:'bellows',c:'#d08a52',n:'Forge Bellows',v:.4,fx:'flare',d:x=>`Flare damage ${xm(1+x)}`},
  {id:'hammer',p:12,g:'fist',c:'#c0c6cc',n:'Titan Hammer',v:.4,fx:'boss',d:x=>`Boss damage ${xm(1+x)}`},
- {id:'cruc',p:12,g:'candle',c:'#ff7a3d',n:'Crucible',v:.1,fx:'fs',max:30,d:x=>`Forge Shards from bosses +${pc(x)}`},
+ {id:'cruc',p:12,g:'candle',c:'#ff7a3d',n:'Crucible',v:.1,fx:'fs',max:30,d:x=>`Forge Shards from selling gear +${pc(x)}`},
  {id:'forgem',p:12,g:'map',c:'#e8d3a0',n:'Forgemaster Map',v:.1,fx:'exp',d:x=>`Expedition rewards +${pc(x)}`},
  {id:'abeye',p:13,g:'eye',c:'#5fd4ff',n:'Abyss Eye',v:.45,fx:'crit',d:x=>`Crit damage ${xm(1+x)}`},
  {id:'abfang',p:13,g:'fang',c:'#2d5c9a',n:'Deep Fang',v:.4,fx:'norm',d:x=>`Damage to normal enemies ${xm(1+x)}`},
@@ -1276,7 +1276,7 @@ function mkPiece(r,slot,setId,uq,il){S.uidN=(S.uidN||0)+1;const p={u:S.uidN,s:sl
  return p}
 function genPiece(r,slots,il){if(r>=6){const pool=UNIQ.filter(u=>!slots||slots.includes(u.s));const U=pool[Math.floor(Math.random()*pool.length)];return mkPiece(6,U.s,null,U.id,il)}
  const slot=slots?slots[Math.floor(Math.random()*slots.length)]:SL[Math.floor(Math.random()*5)];let set=null;if(r>=2){const ss=SETS.filter(x=>x.r===r);set=ss[Math.floor(Math.random()*ss.length)].id}return mkPiece(r,slot,set,null,il)}
-const sellVal=p=>({g:[1,2,5,15,40,100,100][p.r],f:[0,0,1,3,8,20,20][p.r]});
+const sellVal=p=>({g:[1,2,5,15,40,100,100][p.r],f:Math.round([0,0,1,3,8,20,20][p.r]*hm('seal')*(1+hs('fs')))});
 function addPiece(p){let nw=false;if(p.set){const c=S.eqc[p.set]||(S.eqc[p.set]={});if(!c[p.s]){c[p.s]=1;nw=true;if(setDone(p.set))setTimeout(()=>toast(`Set complete: ${SETI[p.set].n}! Its bonus is now permanent`),500)}}
  if(p.q&&!S.eqc['u_'+p.q]){S.eqc['u_'+p.q]={};nw=true}
  if(nw&&COLLG[p.r])S.gems+=COLLG[p.r];
@@ -1803,7 +1803,7 @@ function kill(){
  if(!RM)for(let i=0;i<(en.boss?20:8);i++)parts.push({x:p.x+rnd(-p.r,p.r)*.6,y:p.y+rnd(-p.r,p.r)*.6,vx:rnd(-160,160),vy:rnd(-220,40),life:rnd(1,1.6),tx:L.x,ty:L.y,c:ELC[en.el]});
  sfx(en.boss?'bosskill':'kill');
  if(en.boss){
-  S.st.bosses++;buzz(30);if(!S.fc){S.fc=1;dropLoot({k:'egg',t:'wild'},p.x,p.y)}else{const r=Math.random();if(r<.0005)dropLoot({k:'egg',t:'star'},p.x,p.y);else if(r<.0045)dropLoot({k:'egg',t:'glow'},p.x,p.y);else if(r<.0045+.04+gs('crateC')/100+hs('eggC'))dropLoot({k:'egg',t:'wild'},p.x,p.y)}if(res('g',1)&&Math.random()<.1){S.gems+=5;addFloat(p.x,p.y-p.r-80,'+5 Starglass','#a9e4ff',18)}S.fs+=wx(Math.round((1+Math.floor(S.stage/20))*hm('seal')*(1+hs('fs'))));
+  S.st.bosses++;buzz(30);if(!S.fc){S.fc=1;dropLoot({k:'egg',t:'wild'},p.x,p.y)}else{const r=Math.random();if(r<.0005)dropLoot({k:'egg',t:'star'},p.x,p.y);else if(r<.0045)dropLoot({k:'egg',t:'glow'},p.x,p.y);else if(r<.0045+.04+gs('crateC')/100+hs('eggC'))dropLoot({k:'egg',t:'wild'},p.x,p.y)}if(res('g',1)&&Math.random()<.1){S.gems+=5;addFloat(p.x,p.y-p.r-80,'+5 Starglass','#a9e4ff',18)}
   if(Math.random()<GDROP+hs('gearC'))farmDrop();
 {const lp=!S.fails&&R('wLeap')>0&&Math.random()<R('wLeap')/100;S.stage+=lp?2:1;if(lp)setTimeout(()=>toast('Leap! You skipped a stage'),250)}S.wave=1;S.wk=0;S.farm=false;S.fails=0;S.farmKills=0;
   if(S.stage>S.maxStage)S.maxStage=S.stage;
@@ -1819,7 +1819,7 @@ function kill(){
 function goldTarget(){const g=document.getElementById('cGold'),c=cv.getBoundingClientRect();if(!g)return{x:W,y:0};const r=g.getBoundingClientRect();return{x:r.left-c.left+8,y:r.top-c.top+10}}
 let bumpT=0;function bumpGold(){const now=performance.now();if(now-bumpT<120)return;bumpT=now;const el=document.getElementById('cGold').parentNode;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function onBest(ob){
- S.gems+=5*(S.best-ob);if(Math.floor((S.best-1)/10)>Math.floor((ob-1)/10)){const isl=Math.floor((S.best-1)/10),g=25+15*isl;S.gems+=g;const et=isl%50===0?'star':isl%10===0?'glow':'wild';eggs()[et]++;S.fs+=3;toast(`Island cleared! +${g} Starglass, a ${EGI[et].n} and 3 Forge Shards`)}{const P=enPos();addFloat(P.x,P.y-P.r-60,'+'+5*(S.best-ob)+' Starglass','#a9e4ff',18)}
+ if(Math.floor((S.best-1)/10)>Math.floor((ob-1)/10)){const isl=Math.floor((S.best-1)/10),g=20+Math.min(180,4*isl);S.gems+=g;const et=isl%50===0?'star':isl%10===0?'glow':'wild';eggs()[et]++;S.fs+=3;toast(`Island cleared! +${g} Starglass, a ${EGI[et].n} and 3 Forge Shards`)}
  SKILLS.forEach(s=>{if(ob<s.u&&S.best>=s.u){toast(`New skill: ${s.n}`);buildSkills()}});
  if(Math.floor(ob/PTS_EVERY)<Math.floor(S.best/PTS_EVERY)){toast('+1 skill point! Spend it in Skills');sfx('flare')}
  if(ob<25&&S.best>=25)toast('Rekindle unlocked: see the Rekindle tab');
@@ -2130,7 +2130,7 @@ cv.addEventListener('pointerdown',ev=>{
  tapAt(x,y,false);
 });
 function catchMoth(){
- moth=null;mothT=rnd(70,140)/(1+.1*R('gMoth'))/(sty('gild')?2:1)/hm('lcoin')/gm('mothF');S.st.moths++;sfx('moth');if(Math.random()<.35){const g=Math.round((15+Math.floor(S.best/8))*(1+hs('gems')));S.gems+=g;setTimeout(()=>toast(`The moth left +${g} Starglass!`),400)}const m=hm('mothl')*gm('goldM')*RX('gMothR');
+ moth=null;mothT=rnd(70,140)/(1+.1*R('gMoth'))/(sty('gild')?2:1)/hm('lcoin')/gm('mothF');S.st.moths++;sfx('moth');if(Math.random()<.1){const g=Math.round((15+Math.floor(S.best/8))*(1+hs('gems')));S.gems+=g;setTimeout(()=>toast(`The moth left +${g} Starglass!`),400)}const m=hm('mothl')*gm('goldM')*RX('gMothR');
  const pick=Math.floor(Math.random()*3);
  if(pick===0){const g=GOLD(S.stage)*goldMul()*40*m;S.gold+=g;toast(`Golden moth: +${fmt(g)} Gold`)}
  else if(pick===1){B.fury=30*m;toast(`Golden moth: all damage ×3 for ${Math.round(30*m)} s`)}
@@ -2507,7 +2507,7 @@ function renderPanel(){
    if(!S.mail.length)h+=`<p>No mail right now. A gift arrives every day, and shrine level ups send rewards here.</p>`;
    for(const m of S.mail.slice().reverse())h+=`<div class="qrow"><b>${esc(m.t)}</b><button class="buy gem" data-noh data-mc="${m.id}"><span>Claim</span><small>${fmt(m.g)}</small></button><span class="qr">${esc(m.txt)}</span><span class="qr">${m.g?`${GEMI} ${fmt(m.g)}`:''}${m.w?` · ${FSI} ${fmt(wx(m.w))}`:''}</span></div>`;
    h+=`</div>`;}
-  h+=`<details class="card"><summary><b>All ways to earn Starglass</b></summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest on the battle screen every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Goals: milestones for stages, bosses, taps and more</li><li>5 for every new best stage, plus a bonus for each island cleared</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
+  h+=`<details class="card"><summary><b>All ways to earn Starglass</b></summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest on the battle screen every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Goals: milestones for stages, bosses, taps and more</li><li>A bonus for each island cleared (every 10 stages)</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
   P.innerHTML=h;
   if(qView==='q')for(const q of qL()){reg('qp-'+q.id,el=>el.style.width=pct(qProg(q)/q.g));reg('qn-'+q.id,el=>setText(el,`${fmt(qProg(q))} / ${fmt(q.g)}`))}
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
@@ -2789,7 +2789,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v49.1 2026-12-10';
+const GAME_V='v49.2 2026-12-11';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
