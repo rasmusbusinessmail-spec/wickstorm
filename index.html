@@ -1163,7 +1163,8 @@ const hDmg=()=>{let d=1;for(const id in S.h)d*=Math.pow(1+hW(HI[id]),S.h[id]);re
 const hBase=h=>(S.hd&&S.hd[h.id])||10*Math.pow(2,6*h.p);
 const hCost=(h,L)=>Math.ceil(Math.pow(L+1,1.5)*Math.pow(1.1,L)*Math.max((1+h.p)*8,.005*hBase(h)));
 const hFound=()=>Object.keys(S.h).length+Object.keys(S.hb).length;
-const discCost=()=>Math.ceil(10*Math.pow(2,hFound()));
+// first 15 finds double in price; after that the exponent grows quadratically, so all 96 take until about stage 100,000
+const discCost=()=>{const f=hFound();return Math.ceil(10*Math.pow(2,f+1.27*Math.pow(Math.max(0,f-15),2)))};
 const curPool=()=>{for(let p=0;p<POOLS.length;p++)if(HEIR.some(h=>h.p===p&&!S.h[h.id]&&!S.hb[h.id]))return p;return -1};
 const buryCost=()=>100+25*hFound();
 const attCost=()=>5000*Math.pow(2,Object.keys(S.att).length);
@@ -2789,7 +2790,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v49.3 2026-12-11';
+const GAME_V='v50 2026-12-11';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
