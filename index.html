@@ -917,6 +917,74 @@ nav#tabs button.nw{position:relative}
 .szd{display:flex;flex-direction:column;gap:8px;margin:10px 0}.szd>div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.06);border:2px solid #a06a3a;border-radius:12px;padding:6px 10px;font:500 14px 'Fredoka',sans-serif}#mcard .szd svg{width:36px;height:36px;flex:none}.szd .egi svg{width:26px;height:32px}.szd b{min-width:44px}
 .sz-bolt{animation:szbolt 4s steps(1) infinite;opacity:0}@keyframes szbolt{0%,100%{opacity:0}62%{opacity:.95}64%{opacity:0}67%{opacity:.8}70%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sz-bolt{animation:none;opacity:.6}.sz-fx,.sz-aur,.sz-bar i:after,.sz-card.can,.sz-grand .ray,.sz-claim,.sz-q button.xpb2{animation:none}}
+/* wick ledger v58 */
+.lgw{--a:#ffd36b;--a2:#e0902a;--dk:#7a3a10}
+.lg-ring{--fb:linear-gradient(#a8784a,#6b4329);position:relative;flex:none;width:76px;height:76px;padding:4px;border-radius:16px;background:var(--fb);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.lg-ring .por{width:100%;height:100%;border:0;border-radius:11px}
+.lg-ring.f1,.me.lgf.f1{--fb:linear-gradient(135deg,#ffd0a0,#b8682e 45%,#f2a96b 70%,#8a4a1f)}
+.lg-ring.f2,.me.lgf.f2{--fb:linear-gradient(135deg,#ffffff,#9aa7b3 45%,#e8eef3 70%,#76838f)}
+.lg-ring.f3,.me.lgf.f3{--fb:linear-gradient(135deg,#fff6c0,#e0a526 45%,#ffe27a 70%,#b8780f)}
+.lg-ring.f3{box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 14px rgba(255,207,74,.7)}
+.lg-ring.f4,.me.lgf.f4{--fb:linear-gradient(90deg,#7fd3ff,#c08bff,#fff,#7fd3ff,#c08bff,#fff,#7fd3ff)}
+.lg-ring.f5,.me.lgf.f5{--fb:linear-gradient(90deg,#ff5a2a,#ffcf4a,#ff7a3d,#fff2b0,#ff5a2a,#ffcf4a,#ff5a2a)}
+.lg-ring.f6,.me.lgf.f6{--fb:linear-gradient(90deg,#58ffc8,#7fd3ff,#c08bff,#ff8ad8,#ffe04a,#58ffc8,#7fd3ff)}
+.lg-ring.f4,.lg-ring.f5,.lg-ring.f6{background-size:300% 100%;animation:lgfl 4s linear infinite}
+.lg-ring.f4{box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 16px rgba(192,139,255,.75)}.lg-ring.f5{box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 18px rgba(255,122,61,.85)}.lg-ring.f6{box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 20px rgba(127,211,255,.9)}
+@keyframes lgfl{to{background-position:300% 0}}
+.me.lgf{border-color:transparent;background:linear-gradient(#3d6fb0,#3d6fb0) padding-box,var(--fb,linear-gradient(var(--wood0),var(--wood0))) border-box}
+.me.lgf.f4,.me.lgf.f5,.me.lgf.f6{background-size:auto,300% 100%;animation:lgfm 4s linear infinite}@keyframes lgfm{to{background-position:0 0,300% 0}}
+.lg-hero{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"r w l" "x x x" "b b b";gap:8px 12px;align-items:center;padding:14px;border-radius:16px;border:3px solid var(--wood0);overflow:hidden;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.45);margin-bottom:10px;background:linear-gradient(160deg,#5a2a14,#2a1409 60%,#1a0d06)}
+.lg-bg{position:absolute;inset:0;background:radial-gradient(circle at 18% 30%,rgba(255,207,74,.35),transparent 45%),repeating-linear-gradient(0deg,rgba(255,236,190,.05) 0 2px,transparent 2px 22px);pointer-events:none}
+.lg-hero>:not(.lg-bg){position:relative}.lg-hero .lg-ring{grid-area:r}
+.lg-who{grid-area:w;min-width:0}.lg-who small{display:block;font:500 13px 'Fredoka',sans-serif;color:#e8d6b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-title{margin-top:3px;display:inline-flex;align-items:center;gap:6px;max-width:100%;font:600 18px/1.15 'Fredoka',sans-serif;color:#ffcf4a;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,207,74,.5);border-radius:10px;padding:3px 10px;text-shadow:var(--ol);text-align:left}
+.lg-title i{font-style:normal;font-size:12px;opacity:.8}
+.lg-lv{grid-area:l;position:relative;width:66px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#ffd36b,#e0902a 60%,#a45a12);clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+.lg-lv b{font:600 26px/1 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}.lg-lv span{font:600 8.5px/1.05 'Fredoka',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a2408;text-align:center}
+.lg-xp{grid-area:x}.lg-xp p{margin:4px 0 0;font:500 12px 'Fredoka',sans-serif;color:#e8d6b4}
+.lg-bon{grid-area:b;display:flex;gap:6px}.lg-bon span{flex:1;min-width:0;text-align:center;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,236,190,.18);border-radius:10px;padding:5px 4px;font:500 11px 'Fredoka',sans-serif;color:#c9b490}
+.lg-bon b{display:block;font:600 16px/1.1 'Fredoka',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-di{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(#ffe7a8,#e0a526);border:2px solid var(--wood0);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}.lg-di svg{width:24px;height:24px}.lg-di .egi svg,.lg-di>svg[viewBox="0 0 40 48"]{width:20px;height:24px}
+.lg-d{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff6df,#ead3a6);border:3px solid var(--wood0);border-radius:14px;padding:8px 10px;margin-bottom:8px;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.lg-d.ok{background:linear-gradient(#f4ffe6,#cfeeb0);box-shadow:0 3px 0 rgba(0,0,0,.4),0 0 0 2px #9be07f}
+.lg-d.mx{opacity:.62}
+.lg-dm{flex:1;min-width:0}.lg-dt{display:flex;align-items:baseline;gap:6px}.lg-dt b{flex:1;min-width:0;font:600 14px/1.2 'Fredoka',sans-serif;color:var(--ink)}.lg-dt em{flex:none;font:600 10.5px 'Fredoka',sans-serif;font-style:normal;color:#fff;background:#8a5a33;border-radius:6px;padding:1px 6px}
+.lg-d .sz-bar{height:13px;margin-top:4px;background:#d8c095;border:2px solid #a06a3a;box-shadow:none}.lg-d .sz-bar i{background:linear-gradient(#ffe7a8,#e0a526);box-shadow:none}.lg-d.ok .sz-bar i{background:linear-gradient(#c8f5a8,#4fae44)}.lg-d .sz-bar span{font-size:10px;line-height:9px}
+.lg-rw{flex:none;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:10px;padding:4px 6px;background:linear-gradient(#7a4a2a,#4a2a16);border:2px solid var(--wood0);color:#fff;font:600 12px 'Fredoka',sans-serif;text-shadow:var(--ol)}
+.lg-rw small{display:flex;align-items:center;gap:2px;font:500 10.5px 'Fredoka',sans-serif;color:#ffe7b0}.lg-rw small svg{width:12px;height:12px}
+.lg-rw.can{background:linear-gradient(#9be07f,#4fae44);animation:szpulse 1.4s ease-in-out infinite;min-height:40px;justify-content:center}.lg-rw.can small{color:#fff}
+.lg-rw.done{min-width:40px;background:#4fae44;font-size:16px}
+.lg-pg{background:linear-gradient(#3a2416,#24160d);border:3px solid var(--wood0);border-radius:14px;padding:10px;margin-bottom:10px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.lg-pg.dn{box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 0 2px #ffcf4a,0 0 14px rgba(255,207,74,.45)}
+.lg-ph{display:flex;align-items:center;gap:10px}.lg-pn{flex:1;min-width:0}.lg-pn b{display:block;font:600 16px 'Fredoka',sans-serif}.lg-pn small{font:500 11.5px 'Fredoka',sans-serif;color:#c9b490}.lg-ph em{font:600 15px 'Fredoka',sans-serif;font-style:normal;color:#ffcf4a}
+.lg-pg>.sz-bar{height:8px;margin:8px 0}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+.lg-grid.g-heir{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px}
+.lg-grid.g-gear{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.lg-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(0,0,0,.3);border-radius:10px;padding:5px 2px 4px}
+.lg-c .por,.lg-c>svg{width:46px;height:46px}.lg-c small{font:500 10.5px 'Fredoka',sans-serif;color:#e8d6b4;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-c.no .por,.lg-c.no>svg{filter:brightness(0) opacity(.45)}.lg-c.no small{color:#7a6a55}
+.lg-st{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:-1px;color:#ffcf4a;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap}
+.lg-h{aspect-ratio:1;display:grid;place-items:center;background:rgba(0,0,0,.3);border-radius:9px}.lg-h .hic{width:30px;height:30px}.lg-h .hic svg{width:100%;height:100%}
+.lg-h.no i{font:600 15px 'Fredoka',sans-serif;font-style:normal;color:#6b5a45}
+.lg-s{display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:9px;padding:6px 8px;background:rgba(0,0,0,.3);border-left:4px solid var(--r);font:500 12px 'Fredoka',sans-serif;color:#9a8a75}
+.lg-s b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-s.on{color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--r) 35%,transparent),rgba(0,0,0,.3))}
+.lg-sec{margin:12px 2px 8px;font:600 19px 'Fredoka',sans-serif;color:#ffcf4a;text-shadow:var(--ol)}
+.lg-tl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lg-t{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 10px;border-radius:12px;border:3px solid var(--wood0);background:linear-gradient(#fff6df,#ead3a6);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.lg-t b{font:600 14px 'Fredoka',sans-serif}.lg-t small{font:500 11px 'Fredoka',sans-serif;color:#7a5a3a}
+.lg-t.on{background:linear-gradient(#fff1b0,#ffcf4a);box-shadow:0 3px 0 rgba(0,0,0,.4),0 0 0 2px #ffcf4a,0 0 12px rgba(255,207,74,.6)}.lg-t.lk{opacity:.55;background:#c9b490}
+.lg-fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.lg-fx{display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px 'Fredoka',sans-serif;color:#c9b490}.lg-fx b{font:600 13px 'Fredoka',sans-serif;color:#fff;margin-top:4px}.lg-fx .lg-ring{width:62px;height:62px}.lg-fx.lk .lg-ring{filter:grayscale(.85) brightness(.6)}
+.lglv{display:inline-grid;place-items:center;min-width:24px;height:20px;padding:0 4px;margin-right:5px;border-radius:6px;font:600 11px/1 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol);vertical-align:1px;background:#8a5a33;border:1.5px solid rgba(0,0,0,.4)}
+.lglv.f1{background:linear-gradient(#f2a96b,#a0522d)}.lglv.f2{background:linear-gradient(#e8eef3,#76838f)}.lglv.f3{background:linear-gradient(#ffe27a,#b8780f)}.lglv.f4{background:linear-gradient(135deg,#7fd3ff,#c08bff)}.lglv.f5{background:linear-gradient(135deg,#ffcf4a,#ff5a2a)}.lglv.f6{background:linear-gradient(135deg,#58ffc8,#c08bff,#ff8ad8)}
+.omem .lbt{text-align:left}
+.lbt{display:block;font:500 11px 'Fredoka',sans-serif;color:#b98a3a;margin-top:1px}
+.lg-up{position:relative;text-align:center;padding-top:6px}.lg-up .lg-ring{margin:0 auto 8px;width:90px;height:90px}.lg-up small{font:600 11px 'Fredoka',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a06a3a}.lg-up h2{margin:2px 0 8px}
+.lg-burst{position:absolute;left:50%;top:50px;width:240px;height:240px;margin:-120px 0 0 -120px;background:repeating-conic-gradient(rgba(255,207,74,.35) 0 10deg,transparent 10deg 30deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:szspin 12s linear infinite;pointer-events:none}
+.lg-gain{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;position:relative}.lg-gain span{background:rgba(0,0,0,.08);border:2px solid #d8c095;border-radius:10px;padding:4px 10px;font:500 13px 'Fredoka',sans-serif}.lg-gain b{color:#c2410c}
+.lg-new{position:relative;font:500 14px/1.5 'Fredoka',sans-serif;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.lg-ring.f4,.lg-ring.f5,.lg-ring.f6,.me.lgf,.lg-burst,.lg-rw.can{animation:none}}
 /* phone layout v56: lighter battle screen */
 #toasts{width:min(78%,340px);gap:4px}
 .toast{background:rgba(29,18,11,.88);color:#fff;border:2px solid #6b4329;border-radius:999px;padding:4px 14px;font:500 13px/1.25 'Fredoka',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -946,7 +1014,7 @@ nav#tabs button.nw{position:relative}
 <body>
 <div id="app">
  <header id="top">
-  <button class="me" id="meBtn" aria-label="Open Warden"><span id="mePor"></span><b class="lvb" id="hLv">Lv 1</b></button>
+  <button class="me" id="meBtn" aria-label="Open Warden"><span id="mePor"></span><b class="lvb" id="hLv">Lv 1</b><i class="badge" id="lgDot" hidden></i></button>
   <div class="mid"><div class="nm g out">Lantern Warden</div><div class="xpb" title="Levels until your tap damage doubles"><i id="hXp"></i><span id="hXpT"></span></div></div>
   <div class="cur"><span title="Gold"><svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg><b id="cGold">0</b></span><span title="Starglass" id="curG"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1l5.5 4.5L8 15 2.5 5.5z" fill="#a9e4ff" stroke="#24406e" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.5h11M8 1L6 5.5 8 15l2-9.5z" fill="none" stroke="#24406e" stroke-width=".8" stroke-opacity=".55"/><path d="M5 3.5l1 2" stroke="#fff" stroke-width="1.2"/></svg><b id="cGems">0</b></span><span title="Embers" id="curE"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg><b id="cEmb">0</b></span></div>
   <button class="menu" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="3" rx="1.5"/><rect x="3" y="11" width="18" height="3" rx="1.5"/><rect x="3" y="17" width="18" height="3" rx="1.5"/></svg></button>
@@ -1337,7 +1405,7 @@ function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,m
 // slack = powers of ten your damage (Gold budget of 600 kills at hTgt(), 4 taps/s) is above what hTgt() needs: the boss inside its timer, a normal enemy in about 2 s. >0 = heirlooms already carry you past the target.
 let hSlk={k:'',v:-99};
 function hSlack(){let n=0;for(const id in S.h)n+=S.h[id];let sk=0;for(const id in S.cx||{})sk+=S.cx[id].st||0;
- const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length].join('|');if(k===hSlk.k)return hSlk.v;
+ const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length,S.lg?S.lg.lv+'/'+S.lg.pg:0].join('|');if(k===hSlk.k)return hSlk.v;
  const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold};let v=-99;
  try{S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
   const hp=HP(T),pB=tapDmg(true).mul(4).add(dps(EL[(T*7+3)%4],true)),needB=hp.mul(7*1.27/bossTime());
@@ -1624,31 +1692,7 @@ const wProg=q=>Math.max(0,Math.min(q.g,(S.st[q.id]||0)-(S.q2.base[q.id]||0)));
 function wClaim(id){const q=WEEKLY.find(x=>x.id===id);if(!q||S.q2.done[id]||wProg(q)<q.g)return;S.q2.done[id]=1;S.gems+=q.r;ssXP(50);S.fs+=wx(30);sfx('buy');toast(`+${q.r} Starglass, +6 Forge Shards`);dirty=true}
 function wBonus(){if(S.q2.bonus||!WEEKLY.every(q=>S.q2.done[q.id]))return;S.q2.bonus=true;ssXP(150);S.gems+=WBONUS;S.fs+=wx(150);S.fs+=40;sfx('flare');toast(`Weekly done! +${WBONUS} Starglass, +70 Forge Shards`);dirty=true}
 const wReady=()=>WEEKLY.filter(q=>!S.q2.done[q.id]&&wProg(q)>=q.g).length+(!S.q2.bonus&&WEEKLY.every(q=>S.q2.done[q.id])?1:0);
-const ATR=[20,40,75,125,200,300,500,800];
 const gotCount=()=>Object.keys(S.eqc||{}).reduce((a,k)=>a+(k.startsWith('u_')?1:Object.keys(S.eqc[k]).length),0);
-const ACH=[
- {id:'stage',n:t=>`Reach stage ${fmt(t)}`,v:()=>S.best,t:[10,25,50,100,150,200,300,500]},
- {id:'kills',n:t=>`Defeat ${fmt(t)} enemies`,v:()=>S.st.kills,t:[100,1000,5000,20000,100000,500000]},
- {id:'taps',n:t=>`Tap ${fmt(t)} times`,v:()=>S.st.taps,t:[1000,10000,50000,200000,1000000]},
- {id:'bosses',n:t=>`Beat ${fmt(t)} bosses`,v:()=>S.st.bosses,t:[10,50,200,1000,5000]},
- {id:'glints',n:t=>`Hit ${fmt(t)} glints`,v:()=>S.st.glints,t:[100,1000,5000,25000]},
- {id:'flares',n:t=>`Fire ${fmt(t)} Flares`,v:()=>S.st.flares,t:[10,100,500,2000]},
- {id:'moths',n:t=>`Catch ${fmt(t)} golden moths`,v:()=>S.st.moths,t:[3,20,100,400]},
- {id:'rek',n:t=>`Rekindle ${fmt(t)} time${t>1?'s':''}`,v:()=>S.rek,t:[1,5,20,50,100]},
- {id:'hatch',n:t=>`Hatch ${fmt(t)} egg${t>1?'s':''}`,v:()=>S.st.hatch||0,t:[1,10,50,200,500]},
- {id:'coll',n:t=>`Collect ${t} different gear items`,v:gotCount,t:[5,10,20,30,40,50]},
- {id:'team',n:t=>`Have ${t} companions`,v:()=>S.cl.filter(x=>x>0).length,t:[2,4,6,8]},
- {id:'wl',n:t=>`Reach Warden level ${fmt(t)}`,v:()=>S.st.wlMax,t:[50,200,500,1000,2500]},
- {id:'found',n:t=>`Find ${t} companions`,v:()=>Object.keys(S.own||{}).length,t:[3,6,10,15,22]},
- {id:'combo',n:t=>`Reach a ${t} tap combo`,v:()=>S.st.bestCombo||0,t:[25,50,100,200,300]},
- {id:'mast',n:t=>`Reach Tap Mastery rank ${t}`,v:()=>mRank(),t:[5,10,25,50,100]},
- {id:'stars',n:t=>`Earn ${t} companion stars`,v:()=>Object.values(S.cx).reduce((a,c)=>a+c.st,0),t:[1,5,10,20,40]},
- {id:'exps',n:t=>`Finish ${t} expedition${t>1?'s':''}`,v:()=>S.st.exps||0,t:[1,10,50,200,500]},
- {id:'sp',n:t=>`Spend ${t} skill points`,v:()=>ptsTotal()-ptsFree(),t:[4,10,20,40,80]},
-];
-const aTier=a=>S.ach[a.id]||0;
-const aReady=()=>ACH.filter(a=>aTier(a)<a.t.length&&a.v()>=a.t[aTier(a)]).length;
-function aClaim(id){const a=ACH.find(x=>x.id===id),k=aTier(a);if(k>=a.t.length||a.v()<a.t[k])return;S.ach[id]=k+1;const g=ATR[Math.min(k,ATR.length-1)];S.gems+=g;sfx('flare');toast(`Achievement: ${a.n(a.t[k])}! +${g} Starglass`);dirty=true}
 const COLLG=[0,5,15,40,100,250,1000];
 let sumTimers=[];
 function showSummon(sl,count,out){const cost=count===11?500:1500;
@@ -1876,7 +1920,7 @@ let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:
 /* ---------- state ---------- */
 function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,
  tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
- st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
+ st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},lg:null,login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
  mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it in the Shop, or to crack eggs early.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{},unl:{},ss:null,looks:[],look:''}}
 let S=fresh();let ATT=true;try{if(sessionStorage.getItem('ws-go'))ATT=false}catch(e){}if(location.hash==='#play')ATT=false;const CLD={d:0,u:null,name:''};const LB={k:'all',all:null,week:null,err:'',at:0};let sb=null,ttMode='in',ttBusy=0,ATTI=[];
 const B={fury:0,after:0,gh:0,rain:0,storm:0,frenzy:0,still:0,oh:0,ohT:0,rainAcc:0,hotAcc:0};
@@ -1916,7 +1960,7 @@ const activeForm=()=>S.form.slice(0,slots()).filter(id=>unlockedC(CI[id])&&!isAw
 
 /* ---------- derived ---------- */
 const nfMul=()=>S.nf?Math.pow(1.1,S.nf.ol||0)*(1+.05*(S.nf.ward||0)):1;
-const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1));
+const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*lgDmg()*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1));
 const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(B.storm>0?spw(SKD('storm')).mul(hm('jar')).add(1):1).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*(1+.04*R('kPack')*activeForm().length));
 const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt'));
 // boss heirlooms give half their bonus (the square root) against other enemies too, so bosses and normal enemies can't drift far apart
@@ -1933,7 +1977,7 @@ const tapDmg=boss=>tapBase().add(dpsN().mul(.05+.01*R('fHands'))).mul(tgtMul(bos
 const critCh=()=>.03+gs('critC')/100+.01*trk('crit')+hv('whet')+.02*R('fCrit')+.01*Math.floor(mRank()/10);
 const glintMul=()=>hm('prism').mul(hx('glint')).mul(B.frenzy>0?spw(SKD('frenzy')).mul(.5).add(1):1).mul(4*(1+.15*trk('glint'))*(res('f',2)?2:1)*RX('fSear')*gX('w',0));
 const skPow=()=>hm('sunst').mul(hx('skill')).mul((sty('ward')?10:1)*(1+.1*trk('skill'))*RX('lPow')*(res('l',2)?1.5:1)*gX('c',1));
-const goldMul=()=>hm('lamp').mul(hm('root')).mul(hx('gold')).mul(B.gh>0?spw(SKD('gold')).sqrt().mul(2).mul(hm('dial')):1).mul((1+.15*trk('gold'))*(res('g',0)?1.5:1)*(res('g',3)?3:1)*gX('w',1)*RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold')*Math.pow(1.5,R('gAge'))*styM('g'));
+const goldMul=()=>hm('lamp').mul(hm('root')).mul(hx('gold')).mul(B.gh>0?spw(SKD('gold')).sqrt().mul(2).mul(hm('dial')):1).mul((1+.15*trk('gold'))*(res('g',0)?1.5:1)*(res('g',3)?3:1)*gX('w',1)*RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold')*Math.pow(1.5,R('gAge'))*styM('g')*lgGold());
 const bossTime=()=>30+2*trk('timer')+2*R('gFuse')+hv('glass');
 const cdOf=s=>s.cd*(1-gs('cdR')/100)*(1-hv('taper'))*(1-.05*Math.min(10,Math.floor((skL(s)-1)/10)))*(sty('ward')?.7:1)*(1-.02*R('lRoot'))*Math.max(.5,1-.03*trk('cd'));
 const durOf=s=>s.dur*gm('durS')*hm('lwick')*(sty('ward')?1.5:1)*(1+.1*R('lBurn'));
@@ -2513,12 +2557,105 @@ const SZQI={bosses:()=>IC.sword,skills:()=>SKI.sun,flares:()=>NIC.flare,glints:(
 /* ---------- unlocks: features open one at a time, each with a short introduction ---------- */
 const hbI=id=>{const e=document.querySelector('#'+id+' svg');return e?e.outerHTML:''};
 const FLAG='<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13" stroke="#3a2414" stroke-width="1.6"/><path d="M4 2h9l-2 3 2 3H4z" fill="#d4472f" stroke="#3a2414" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+/* ---------- Wick Ledger: endless Deeds, Ledger levels, titles, frames and the collection book (v58) ---------- */
+const BOOK='<svg viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H11c.6 0 1 .4 1 1v16c0-.6-.4-1-1-1H5.5c-.8 0-1.5-.7-1.5-1.5z" fill="#e0503f" stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 4.5c0-.8-.7-1.5-1.5-1.5H13c-.6 0-1 .4-1 1v16c0-.6.4-1 1-1h5.5c.8 0 1.5-.7 1.5-1.5z" fill="#c23a2c" stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 7h3M6.5 10h3M14.5 7h3" stroke="#ffcf4a" stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="12.5" r="2.2" fill="#ffcf4a" stroke="#3a2414" stroke-width="1.1"/></svg>';
+const nice2=x=>{if(x<10)return Math.round(x);const p=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
+const hLvTot=()=>{let n=0;for(const id in S.h)n+=+S.h[id]||0;return n};
+const ssTot=()=>{let n=0;for(const k in S.sbd||{})n+=+S.sbd[k]||0;return n+(S.ss?ssTierOf(S.ss.xp):0)};
+const starTot=()=>Object.values(S.cx||{}).reduce((a,c)=>a+(c.st||0),0);
+const GEAR_N=SETS.length*SL.length+UNIQ.length;
+// a: first target, g: growth per tier (endless); l: fixed list (finite). ids that match the old Goals keep their paid tiers.
+const DEEDS=[
+ {id:'stage',n:t=>`Reach stage ${fmt(t)}`,ic:()=>FLAG,v:()=>S.best,a:10,g:2},
+ {id:'kills',n:t=>`Defeat ${fmt(t)} enemies`,ic:()=>IC.sword,v:()=>S.st.kills||0,a:100,g:3},
+ {id:'bosses',n:t=>`Beat ${fmt(t)} bosses`,ic:()=>IC.shield,v:()=>S.st.bosses||0,a:10,g:2.5},
+ {id:'taps',n:t=>`Tap ${fmt(t)} times`,ic:()=>NIC.spark,v:()=>S.st.taps||0,a:500,g:3},
+ {id:'combo',n:t=>`Reach a ${fmt(t)} tap combo`,ic:()=>NIC.flame,v:()=>S.st.bestCombo||0,l:[25,50,100,200,300,500,750,1000]},
+ {id:'mast',n:t=>`Reach Tap Mastery rank ${t}`,ic:()=>IC.up,v:()=>mRank(),l:[5,10,25,50,75,100]},
+ {id:'glints',n:t=>`Hit ${fmt(t)} glints`,ic:()=>IC.crit,v:()=>S.st.glints||0,a:50,g:3},
+ {id:'flares',n:t=>`Fire ${fmt(t)} Flares`,ic:()=>NIC.flare,v:()=>S.st.flares||0,a:10,g:2.5},
+ {id:'spells',n:t=>`Cast ${fmt(t)} spells`,ic:()=>SKI.sun,v:()=>S.st.skills||0,a:10,g:3},
+ {id:'moths',n:t=>`Catch ${fmt(t)} golden moths`,ic:()=>NIC.moth,v:()=>S.st.moths||0,a:3,g:2.5},
+ {id:'wl',n:t=>`Reach Warden level ${fmt(t)}`,ic:()=>ICO.warden,v:()=>S.st.wlMax||1,a:50,g:2.5},
+ {id:'found',n:t=>`Find ${t} companions`,ic:()=>ICO.comp,v:()=>Object.keys(S.own||{}).length,l:[3,6,10,15,COMPS.length]},
+ {id:'stars',n:t=>`Earn ${t} companion stars`,ic:()=>IC.up,v:starTot,l:[1,5,10,20,35,55,80,COMPS.length*5]},
+ {id:'hatch',n:t=>`Hatch ${fmt(t)} egg${t>1?'s':''}`,ic:()=>eggSvg(EGI.wild),v:()=>S.st.hatch||0,a:1,g:2.5},
+ {id:'exps',n:t=>`Finish ${fmt(t)} expedition${t>1?'s':''}`,ic:()=>FLAG,v:()=>S.st.exps||0,a:1,g:2.5},
+ {id:'coll',n:t=>`Collect ${t} different gear items`,ic:()=>GEARI,v:gotCount,l:[5,10,20,30,40,50,60,GEAR_N].filter((x,i,a)=>x<=GEAR_N&&a.indexOf(x)===i)},
+ {id:'pulls',n:t=>`Summon ${fmt(t)} gear pieces`,ic:()=>ICO.gear,v:()=>S.st.pulls||0,a:10,g:3},
+ {id:'rek',n:t=>`Rekindle ${fmt(t)} time${t>1?'s':''}`,ic:()=>ICO.rek,v:()=>S.rek||0,a:1,g:2.2},
+ {id:'heir',n:t=>`Discover ${t} heirlooms`,ic:()=>EMBI,v:hFound,l:[3,8,15,25,40,60,80,HEIR.length]},
+ {id:'hlv',n:t=>`Own ${fmt(t)} heirloom levels`,ic:()=>EMBI,v:hLvTot,a:25,g:2.5},
+ {id:'sp',n:t=>`Spend ${fmt(t)} skill points`,ic:()=>ICO.tree,v:()=>ptsTotal()-ptsFree(),a:4,g:2},
+ {id:'fish',n:t=>`Catch ${fmt(t)} fish at the Pond`,ic:()=>NIC.drop,v:()=>S.st.fish||0,a:5,g:2.5},
+ {id:'season',n:t=>`Reach ${fmt(t)} Season tiers in total`,ic:()=>IC.clock,v:ssTot,a:10,g:2},
+ {id:'qdone',n:t=>`Finish ${fmt(t)} quests`,ic:()=>IC.hour,v:()=>S.st.qdone||0,a:5,g:2.5},
+ {id:'time',n:t=>`Play for ${fmt(t)} hour${t>1?'s':''}`,ic:()=>IC.hour,v:()=>(S.st.time||0)/3600,a:1,g:2.5}
+];
+const DI={};DEEDS.forEach(d=>DI[d.id]=d);
+const dTgt=(d,k)=>d.l?d.l[k]:nice2(d.a*Math.pow(d.g,k));
+const dMax=d=>d.l?d.l.length:1e9;
+const dTier=d=>(S.lg&&S.lg.c[d.id])||0;
+const dReach=d=>{const v=d.v();let k=0;while(k<dMax(d)&&k<80&&v>=dTgt(d,k))k++;return k};
+// later tiers take far longer (targets grow ×2-3 each), so they pay more
+const dXP=k=>Math.round(2*Math.pow(k+1,1.6))*5;
+const SGT=[10,20,30,50,75,100];
+const dGems=k=>SGT[Math.min(k,SGT.length-1)];
+const dReady=d=>dTier(d)<dMax(d)&&d.v()>=dTgt(d,dTier(d));
+const lgReady=()=>S&&S.lg&&UL('ledger')?DEEDS.filter(dReady).length:0;
+// collection book: pages fill as you find things; each entry gives Ledger XP, a full page gives a title and ×2 all damage
+const LGP=[
+ {id:'comp',n:'Companions',ic:()=>ICO.comp,have:()=>COMPS.filter(c=>S.own[c.id]).length,all:()=>COMPS.length,xp:()=>COMPS.filter(c=>S.own[c.id]).length*20+starTot()*8},
+ {id:'heir',n:'Heirlooms',ic:()=>EMBI,have:hFound,all:()=>HEIR.length,xp:()=>hFound()*10},
+ {id:'gear',n:'Gear',ic:()=>ICO.gear,have:gotCount,all:()=>GEAR_N,xp:()=>gotCount()*4+SETS.filter(x=>setDone(x.id)).length*20},
+ {id:'scarf',n:'Season scarves',ic:()=>scarfSvg('frost'),have:()=>(S.looks||[]).filter(x=>SSI[x]).length,all:()=>SSTH.length,xp:()=>(S.looks||[]).length*40}
+];
+const pgDone=p=>p.have()>=p.all();
+const lgXP=()=>{let x=0;for(const d of DEEDS){const c=dTier(d);x+=5*c*(c+1)}for(const p of LGP)x+=p.xp();return x};
+const lgNeed=L=>50+15*L;
+const lgLvOf=x=>{let L=0;while(x>=lgNeed(L)){x-=lgNeed(L);L++}return{L,into:x}};
+const lgDmg=()=>S&&S.lg?Math.pow(1.04,S.lg.lv||0)*Math.pow(2,S.lg.pg||0):1;
+const lgGold=()=>S&&S.lg?1+.02*(S.lg.lv||0):1;
+const LGF=[{lv:0,n:'Oak'},{lv:5,n:'Bronze'},{lv:12,n:'Silver'},{lv:20,n:'Gold'},{lv:30,n:'Starlit'},{lv:45,n:'Ember'},{lv:60,n:'Aurora'}];
+const lgFi=L=>{let i=0;LGF.forEach((f,k)=>{if(L>=f.lv)i=k});return i};
+const TITLES=[
+ {id:'wick',n:'Wickling',lv:0},{id:'lamp',n:'Lamplighter',lv:3},{id:'cand',n:'Candlewright',lv:6},{id:'scout',n:'Ember Scout',lv:10},{id:'keep',n:'Flamekeeper',lv:15},
+ {id:'storm',n:'Stormwalker',lv:20},{id:'lord',n:'Lanternlord',lv:27},{id:'star',n:'Starwarden',lv:35},{id:'dusk',n:'Duskbinder',lv:45},{id:'sage',n:'Hearthsage',lv:55},{id:'eter',n:'Eternal Flame',lv:70},
+ {id:'beast',n:'Beastfriend',pg:'comp',r:'Fill the Companions page'},{id:'heirk',n:'Heirloom Keeper',pg:'heir',r:'Fill the Heirlooms page'},{id:'smith',n:'Master Smith',pg:'gear',r:'Fill the Gear page'},{id:'seas',n:'Seasoned',pg:'scarf',r:'Collect all 4 season scarves'},
+ {id:'hands',n:'Thousand Hands',ok:()=>(S.st.taps||0)>=1e6,r:'Tap 1M times'},{id:'bossb',n:'Bossbreaker',ok:()=>(S.st.bosses||0)>=1e4,r:'Beat 10K bosses'},{id:'phx',n:'Phoenix',ok:()=>(S.rek||0)>=100,r:'Rekindle 100 times'},{id:'angl',n:'Angler',ok:()=>(S.st.fish||0)>=100,r:'Catch 100 fish'}
+];
+const TI={};TITLES.forEach(t=>TI[t.id]=t);
+const tOk=t=>t.pg?pgDone(LGP.find(p=>p.id===t.pg)):t.ok?t.ok():(S.lg.lv||0)>=t.lv;
+const tReq=t=>t.r||`Ledger level ${t.lv}`;
+const lgTitle=()=>{const t=TI[S.lg&&S.lg.t];return t&&tOk(t)?t:[...TITLES].reverse().find(x=>x.lv!=null&&tOk(x))};
+// old Goals: tiers they already paid count as claimed here (XP yes, no second Starglass)
+const ACH0={stage:[10,25,50,100,150,200,300,500],kills:[100,1000,5000,20000,100000,500000],taps:[1000,10000,50000,200000,1000000],bosses:[10,50,200,1000,5000],glints:[100,1000,5000,25000],flares:[10,100,500,2000],moths:[3,20,100,400],rek:[1,5,20,50,100],hatch:[1,10,50,200,500],coll:[5,10,20,30,40,50],wl:[50,200,500,1000,2500],found:[3,6,10,15,22],combo:[25,50,100,200,300],mast:[5,10,25,50,100],stars:[1,5,10,20,40],exps:[1,10,50,200,500],sp:[4,10,20,40,80]};
+function lgInit(){if(S.lg&&S.lg.c)return;S.lg={c:{},t:'',lv:0,pg:0};const A=S.ach||{};
+ for(const id in ACH0){const n=A[id]|0;if(!n||!DI[id])continue;const T0=ACH0[id][Math.min(n,ACH0[id].length)-1],d=DI[id];let k=0;while(k<dMax(d)&&k<80&&dTgt(d,k)<=T0)k++;S.lg.c[id]=k}
+ const {L}=lgLvOf(lgXP());S.lg.lv=L;S.lg.pg=LGP.filter(pgDone).length}
+let lgT=0;
+function lgTick(){if(!S.lg)lgInit();if(Date.now()-lgT<1000)return;lgT=Date.now();
+ const {L}=lgLvOf(lgXP()),pg=LGP.filter(pgDone).length,L0=S.lg.lv||0,pg0=S.lg.pg||0;
+ if(L!==L0||pg!==pg0){S.lg.lv=L;S.lg.pg=pg;dirty=true;
+  // full celebration only while the Ledger is open (after a claim); mid-fight it is a toast so play is not interrupted
+  if(UL('ledger')&&(L>L0||pg>pg0)){if(open&&tab==='ledger')lgCelebrate(L0,L,pg>pg0?LGP.filter(pgDone).slice(pg0):[]);else{sfx('flare');toast(pg>pg0?'Ledger page complete! ×2 all damage':`Ledger level ${L}! ×1.04 all damage`)}}}
+ {const tt=lgTitle();if(tt&&S.lg.s!==tt.id)S.lg.s=tt.id}
+ const dt=$('#lgDot');if(dt){const n=lgReady();dt.hidden=!n;setText(dt,String(n))}
+ const me=$('#meBtn');if(me){const f='f'+lgFi(S.lg.lv||0);if(me.dataset.f!==f){if(me.dataset.f)me.classList.remove(me.dataset.f);me.dataset.f=f;me.classList.add('lgf',f)}}}
+function lgCelebrate(L0,L,pages){const nt=TITLES.filter(t=>t.lv!=null&&t.lv>L0&&t.lv<=L),nf=LGF.filter(f=>f.lv>L0&&f.lv<=L);sfx('flare');buzz(40);
+ modal(`<div class="lg-up"><div class="lg-burst"></div><div class="lg-ring f${lgFi(L)}">${WPOR}</div><small>Wick Ledger</small><h2>${L>L0?`Level ${L}!`:'Page complete!'}</h2>
+  <div class="lg-gain">${L>L0?`<span><b>×${(Math.pow(1.04,L-L0)).toFixed(2)}</b> all damage</span><span><b>+${2*(L-L0)}%</b> Gold</span>`:''}${pages.map(p=>`<span><b>×2</b> all damage · ${p.n} page</span>`).join('')}</div>
+  ${nt.length||nf.length||pages.length?`<p class="lg-new">${[...nt.map(t=>`New title: <b>${t.n}</b>`),...pages.map(p=>{const t=TITLES.find(x=>x.pg===p.id);return`New title: <b>${t.n}</b>`}),...nf.map(f=>`New frame: <b>${f.n}</b>`)].join('<br>')}</p>`:''}</div>`,[['Nice!','',null]])}
+function lgClaim(ids){let xp=0,g=0,n=0;for(const id of ids){const d=DI[id];while(d&&dReady(d)){const k=dTier(d);S.lg.c[id]=k+1;xp+=dXP(k);g+=dGems(k);n++;if(ids.length===1)break}}
+ if(!n)return;S.gems+=g;sfx('buy');toast(`+${fmt(xp)} Ledger XP · +${fmt(g)} Starglass`);lgT=0;lgTick();dirty=true;save()}
+let lgView='d';
 const UNL=[
  {id:'team',u:2,n:'Companions',tab:'comp',cv:'team',ic:()=>ICO.comp,d:'Pip has been fighting beside you. Companions attack on their own, even when you stop tapping.',h:['Spend Gold in Team to level companions up.','Up to 5 fight at once. More join you from eggs.']},
  {id:'eggs',u:4,n:'Eggs',tab:'comp',cv:'eggs',ic:()=>eggSvg(EGI.wild),d:'A boss dropped an egg! Eggs hatch into new companions.',h:['Tap an egg on the ground to pick it up.','Put it in a nest. When the timer ends, it hatches.']},
  {id:'spell',u:5,n:'Spells and Oil',ic:()=>SKI.sun,d:'Sunburst is your first spell. Tap it to blast the enemy. Spells cost Oil, which refills by itself.'},
  {id:'flare',u:7,n:'Flare',ic:()=>hbI('flareBtn'),d:'Every tap charges your Flare. When it is full, tap the Flare button to burn through several enemies. This one is ready now!'},
- {id:'quest',u:10,n:'Quests and mail',tab:'quest',ic:()=>hbI('qBtn'),d:'Quests and a daily gift pay Starglass, the rare currency. Your mailbox has a welcome present.',h:['Daily quests reset every day. Finish them all for a bonus.','Weekly quests and Goals pay even more.','Come back each day: day 7 of the login gift is the big one.']},
+ {id:'quest',u:10,n:'Quests and mail',tab:'quest',ic:()=>hbI('qBtn'),d:'Quests and a daily gift pay Starglass, the rare currency. Your mailbox has a welcome present.',h:['Daily quests reset every day. Finish them all for a bonus.','Weekly quests pay even more.','Come back each day: day 7 of the login gift is the big one.']},
+ {id:'ledger',u:13,n:'Wick Ledger',tab:'ledger',ic:()=>BOOK,d:'Your Ledger records everything you do, forever. Finish Deeds for Ledger XP and Starglass. Every Ledger level makes you stronger for good.',h:['Tap your portrait at the top left to open it.','Deeds never reset, not even when you Rekindle.','Levels give titles and portrait frames that other players see on the ranks.']},
  {id:'exp',u:11,n:'Expeditions',tab:'comp',cv:'exp',ic:()=>FLAG,d:'Send companions to fight bosses you already beat. They bring back Gold and Starglass, even while you are away.',h:['Pick a camp, a boss stage and up to 3 companions.','Companions on an expedition leave your team until they return.']},
  {id:'chest',u:14,n:'Free chest',ic:()=>hbI('cBtn'),d:'A free chest fills up every 4 hours. Tap it for Starglass, an egg and Forge Shards for crafting gear.'},
  {id:'gear',u:16,n:'Gear',tab:'gear',ic:()=>ICO.gear,d:'Bosses now drop gear. Your first piece drops from the next boss!',h:['Wear one piece in each of the 5 slots.','A green arrow shows a piece that beats what you wear.','Collect a full set for a permanent bonus.']},
@@ -2559,7 +2696,7 @@ function gateUI(){if(ATT)return;
   if(g._k!==k){g._k=k;g.innerHTML=`<span class="gi">${FLAG}</span><span>Stage ${x.u}: ${x.n}</span><span class="gb"><i style="width:${Math.round(f*100)}%"></i></span>`}}
  else g.hidden=true;
  {const c=$('#combo');if(c)c.style.top=g.hidden?'':'222px'}
- const nw=(sel,id)=>{const e=$(sel);if(e)e.classList.toggle('nw',S.unl[id]===1)};nw('#qBtn','quest');nw('#lbBtn','ranks');nw('#ordBtn','order');nw('#sBtn','season');
+ const nw=(sel,id)=>{const e=$(sel);if(e)e.classList.toggle('nw',S.unl[id]===1)};nw('#qBtn','quest');nw('#lbBtn','ranks');nw('#ordBtn','order');nw('#sBtn','season');nw('#meBtn','ledger');
  const k=S.best+'|'+JSON.stringify(S.unl)+UL('tree')+(S.gems>0);if(gateK===k)return;gateK=k;
  const sh=(sel,on)=>document.querySelectorAll(sel).forEach(e=>e.classList.toggle('ulk',!on));
  sh('#qBtn,#mBtn',UL('quest'));sh('#curG',UL('quest')||S.gems>0);sh('#cBtn',UL('chest'));sh('#lbBtn',UL('ranks'));sh('#sBtn',UL('season'));sh('#ordBtn',UL('order'));
@@ -2571,14 +2708,14 @@ function roadmap(){const nx=nextUnl();
 $('#goal').onclick=()=>{if(S.st.taps<3&&S.best<2)return;roadmap()};
 const TABS=[['warden','Warden','Hero'],['comp','Companions','Team'],['gear','Gear','Gear'],['tree','Skill trees','Skills'],['rek','Rekindle','Rekindle'],['shop','Shop','Shop']];
 const phone=()=>true;let open=false;
-function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='season'?'Season':tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':tab==='ord'?'Order':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
+function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='ledger'?'Wick Ledger':tab==='season'?'Season':tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':tab==='ord'?'Order':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
 const TABC={warden:'#d98e1f',comp:'#2f9e8f',gear:'#3a7fc4',tree:'#7457c9',rek:'#d4472f',shop:'#2f8fd0',more:'#56698f'};
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),2600);while($('#toasts').children.length>2)$('#toasts').firstChild.remove()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function buildTabs(){if(open&&TABU[tab]&&!tabOk(tab))open=false;$('#tabs').innerHTML=TABS.map(([id,n,sn])=>tabOk(id)?`<button role="tab" data-tab="${id}" class="${S.unl[TABU[id]]===1?'nw':''}" style="--tc:${TABC[id]}" aria-selected="${open&&tab===id}">${ICO[id]}<span class="lf">${n}</span><span class="ls">${sn}</span><i class="badge" id="dot-${id}" hidden></i></button>`:`<button role="tab" data-tab="${id}" class="lockt" aria-disabled="true" aria-label="${n}, unlocks at stage ${UU[TABU[id]]}">${ICO[id]}<span class="lf">${n} · stage ${UU[TABU[id]]}</span><span class="ls">Stage ${UU[TABU[id]]}</span></button>`).join('');applySheet()}
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const id=b.dataset.tab;if(!tabOk(id)){toast(`${TABS.find(t=>t[0]===id)[1]} unlocks at stage ${UU[TABU[id]]}`);return}if(phone()&&open&&tab===id)open=false;else{open=true;tab=id;dirty=true}buildTabs()};
 $('#sheetX').onclick=()=>{open=false;buildTabs()};
-$('#meBtn').onclick=()=>{open=!(open&&tab==='warden');tab='warden';dirty=true;buildTabs()};
+$('#meBtn').onclick=()=>{const t=UL('ledger')?'ledger':'warden';open=!(open&&tab===t);tab=t;dirty=true;buildTabs()};
 $('#qBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='q');tab='quest';qView='q';dirty=true;buildTabs()};
 $('#cBtn').onclick=()=>{audioInit();chestOpen()};
 $('#ordBtn').onclick=()=>{open=!(open&&tab==='ord');tab='ord';dirty=true;buildTabs();if(open)ordLoad()};
@@ -2823,7 +2960,7 @@ function renderPanel0(){
   const all=qL().every(q=>S.q.done[q.id]),wall=WEEKLY.every(q=>S.q2.done[q.id]);
   h+=`<div class="wallet"><span>${GEMI}<b>${fmt(S.gems)}</b></span><span>${FSI}<b>${fmt(S.fs)}</b></span></div>`;
   const cnt=n=>n?` (${n})`:'';
-  h+=`<div class="seg gseg qseg"><button data-qv="q" class="${qView==='q'?'on':''}">Daily${cnt(qReady()+(loginReady()?1:0))}</button><button data-qv="w" class="${qView==='w'?'on':''}">Weekly${cnt(wReady())}</button><button data-qv="a" class="${qView==='a'?'on':''}">Goals${cnt(aReady())}</button><button data-qv="m" class="${qView==='m'?'on':''}">Mail${cnt(S.mail.length)}</button></div>`;
+  h+=`<div class="seg gseg qseg"><button data-qv="q" class="${qView==='q'?'on':''}">Daily${cnt(qReady()+(loginReady()?1:0))}</button><button data-qv="w" class="${qView==='w'?'on':''}">Weekly${cnt(wReady())}</button><button data-qv="m" class="${qView==='m'?'on':''}">Mail${cnt(S.mail.length)}</button></div>`;
   if(qView==='q'){
    const k=S.login.n%7;
    h+=`<div class="card"><div class="row"><div><h3>Daily login · day ${loginReady()?k+1:(k||7)}</h3><p style="font-size:13px">${loginReady()?`Today: ${LOGIN[k]} Starglass`:`Tomorrow: ${LOGIN[k]} Starglass`}</p></div>${loginReady()?`<button class="buy gem" data-noh data-lc><span>Claim</span><small>${LOGIN[k]}</small></button>`:`<button class="btn ghost" data-login>Calendar</button>`}</div></div>`;
@@ -2836,18 +2973,12 @@ function renderPanel0(){
    for(const q of WEEKLY){const pr=wProg(q),dn=S.q2.done[q.id],ok=pr>=q.g&&!dn;
     h+=`<div class="qrow ${dn?'done':''}"><b>${q.n}</b><button class="buy gem" data-noh data-wc="${q.id}" ${ok?'':'disabled'}><span>${dn?'Claimed':'Claim'}</span><small>${q.r}</small></button><div class="qb"><i style="width:${pct(pr/q.g)}"></i></div><span class="qr"><span>${fmt(pr)} / ${fmt(q.g)}</span><span>${GEMI} ${q.r} · ${FSI} 6</span></span></div>`}
    h+=`<div class="qrow ${S.q2.bonus?'done':''}"><b>Finish all weekly quests</b><button class="buy gem" data-noh data-wb ${wall&&!S.q2.bonus?'':'disabled'}><span>${S.q2.bonus?'Claimed':'Claim'}</span><small>${WBONUS}</small></button><span class="qr">${GEMI} ${WBONUS} · ${FSI} 70</span></div></div>`;
-  }else if(qView==='a'){
-   const list=ACH.slice().sort((x,y)=>{const rx=aTier(x)<x.t.length&&x.v()>=x.t[aTier(x)],ry=aTier(y)<y.t.length&&y.v()>=y.t[aTier(y)];return(ry?1:0)-(rx?1:0)});
-   h+=`<div class="card ach"><div class="row"><h3>Goals</h3><span class="sub">Starglass for every milestone</span></div>`;
-   for(const a of list){const k=aTier(a),mx=k>=a.t.length,tg=a.t[Math.min(k,a.t.length-1)],v=a.v(),ok=!mx&&v>=tg,g=ATR[Math.min(k,ATR.length-1)];
-    h+=`<div class="qrow ${mx?'done':''}"><b>${a.n(tg)}</b><button class="buy gem" data-noh data-ac="${a.id}" ${ok?'':'disabled'}><span>${mx?'Done':'Claim'}</span><small>${mx?'All':g}</small></button><div class="qb"><i style="width:${pct(Math.min(1,v/tg))}"></i></div><span class="qr"><span>${fmt(Math.min(v,tg))} / ${fmt(tg)}</span><span class="atier">Tier ${Math.min(k+1,a.t.length)} of ${a.t.length}</span></span></div>`}
-   h+=`</div>`;
   }else{
    h+=`<div class="card"><div class="row"><h3>Mail</h3>${S.mail.length?`<button class="buy gem" data-noh data-mall><span>Claim all</span><small>${fmt(S.mail.reduce((a,m)=>a+m.g,0))}</small></button>`:''}</div>`;
    if(!S.mail.length)h+=`<p>No mail right now. A gift arrives every day, and shrine level ups send rewards here.</p>`;
    for(const m of S.mail.slice().reverse())h+=`<div class="qrow"><b>${esc(m.t)}</b><button class="buy gem" data-noh data-mc="${m.id}"><span>Claim</span><small>${fmt(m.g)}</small></button><span class="qr">${esc(m.txt)}</span><span class="qr">${m.g?`${GEMI} ${fmt(m.g)}`:''}${m.w?` · ${FSI} ${fmt(wx(m.w))}`:''}</span></div>`;
    h+=`</div>`;}
-  h+=`<details class="card"><summary><b>All ways to earn Starglass</b></summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest on the battle screen every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Goals: milestones for stages, bosses, taps and more</li><li>A bonus for each island cleared (every 10 stages)</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
+  h+=`<details class="card"><summary><b>All ways to earn Starglass</b></summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest on the battle screen every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Wick Ledger: Deeds for stages, bosses, taps and more</li><li>A bonus for each island cleared (every 10 stages)</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
   P.innerHTML=h;
   if(qView==='q')for(const q of qL()){reg('qp-'+q.id,el=>el.style.width=pct(qProg(q)/q.g));reg('qn-'+q.id,el=>setText(el,`${fmt(qProg(q))} / ${fmt(q.g)}`))}
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
@@ -2923,7 +3054,7 @@ function renderPanel0(){
    if(!tabs.some(x=>x[0]===ORD.cv))ORD.cv='mem';
    h+=`<div class="seg gseg">${tabs.map(([k,n])=>`<button data-ocv="${k}" class="${ORD.cv===k?'on':''}">${n}</button>`).join('')}</div>`;
    if(ORD.cv==='nf')h+=nfView();
-   else if(ORD.cv==='mem'){h+=`<div class="card">${me.members.map(m=>`<button class="omem" data-omem="${m.id}"><span class="orole ${m.role}">${ORL[m.role]}</span><b>${esc(m.name)}${m.id===CLD.u.id?' (you)':''}</b><small>Stage ${m.best}<br>${ago(m.last)}</small></button>`).join('')}</div>${hw('Roles',`<b>Lightbearer</b> leads the Order: changes settings, promotes and removes anyone, and can hand the light to another member.<br><b>Wickkeepers</b> accept join requests and remove Embers.<br><b>Embers</b> are members.<br><br>If the Lightbearer leaves, the longest-serving Wickkeeper takes over (or the longest-serving Ember).`)}<button class="btn ghost" id="oLeave" style="margin-top:10px;width:100%">Leave Order</button>`}
+   else if(ORD.cv==='mem'){h+=`<div class="card">${me.members.map(m=>`<button class="omem" data-omem="${m.id}"><span class="orole ${m.role}">${ORL[m.role]}</span><b>${m.lv?`<i class="lglv f${lgFi(m.lv)}">${m.lv}</i>`:''}${esc(m.name)}${m.id===CLD.u.id?' (you)':''}${TI[m.title]?`<small class="lbt">${TI[m.title].n}</small>`:''}</b><small>Stage ${m.best}<br>${ago(m.last)}</small></button>`).join('')}</div>${hw('Roles',`<b>Lightbearer</b> leads the Order: changes settings, promotes and removes anyone, and can hand the light to another member.<br><b>Wickkeepers</b> accept join requests and remove Embers.<br><b>Embers</b> are members.<br><br>If the Lightbearer leaves, the longest-serving Wickkeeper takes over (or the longest-serving Ember).`)}<button class="btn ghost" id="oLeave" style="margin-top:10px;width:100%">Leave Order</button>`}
    else if(ORD.cv==='chat'){h+=`<div class="card ochat"><div class="msgs" id="ochL">${ORD.chat.length?ORD.chat.map(m=>`<div class="m ${m.user_id===CLD.u.id?'mine':''}"><b>${esc(m.name||'Warden')}<small>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></b>${esc(m.msg)}</div>`).join(''):'<p class="sub">No messages yet. Say hello!</p>'}</div><div class="send"><input id="ochI" maxlength="200" placeholder="Write a message" autocomplete="off" enterkeyhint="send"><button class="btn grn" id="ochGo">Send</button></div></div>`}
    else if(ORD.cv==='req'){h+=`<div class="card">${me.requests.length?me.requests.map(r=>`<div class="omem"><b>${esc(r.name)}</b><small>Stage ${r.best}</small><button class="btn grn" data-oacc="${r.id}">Accept</button><button class="btn ghost" data-odec="${r.id}">No</button></div>`).join(''):'<p class="sub">No requests right now.</p>'}</div>`}
    else{h+=`<div class="card"><h3>Order settings</h3><label class="ofld">Description<textarea id="oeD" maxlength="200">${esc(o.descr)}</textarea></label>${pick()}<label class="ofld">Lowest best stage to join<input id="oeM" type="number" min="0" inputmode="numeric" value="${o.min_stage}"></label><button class="btn grn" id="oeGo" style="margin-top:12px;width:100%">Save</button></div>`}
@@ -2956,6 +3087,33 @@ function renderPanel0(){
   P.innerHTML=h;reg('ssLeft',el=>setText(el,ssLeft()));
   {const tr=document.getElementById('szTrack');if(tr){if(szJump||szX==null){const c=document.getElementById('szc'+Math.min(SS_T,Math.max(1,(cl[0]||t+1))));tr.scrollLeft=c?c.offsetLeft-tr.clientWidth/2+39:0;szJump=false}else tr.scrollLeft=szX;tr.onscroll=()=>{szX=tr.scrollLeft}}}
  }
+ if(tab==='ledger'){lgInit();const xp=lgXP(),{L,into}=lgLvOf(xp),need=lgNeed(L),fi=lgFi(L),t=lgTitle(),rd=DEEDS.filter(dReady),xf=x=>x<100?x.toFixed(2).replace(/\.?0+$/,''):fmt(D(x));
+  const nxt=[...TITLES.filter(x=>x.lv!=null&&x.lv>L).map(x=>({lv:x.lv,s:`${x.n} title`})),...LGF.filter(f=>f.lv>L).map(f=>({lv:f.lv,s:`${f.n} frame`}))].sort((a,b)=>a.lv-b.lv)[0];
+  h+=`<div class="lgw"><div class="lg-hero"><div class="lg-bg"></div><div class="lg-ring f${fi}">${WPOR}</div>
+   <div class="lg-who"><small>${esc(CLD.name||'Warden')}</small><button class="lg-title" data-lgv="t">${t?t.n:'Wickling'}<i>✎</i></button></div>
+   <div class="lg-lv"><b>${L}</b><span>Ledger<br>level</span></div>
+   <div class="lg-xp"><div class="sz-bar"><i style="width:${Math.round(into/need*100)}%"></i><span>${fmt(into)} / ${fmt(need)} XP</span></div><p>${nxt?`Level ${nxt.lv}: ${nxt.s}`:'Every level: ×1.04 all damage, +2% Gold'}</p></div>
+   <div class="lg-bon"><span><b>×${xf(lgDmg())}</b>all damage</span><span><b>+${Math.round((lgGold()-1)*100)}%</b>Gold</span><span><b>${LGF[fi].n}</b>frame</span></div></div>`;
+  h+=`<div class="seg gseg">${[['d','Deeds'+(rd.length?` (${rd.length})`:'')],['c','Collection'],['t','Titles']].map(([k,n])=>`<button data-lgv="${k}" class="${lgView===k?'on':''}">${n}</button>`).join('')}</div>`;
+  if(lgView==='d'){
+   if(rd.length)h+=`<button class="btn sz-claim" data-lgall>Claim ${rd.length>1?'all '+rd.length+' Deeds':'Deed'}</button>`;
+   const list=DEEDS.map(d=>{const k=dTier(d),mx=k>=dMax(d),tg=mx?dTgt(d,dMax(d)-1):dTgt(d,k),v=d.v();return{d,k,mx,tg,v,ok:!mx&&v>=tg,f:Math.min(1,v/tg)}}).sort((a,b)=>(b.ok-a.ok)||(a.mx-b.mx)||(b.f-a.f));
+   for(const x of list)h+=`<div class="lg-d ${x.ok?'ok':''} ${x.mx?'mx':''}"><span class="lg-di">${x.d.ic()}</span><div class="lg-dm"><div class="lg-dt"><b>${x.d.n(x.tg)}</b><em>${x.mx?'Complete':'Tier '+(x.k+1)}</em></div><div class="sz-bar"><i style="width:${Math.round(x.f*100)}%"></i><span>${fmt(Math.floor(Math.min(x.v,x.tg)))} / ${fmt(x.tg)}</span></div></div>${x.mx?'<span class="lg-rw done">✓</span>':x.ok?`<button class="lg-rw can" data-lgc="${x.d.id}"><b>Claim</b><small>+${dXP(x.k)} XP</small></button>`:`<span class="lg-rw"><b>+${dXP(x.k)} XP</b><small>${GEMI}${dGems(x.k)}</small></span>`}</div>`;
+  }else if(lgView==='c'){
+   for(const p of LGP){const hv=p.have(),al=p.all(),dn=hv>=al,tt=TITLES.find(x=>x.pg===p.id);
+    h+=`<div class="lg-pg ${dn?'dn':''}"><div class="lg-ph"><span class="lg-di">${p.ic()}</span><div class="lg-pn"><b>${p.n}</b><small>${dn?`Complete: ${tt.n} title and ×2 all damage`:`Full page: ${tt.n} title and ×2 all damage`}</small></div><em>${hv}/${al}</em></div><div class="sz-bar"><i style="width:${Math.round(hv/al*100)}%"></i></div><div class="lg-grid g-${p.id}">`;
+    if(p.id==='comp')h+=COMPS.map(c=>{const got=!!S.own[c.id],st=got?cx(c.id).st:0;return`<div class="lg-c ${got?'':'no'}">${portrait(c.id)}${st?`<span class="lg-st">${'★'.repeat(st)}</span>`:''}<small>${got?esc(c.n.split(' ').pop()):'???'}</small></div>`}).join('');
+    if(p.id==='heir')h+=HEIR.map(x=>S.h[x.id]!=null||S.hb[x.id]!=null?`<div class="lg-h" title="${esc(x.n)}">${hIco(x)}</div>`:`<div class="lg-h no"><i>?</i></div>`).join('');
+    if(p.id==='gear')h+=SETS.map(st=>`<div class="lg-s ${setDone(st.id)?'on':''}" style="--r:${RAR[st.r].c}"><b>${esc(st.n)}</b><span>${setCnt(st.id)}/${SL.length}</span></div>`).join('')+UNIQ.map(U=>{const got=!!S.eqc['u_'+U.id];return`<div class="lg-s ${got?'on':''}" style="--r:${RAR[6].c}"><b>${got?esc(U.n):'Unique ???'}</b><span>${got?'✓':'0/1'}</span></div>`}).join('');
+    if(p.id==='scarf')h+=SSTH.map(x=>{const got=(S.looks||[]).includes(x.id);return`<div class="lg-c ${got?'':'no'}">${szWarden(x.sc)}<small>${got?x.n:'???'}</small></div>`}).join('');
+    h+=`</div></div>`}
+  }else{
+   h+=`<div class="lg-sec">Titles</div><div class="lg-tl">${TITLES.map(x=>{const ok=tOk(x),on=t&&t.id===x.id;return`<button class="lg-t ${ok?'':'lk'} ${on?'on':''}" data-lgt="${x.id}" ${ok?'':'disabled'}><b>${x.n}</b><small>${on?'Shown':ok?'Tap to show':tReq(x)}</small></button>`}).join('')}</div>`;
+   h+=`<div class="lg-sec">Frames</div><div class="lg-fr">${LGF.map((f,i)=>`<div class="lg-fx ${L>=f.lv?'':'lk'}"><div class="lg-ring f${i}">${WPOR}</div><b>${f.n}</b><small>${f.lv?'Level '+f.lv:'Start'}</small></div>`).join('')}</div>`;
+   h+=`<p class="sub" style="margin-top:10px">Your title, frame and Ledger level show on the leaderboard and in your Order.</p>`}
+  h+=`<div class="sz-foot">${hw('Wick Ledger','Deeds never reset, not even when you Rekindle. Each Deed tier gives Ledger XP and Starglass, and most Deeds go on forever. Finding companions, companion stars, heirlooms, gear and season scarves also gives Ledger XP. Every Ledger level gives ×1.04 all damage and +2% Gold for good. Each full collection page gives ×2 all damage and a title. Titles and frames show on the leaderboard and in your Order.')}</div></div>`;
+  P.innerHTML=h;
+ }
  if(tab==='lb'){
   h+=`<div class="seg gseg"><button data-lbk="all" class="${LB.k==='all'?'on':''}">All time</button><button data-lbk="week" class="${LB.k==='week'?'on':''}">This week</button><button data-lbk="season" class="${LB.k==='season'?'on':''}">Season</button></div>`;
   h+=hw('Leaderboard',`All time ranks Wardens by their best stage ever. This week ranks the highest stage reached since Monday (UTC), so a fresh Rekindle run can still climb. Season ranks Wardens by Season XP this season. Ranks update about every 30 seconds while you play signed in.`);
@@ -2966,7 +3124,7 @@ function renderPanel0(){
   else{const me=L.find(r=>r.me);
    if(CLD.u)h+=`<div class="card lbme"><div><p class="sub" style="margin:0">Your rank</p><div class="lbbig">${me?'#'+me.rank:'–'}</div></div><div style="margin-left:auto;text-align:right"><p class="sub" style="margin:0">${LB.k==='week'?'Best this week':LB.k==='season'?'Season XP':'Best stage'}</p><div class="lbbig">${me?fmt(me.stage):'–'}</div></div></div>`;
    if(!L.length)h+=`<div class="card"><p>No Wardens ranked yet. Be the first!</p></div>`;
-   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${r.tag?`<i class="otag">[${esc(r.tag)}]</i>`:''}${esc(r.name)}</span><span class="sg">${LB.k==='season'?fmt(r.stage)+' XP':'Stage '+r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${esc(me.name)}</span><span class="sg">${LB.k==='season'?fmt(me.stage)+' XP':'Stage '+me.stage}</span></li>`:''}</ol></div>`}
+   else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${r.lv?`<i class="lglv f${lgFi(r.lv)}">${r.lv}</i>`:''}${r.tag?`<i class="otag">[${esc(r.tag)}]</i>`:''}${esc(r.name)}${TI[r.title]?`<small class="lbt">${TI[r.title].n}</small>`:''}</span><span class="sg">${LB.k==='season'?fmt(r.stage)+' XP':'Stage '+r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${me.lv?`<i class="lglv f${lgFi(me.lv)}">${me.lv}</i>`:''}${esc(me.name)}${TI[me.title]?`<small class="lbt">${TI[me.title].n}</small>`:''}</span><span class="sg">${LB.k==='season'?fmt(me.stage)+' XP':'Stage '+me.stage}</span></li>`:''}</ol></div>`}
   P.innerHTML=h;
  }
  if(tab==='more'){
@@ -3093,6 +3251,10 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.lbk){LB.k=t.dataset.lbk;dirty=true;lbLoad();return}
  if(t.id==='lbR'){lbLoad();return}
  if(tab==='ord'&&ordClick(t))return;
+ if(t.dataset.lgv){lgView=t.dataset.lgv;dirty=true;return}
+ if(t.dataset.lgc){lgClaim([t.dataset.lgc]);return}
+ if(t.dataset.lgall!==undefined){lgClaim(DEEDS.filter(dReady).map(d=>d.id));return}
+ if(t.dataset.lgt){if(tOk(TI[t.dataset.lgt])){S.lg.t=t.dataset.lgt;sfx('buy');save();dirty=true}return}
  if(t.dataset.sztier){szDetail(+t.dataset.sztier);return}
  if(t.dataset.sst){ssClaim([+t.dataset.sst]);return}
  if(t.dataset.ssall!==undefined){ssClaim(ssClaimable());return}
@@ -3126,7 +3288,6 @@ function doBuy(t){
  if(t.dataset.ssq){ssQClaim(t.dataset.ssq);return}
  if(t.dataset.wc){wClaim(t.dataset.wc);return}
  if(t.dataset.wb!==undefined){wBonus();return}
- if(t.dataset.ac){aClaim(t.dataset.ac);return}
  if(t.dataset.lc!==undefined){loginClaim();return}
  if(t.dataset.qb!==undefined){qBonus();return}
  if(t.dataset.mc){mailClaim(t.dataset.mc);return}
@@ -3160,7 +3321,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v57 2026-12-12';
+const GAME_V='v58 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3199,9 +3360,9 @@ function tick(){
  // tab dots
  const dots={warden:S.gold.gte(wCost(S.wl))||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold.gte(skCost(sk,skL(sk)))),comp:nestReady()>0||!!pondReady(),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb.gte(discCost()))};
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;
- gateUI();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
+ gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
- {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+aReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
+ {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
  const cnt={gear:'!',warden:'!',comp:String(nestReady()+(pondReady()?1:0)),tree:String(ptsFree()),rek:'!'};
  for(const k in dots){const d=document.getElementById('dot-'+k);if(d){d.hidden=!dots[k]||(open&&tab===k);setText(d,cnt[k])}}
  for(const f of UP)f();
@@ -3366,7 +3527,7 @@ function ordClick(t){const D=t.dataset;
  return 0}
 setInterval(()=>{if(!open||tab!=='ord'||!CLD.u||!sb||document.hidden)return;if((ORD.me?ORD.cv:ORD.v)==='nf'&&Date.now()-NF.t>20000)nfSync();if(ORD.me&&ORD.cv==='chat')ordChat();if(Date.now()-ORD.t>30000)ordLoad()},5000);
 async function lbLoad(){const c=sbGet();if(!c){LB.err="Leaderboards need the game's website. They can't load on this link.";dirty=true;return}
- LB.err='';dirty=true;try{if(CLD.u){CLD.d=1;await cloudPush()}const {data,error}=await c.rpc('ranks',{kind:LB.k});if(error)throw error;LB[LB.k]=data||[];LB.at=Date.now()}catch(e){LB.err=niceErr(e).replace('Play offline for now.','Leaderboards need the game\'s website.')}dirty=true}
+ LB.err='';dirty=true;try{if(CLD.u){CLD.d=1;await cloudPush()}const {data,error}=await c.rpc('ranks2',{kind:LB.k});if(error)throw error;LB[LB.k]=data||[];LB.at=Date.now()}catch(e){LB.err=niceErr(e).replace('Play offline for now.','Leaderboards need the game\'s website.')}dirty=true}
 async function cloudPush(){if(ATT||!CLD.u||!CLD.d||!sb)return;CLD.d=0;try{const r=await sb.from('saves').upsert({user_id:CLD.u.id,data:S,best:S.best|0});if(r.error)CLD.d=1}catch(e){CLD.d=1}}
 async function acctBtn(){if(CLD.u){await cloudPush();try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('ws-owner')}catch(e){}}
  try{sessionStorage.removeItem('ws-go')}catch(e){}history.replaceState?location.replace(location.href.split('#')[0]):location.reload();setTimeout(()=>location.reload(),200)}
@@ -3387,6 +3548,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
+window.WLG={ORD,CLD,DEEDS,dReach,dTier,dReady,lgXP,lgLvOf,lgClaim,lgTick,lgInit,lgDmg,lgGold,LGP,lgReady};
 window.WSS={ssXP,ssTierOf,ssClaimable,ssClaim,ssQs,ssQp,ssTh,ssNum,LB,go:t=>{tab=t;open=true;dirty=true;buildTabs()},dirty:()=>{dirty=true},save};
 window.WT={get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,ELH,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
