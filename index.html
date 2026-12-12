@@ -197,7 +197,7 @@ body{background:radial-gradient(ellipse at 50% 30%,#3a2416,#120a06 70%)}
 #eHp{font-size:14px;color:#fff;white-space:nowrap}
 .ebar{grid-column:2/4;height:10px;border-radius:5px;background:#120a06;overflow:hidden;border:1px solid #000}
 .ebar i{display:block;height:100%;width:100%;background:var(--e);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
-.prog{width:min(calc(100% - 128px),300px);margin:6px auto 0;display:grid;gap:4px}
+.prog{width:min(calc(100% - 112px),300px);margin:6px auto 0;display:grid;gap:4px}
 .pr{display:flex;align-items:center;gap:6px}
 .pr[hidden]{display:none}
 .pic{width:22px;height:22px;flex:none;display:grid;place-items:center;background:#1d120b;border-radius:50%;border:2px solid #6b4329}
@@ -574,7 +574,7 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 #skills.many .sk .t{font-size:15px}
 .skrow:has(#skills.many) #flareBtn{width:58px;height:58px}
 .skrow{gap:6px}
-#combo{position:absolute;right:10px;top:204px;z-index:3;text-align:right;pointer-events:none;font-family:'Fredoka',sans-serif;font-weight:600;color:#fff;text-shadow:var(--ol),0 0 10px rgba(255,140,40,.8)}
+#combo{position:absolute;right:10px;top:184px;z-index:3;text-align:right;pointer-events:none;font-family:'Fredoka',sans-serif;font-weight:600;color:#fff;text-shadow:var(--ol),0 0 10px rgba(255,140,40,.8)}
 #combo[hidden]{display:none}
 #combo b{display:block;font-size:24px;line-height:1;color:#ffd36b}
 #combo span{font-size:14px}
@@ -845,6 +845,29 @@ nav#tabs button.nw{position:relative}
 .sst .ssk{font:500 12px 'Fredoka',sans-serif;color:var(--inkm)}
 .looks{display:flex;flex-wrap:wrap;gap:8px}.looks button{width:64px;height:64px;padding:4px;border-radius:12px;border:3px solid var(--edge);background:#f6ead2;display:grid;place-items:center}.looks button.on{border-color:#4fae44;box-shadow:0 0 0 2px #4fae44}.looks button svg{width:40px;height:40px}.looks button:disabled{opacity:.4}
 .sst .ssk svg{width:18px;height:18px}
+/* phone layout v56: lighter battle screen */
+#toasts{width:min(78%,340px);gap:4px}
+.toast{background:rgba(29,18,11,.88);color:#fff;border:2px solid #6b4329;border-radius:999px;padding:4px 14px;font:500 13px/1.25 'Fredoka',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hb{width:46px;height:50px;border-radius:11px;font-size:10px}
+.hb svg{width:22px;height:22px}
+.hb.chest{width:50px;height:54px}
+.ebanner{margin:6px auto 0;width:min(calc(100% - 112px),360px)}
+.stats3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.sr{gap:4px;padding:2px 4px}
+.sr .si{width:20px;height:20px}
+.sr b{font-size:14px!important;overflow:hidden;text-overflow:ellipsis}
+.sr small{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:10px;align-items:center;margin-top:6px}
+.bars .mana{flex:1;min-width:0;margin-top:0;gap:5px;font-size:12px}
+.bars .mana .mb{height:10px}
+.bars .mana.oil b{min-width:0;font-size:11px}
+.bars #fpct{min-width:0;font-size:11px}
+.bars .mana.oil span{min-width:0}
+.skrow{margin-top:7px;padding-bottom:4px}
+#skills.many .sk{width:clamp(38px,calc((min(100vw,560px) - 112px)/6),54px);height:clamp(38px,calc((min(100vw,560px) - 112px)/6),54px)}
+.skrow:has(#skills.many) #flareBtn{width:56px;height:56px}
+@media(max-width:460px){.mid{display:none}}
+#menuBtn{margin-left:auto}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -877,17 +900,17 @@ nav#tabs button.nw{position:relative}
   <button class="hb" id="lbBtn" style="left:8px;top:74px" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcf4a"/><path d="M7 5H3.5c0 3 1.5 5 4 5M17 5h3.5c0 3-1.5 5-4 5" fill="none"/><path d="M10 13h4l.6 4h-5.2z" fill="#e0a020"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a5672f"/></g><path d="M10 5.5l1 2" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round"/></svg>Ranks</button>
   <button class="hb" id="ordBtn" style="left:8px;top:138px" aria-label="Order"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M5 2.5v19" fill="none" stroke-width="2"/><path d="M6 3.5h13l-3 5 3 5H6z" fill="#e0503f"/></g><circle cx="11" cy="8.5" r="2.2" fill="#ffcf4a" stroke="#3a2414" stroke-width="1"/></svg>Order</button>
   <button class="hb" id="mBtn" style="right:8px" aria-label="Mailbox"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff4d6"/><path d="M2.5 6.5L12 13l9.5-6.5" fill="none"/></g><circle cx="12" cy="13" r="2.6" fill="#e0503f" stroke="#3a2414" stroke-width="1"/></svg>Mail<i class="badge" id="mDot" hidden></i></button>
-  <button class="hb" id="sBtn" style="right:8px;top:138px" aria-label="Season"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3h14v12l-7 6-7-6z" fill="#5ec8f2"/><path d="M12 6l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff4d6"/></g></svg>Season<i class="badge" id="sDot" hidden></i></button>
+  <button class="hb" id="sBtn" style="right:8px;top:64px" aria-label="Season"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3h14v12l-7 6-7-6z" fill="#5ec8f2"/><path d="M12 6l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff4d6"/></g></svg>Season<i class="badge" id="sDot" hidden></i></button>
  </section>
  <section id="dock">
   <div class="stats3">
-   <div class="sr" style="--lc:#ff9b5e"><span class="si" id="siTap"></span><div><b id="sTap">0</b><small>Tap damage</small></div></div>
-   <div class="sr" style="--lc:#ff7a8a"><span class="si" id="siDps"></span><div><b id="sDps">0</b><small>Team damage /s</small></div></div>
-   <div class="sr" style="--lc:#ffcf4a"><span class="si"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg></span><div><b id="sGold">0</b><small>Gold per kill</small></div></div>
-   <div class="sr" id="srGlow" style="--lc:#ff9b3d"><span class="si"><svg viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg></span><div><b id="sGlow">×1</b><small>Heirloom damage</small></div></div>
+   <div class="sr" style="--lc:#ff9b5e"><span class="si" id="siTap"></span><div><b id="sTap">0</b><small>Tap dmg</small></div></div>
+   <div class="sr" style="--lc:#ff7a8a"><span class="si" id="siDps"></span><div><b id="sDps">0</b><small>Team dps</small></div></div>
+   <div class="sr" style="--lc:#ffcf4a"><span class="si"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg></span><div><b id="sGold">0</b><small>Gold/kill</small></div></div>
+   <div class="sr" id="srGlow" style="--lc:#ff9b3d"><span class="si"><svg viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg></span><div><b id="sGlow">×1</b><small>Heirloom ×</small></div></div>
   </div>
-  <div class="mana oil"><span>Oil</span><div class="mb"><i id="obar"></i></div><b id="opct">0</b></div>
-  <div class="mana"><span>Flare</span><div class="mb"><i id="fbar"></i></div><b id="fpct">0%</b><button class="auto mini" id="autoBtn" aria-label="Auto-cast skills"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.6 0 3.1.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg>AUTO</button></div>
+  <div class="bars"><div class="mana oil"><span>Oil</span><div class="mb"><i id="obar"></i></div><b id="opct">0</b></div>
+  <div class="mana"><span>Flare</span><div class="mb"><i id="fbar"></i></div><b id="fpct">0%</b><button class="auto mini" id="autoBtn" aria-label="Auto-cast skills"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.6 0 3.1.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg>AUTO</button></div></div>
   <div class="skrow">
    <button id="flareBtn" disabled aria-label="Flare"><span class="in"><svg viewBox="0 0 24 24"><g fill="#ffcf4a" stroke="#3a2414" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1.5l1.6 3.4h-3.2zM12 22.5l-1.6-3.4h3.2zM1.5 12l3.4-1.6v3.2zM22.5 12l-3.4 1.6v-3.2zM4.6 4.6l3.5 1.2-2.3 2.3zM19.4 19.4l-3.5-1.2 2.3-2.3zM4.6 19.4l1.2-3.5 2.3 2.3zM19.4 4.6l-1.2 3.5-2.3-2.3z"/></g></svg><span class="g out">Flare</span></span></button>
    <div id="skills"></div>
@@ -2429,15 +2452,16 @@ function gateUI(){if(ATT)return;
  for(const x of UNL)if(!S.unl[x.id]&&unlCur!==x&&!unlQ.includes(x)&&UL(x.id)){unlScan();break}
  const g=$('#goal'),x=nextUnl();
  if(S.st.taps<3&&S.best<2){g.hidden=false;g.classList.add('tap');if(g._k!=='tap'){g._k='tap';g.innerHTML=`<span class="gi">${FLAG}</span><span>Tap the enemy to attack!</span>`}}
- else if(x){g.hidden=false;g.classList.remove('tap');const pv=[...UNL].reverse().find(y=>y.u<=S.best&&!y.id.startsWith('sk-')),a=pv?pv.u:1,f=Math.max(0,Math.min(1,(S.best-a)/(x.u-a)));const k=x.id+'|'+S.best;
+ else if(x&&S.best<UU.tree){g.hidden=false;g.classList.remove('tap');const pv=[...UNL].reverse().find(y=>y.u<=S.best&&!y.id.startsWith('sk-')),a=pv?pv.u:1,f=Math.max(0,Math.min(1,(S.best-a)/(x.u-a)));const k=x.id+'|'+S.best;
   if(g._k!==k){g._k=k;g.innerHTML=`<span class="gi">${FLAG}</span><span>Stage ${x.u}: ${x.n}</span><span class="gb"><i style="width:${Math.round(f*100)}%"></i></span>`}}
  else g.hidden=true;
+ {const c=$('#combo');if(c)c.style.top=g.hidden?'':'222px'}
  const nw=(sel,id)=>{const e=$(sel);if(e)e.classList.toggle('nw',S.unl[id]===1)};nw('#qBtn','quest');nw('#lbBtn','ranks');nw('#ordBtn','order');nw('#sBtn','season');
  const k=S.best+'|'+JSON.stringify(S.unl)+UL('tree')+(S.gems>0);if(gateK===k)return;gateK=k;
  const sh=(sel,on)=>document.querySelectorAll(sel).forEach(e=>e.classList.toggle('ulk',!on));
  sh('#qBtn,#mBtn',UL('quest'));sh('#curG',UL('quest')||S.gems>0);sh('#cBtn',UL('chest'));sh('#lbBtn',UL('ranks'));sh('#sBtn',UL('season'));sh('#ordBtn',UL('order'));
  sh('.mana.oil',UL('spell'));sh('.mana:not(.oil),#flareBtn',UL('flare'));sh('#autoBtn',UL('tree'));sh('#curE,#srGlow',UL('rek'));
- let y=10;for(const id of['qBtn','lbBtn','ordBtn','cBtn']){const b=$('#'+id);if(!b.classList.contains('ulk')){b.style.top=y+'px';y+=64}}
+ let y=8;for(const id of['qBtn','lbBtn','ordBtn','cBtn']){const b=$('#'+id);if(!b.classList.contains('ulk')){b.style.top=y+'px';y+=56}}
  buildTabs();resize()}
 function roadmap(){const nx=nextUnl();
  modal(`<h2>Unlocks</h2><p class="sub">New things open as you reach new stages.</p><ul class="road">${UNL.map(x=>{const ok=UL(x.id);return`<li class="${ok?'ok':x===nx?'nx':''}"><span>${ok?'✓ ':''}${x.n}</span><span>Stage ${fmt(x.u)}</span></li>`}).join('')}</ul>`,[['Close','',null]])}
@@ -2446,7 +2470,7 @@ const TABS=[['warden','Warden','Hero'],['comp','Companions','Team'],['gear','Gea
 const phone=()=>true;let open=false;
 function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='season'?'Season':tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':tab==='ord'?'Order':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
 const TABC={warden:'#d98e1f',comp:'#2f9e8f',gear:'#3a7fc4',tree:'#7457c9',rek:'#d4472f',shop:'#2f8fd0',more:'#56698f'};
-function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove()}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),2600);while($('#toasts').children.length>2)$('#toasts').firstChild.remove()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function buildTabs(){if(open&&TABU[tab]&&!tabOk(tab))open=false;$('#tabs').innerHTML=TABS.map(([id,n,sn])=>tabOk(id)?`<button role="tab" data-tab="${id}" class="${S.unl[TABU[id]]===1?'nw':''}" style="--tc:${TABC[id]}" aria-selected="${open&&tab===id}">${ICO[id]}<span class="lf">${n}</span><span class="ls">${sn}</span><i class="badge" id="dot-${id}" hidden></i></button>`:`<button role="tab" data-tab="${id}" class="lockt" aria-disabled="true" aria-label="${n}, unlocks at stage ${UU[TABU[id]]}">${ICO[id]}<span class="lf">${n} · stage ${UU[TABU[id]]}</span><span class="ls">Stage ${UU[TABU[id]]}</span></button>`).join('');applySheet()}
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const id=b.dataset.tab;if(!tabOk(id)){toast(`${TABS.find(t=>t[0]===id)[1]} unlocks at stage ${UU[TABU[id]]}`);return}if(phone()&&open&&tab===id)open=false;else{open=true;tab=id;dirty=true}buildTabs()};
@@ -3022,7 +3046,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v55.1 2026-12-12';
+const GAME_V='v56 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3050,7 +3074,7 @@ function tick(){
  $('#bossRow').hidden=!boss;if(boss){setText($('#btime'),Math.max(0,bossLeft).toFixed(1)+' s');$('#bbar').style.width=pct(clamp(bossLeft/bossTime(),0,1))}
  const kn=KN(S.stage),kw=Math.min(S.wk||0,kn);$('#wbar').style.width=pct(S.farm||S.wave>=10?1:kw/kn);setText($('#wtxt'),S.farm?'Farming · boss escaped':S.wave>=10?'Boss fight!':`Kills ${kw} / ${kn}`);
  $('#fightBoss').hidden=!S.farm;
- setText($('#hLv'),'Lv '+S.wl);$('#hXp').style.width=pct((S.wl%25)/25);setText($('#hXpT'),`${25-S.wl%25} lv to ×2.5 damage`);
+ setText($('#hLv'),'Lv '+S.wl);$('#hXp').style.width=pct((S.wl%25)/25);setText($('#hXpT'),`${25-S.wl%25} lv → ×2.5`);
  setText($('#sTap'),fmt(tapDmg(false)));setText($('#sDps'),fmt(dpsN()));setText($('#sGold'),fmt(GOLD(S.stage).mul(goldMul())));setText($('#sGlow'),'×'+fmt(hDmg().mul(hm('heart')).mul(hm('comet'))));
  {const m=oilMax(),o=Math.min(S.oil||0,m);$('#obar').style.width=pct(o/m);setText($('#opct'),`${Math.floor(o)} / ${Math.floor(m)}`)}
  $('#fbar').style.width=pct(S.flare);setText($('#fpct'),Math.floor(S.flare*100)+'%');
