@@ -2750,7 +2750,9 @@ const LGP=[
  {id:'scarf',n:'Season scarves',ic:()=>scarfSvg('frost'),have:()=>(S.looks||[]).filter(x=>SSI[x]).length,all:()=>SSTH.length,xp:()=>(S.looks||[]).length*40}
 ];
 const pgDone=p=>p.have()>=p.all();
-const lgXP=()=>{let x=0;for(const d of DEEDS){const c=dTier(d);x+=5*c*(c+1)}for(const p of LGP)x+=p.xp();return x};
+// total XP of the first c tiers, so the Ledger pays exactly what each Deed shows
+const DXC=[0];for(let k=0;k<200;k++)DXC.push(DXC[k]+dXP(k));
+const lgXP=()=>{let x=0;for(const d of DEEDS)x+=DXC[Math.min(dTier(d),200)];for(const p of LGP)x+=p.xp();return x};
 const lgNeed=L=>50+15*L;
 const lgLvOf=x=>{let L=0;while(x>=lgNeed(L)){x-=lgNeed(L);L++}return{L,into:x}};
 const lgDmg=()=>S&&S.lg?Math.pow(1.04,S.lg.lv||0)*Math.pow(2,S.lg.pg||0):1;
@@ -3475,7 +3477,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v61.2 2026-12-13';
+const GAME_V='v61.3 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
