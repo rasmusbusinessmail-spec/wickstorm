@@ -929,7 +929,7 @@ const COMPS=[
 ];
 const SRC={pip:'start',marrow:'crate',sable:'crate',volta:'gRoot',cinder:'fRoot',rime:'crate',zephra:'lRoot',nox:'crate',thistle:'crate',bub:'pond',quill:'crate',flick:'pond',fen:'kRoot',bram:'crate',murk:'pond',koi:'pond',glim:'crate',sol:'kPack',tide:'pond',ash:'fWild',lumen:'lMulti',aurum:'gAge'};
 const TREEC={};for(const k in SRC)if(SRC[k]!=='start'&&SRC[k]!=='crate'&&SRC[k]!=='pond')TREEC[SRC[k]]=k;
-const CAPS=[1000,2000,4000,6000,8000,Infinity];
+const CAPS=[1000,2500,6000,15000,40000,Infinity];
 const capOf=i=>CAPS[(S.cx&&S.cx[COMPS[i].id]?S.cx[COMPS[i].id].st:0)];
 const eggsFor=id=>EGGS.filter(e=>e.w[CR[CI[id]]]>0).map(e=>e.n).join(' or ');
 const srcTxt=id=>SRC[id]==='crate'?eggsFor(id):SRC[id]==='pond'?'Fishing at the Pond':SRC[id]==='start'?'Starter':`Skill tree: ${NODE[SRC[id]]?NODE[SRC[id]].n:''} (${TREES.find(t=>t.id===SRC[id][0]).n})`;
@@ -1070,7 +1070,7 @@ const HEIR=[
  {id:'fang',p:1,g:'fang',c:'#f3ead8',n:'Wolf Fang',v:.25,d:x=>`Crit damage ${xm(D(x).add(1))}`},
  {id:'prism',p:1,g:'prism',c:'#a9e4ff',n:'Glint Prism',v:.2,d:x=>`Glint damage ${xm(D(x).add(1))}`},
  {id:'bellow',p:1,g:'bellows',c:'#d08a52',n:'Dawn Bellows',v:.04,max:50,d:x=>`Flare charges +${pc(x)} faster`},
- {id:'gaunt',p:1,g:'fist',c:'#9aa0a6',n:'Iron Gauntlet',v:.15,d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'gaunt',p:1,g:'fist',c:'#9aa0a6',n:'Iron Gauntlet',v:.15,d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'quilt',p:1,g:'quilt',c:'#e07a8a',n:'Patchwork Quilt',v:1,max:8,d:x=>`Offline time +${Math.round(x)} h, offline Gold +${pc(x*.25)}`},
  {id:'ledger',p:2,g:'book',c:'#6b4fa0',n:'The Ashen Ledger',v:.15,d:x=>`+${pc(x)} Embers from every Rekindle`},
  {id:'sunst',p:2,g:'sun',c:'#ffcf4a',n:'Sunstone',v:.05,d:x=>`Skill power ${xm(D(x).add(1))}`},
@@ -1106,7 +1106,7 @@ const HEIR=[
  {id:'root',p:7,g:'root',c:'#8a5a2a',n:'Ancient Root',v:.4,d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'knuck',p:7,g:'fist',c:'#ff5a4a',n:'Titan Knuckle',v:.4,d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'banner',p:7,g:'banner',c:'#4fc48a',n:'Pack Banner',v:.4,d:x=>`Companion damage ${xm(D(x).add(1))}`},
- {id:'skull',p:7,g:'skull',c:'#f3ead8',n:'Boss Skull',v:.3,d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'skull',p:7,g:'skull',c:'#f3ead8',n:'Boss Skull',v:.3,d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'echo',p:7,g:'shell',c:'#ffb0c8',n:'Echo Shell',v:.0005,max:10,d:x=>`Each combo tap adds +${(100*x).toFixed(2)}% more`},
  {id:'rimeb',p:8,g:'fist',c:'#bfe6ff',n:'Rime Brand',v:.3,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'snowo',p:8,g:'feather',c:'#f3f6ff',n:'Snow Owl Feather',v:.3,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
@@ -1114,7 +1114,7 @@ const HEIR=[
  {id:'glach',p:8,g:'heart',c:'#7fc8f0',n:'Glacier Heart',v:.12,fx:'all',d:x=>`All damage ${xm(D(x).add(1))}`},
  {id:'frostp',p:8,g:'lamp',c:'#d9ecff',n:'Frost Purse',v:.35,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'mitt',p:8,g:'quilt',c:'#e07a8a',n:'Warm Mittens',v:.25,fx:'offl',max:20,d:x=>`Offline Gold +${pc(x)}`},
- {id:'gscep',p:9,g:'crown',c:'#ffd36b',n:'Gilded Scepter',v:.25,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'gscep',p:9,g:'crown',c:'#ffd36b',n:'Gilded Scepter',v:.25,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'gcoin',p:9,g:'coin',c:'#ffcf4a',n:'Midas Coin',v:.4,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'gmirr',p:9,g:'prism',c:'#fff3c4',n:'Gold Mirror',v:.3,fx:'glint',d:x=>`Glint damage ${xm(D(x).add(1))}`},
  {id:'gfeat',p:9,g:'feather',c:'#ffb547',n:'Gilded Feather',v:.3,fx:'flare',d:x=>`Flare damage ${xm(D(x).add(1))}`},
@@ -1123,7 +1123,7 @@ const HEIR=[
  {id:'thw',p:10,g:'root',c:'#5a9e3a',n:'Thornwhip',v:.4,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'brier',p:10,g:'crown',c:'#7fbf5a',n:'Brier Crown',v:.4,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
  {id:'rose',p:10,g:'heart',c:'#dd3b34',n:'Blood Rose',v:.35,fx:'crit',d:x=>`Crit damage ${xm(D(x).add(1))}`},
- {id:'bramb',p:10,g:'cloak',c:'#4f8f3a',n:'Bramble Shield',v:.3,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'bramb',p:10,g:'cloak',c:'#4f8f3a',n:'Bramble Shield',v:.3,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'sap',p:10,g:'gem',c:'#ffb547',n:'Amber Sap',v:.3,fx:'spec',d:x=>`Companion special attacks ${xm(D(x).add(1))}`},
  {id:'seedp',p:10,g:'quilt',c:'#b5793e',n:'Seed Pouch',v:.01,fx:'gearC',max:15,d:x=>`Boss gear drop chance +${pc(x)}`},
  {id:'mbow',p:11,g:'horn',c:'#c9cbff',n:'Moonbow',v:.35,fx:'glint',d:x=>`Glint damage ${xm(D(x).add(1))}`},
@@ -1135,7 +1135,7 @@ const HEIR=[
  {id:'anvil',p:12,g:'fist',c:'#8a8f98',n:'Ember Anvil',v:.5,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'tongs',p:12,g:'knot',c:'#d9622f',n:'Smith Tongs',v:.5,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
  {id:'fbell',p:12,g:'bellows',c:'#d08a52',n:'Forge Bellows',v:.4,fx:'flare',d:x=>`Flare damage ${xm(D(x).add(1))}`},
- {id:'hammer',p:12,g:'fist',c:'#c0c6cc',n:'Titan Hammer',v:.4,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'hammer',p:12,g:'fist',c:'#c0c6cc',n:'Titan Hammer',v:.4,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'cruc',p:12,g:'candle',c:'#ff7a3d',n:'Crucible',v:.1,fx:'fs',max:30,d:x=>`Forge Shards from selling gear +${pc(x)}`},
  {id:'forgem',p:12,g:'map',c:'#e8d3a0',n:'Forgemaster Map',v:.1,fx:'exp',d:x=>`Expedition rewards +${pc(x)}`},
  {id:'abeye',p:13,g:'eye',c:'#5fd4ff',n:'Abyss Eye',v:.45,fx:'crit',d:x=>`Crit damage ${xm(D(x).add(1))}`},
@@ -1154,7 +1154,7 @@ const HEIR=[
  {id:'ecrown',p:15,g:'crown',c:'#ffd36b',n:'Crown of Ages',v:.6,fx:'gold',d:x=>`Gold ${xm(D(x).add(1))}`},
  {id:'eblade',p:15,g:'fist',c:'#f3ead8',n:'Ageless Blade',v:.75,fx:'tap',d:x=>`Tap damage ${xm(D(x).add(1))}`},
  {id:'epack',p:15,g:'banner',c:'#4fc48a',n:'Heart of the Pack',v:.75,fx:'comp',d:x=>`Companion damage ${xm(D(x).add(1))}`},
- {id:'eskull',p:15,g:'skull',c:'#c7b8ff',n:'Endless Skull',v:.5,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}`},
+ {id:'eskull',p:15,g:'skull',c:'#c7b8ff',n:'Endless Skull',v:.5,fx:'boss',d:x=>`Boss damage ${xm(D(x).add(1))}, other enemies ${xm(D(x).add(1).sqrt())}`},
  {id:'eledg',p:15,g:'book',c:'#6b4fa0',n:'The Second Ledger',v:.1,fx:'emb',d:x=>`+${pc(x)} Embers from every Rekindle`},
 ];
 const pc=x=>(x*100>=1e7?fmt(x*100):x*100>=1000?Math.round(x*100).toLocaleString('en-US'):Math.round(x*100*10)/10)+'%';
@@ -1173,8 +1173,33 @@ const hDmg=()=>{let d=D1;for(const id in S.h)d=d.mul(Decimal.pow(1+hW(HI[id]),S.
 // level cost also scales with what the heirloom cost to discover (S.hd; old saves estimate it from the pool), so late finds can't be maxed at once
 const hBase=h=>D((S.hd&&S.hd[h.id])||10*Math.pow(2,6*h.p));
 // price growth per level = (the heirloom's own per-level power)^c, c rising with heirlooms owned, so total heirloom damage ~ Embers^(6+.06·owned) and one Rekindle can't snowball (v52)
-const hG=h=>{const N=Object.keys(S.h||{}).length,c=N/(6+.06*N);let m=Math.log(1+hW(h));if(EXPH.has(h.id))m+=Math.log(1+h.v*HEXK)*(S.att&&S.att[h.id]?2:1);return Math.max(Math.log(1.1),c*m)};
-const hCost=(h,L)=>Decimal.pow(Math.E,hG(h)*L).mul(Math.pow(L+1,1.5)).mul(Decimal.max((1+h.p)*8,hBase(h).mul(.005))).ceil();
+// v53 Rekindle push target: heirlooms may carry you to hTgt(), a little past your best stage. Below it level prices stay cheap (no stall);
+// past it each extra power of ten of damage costs x1e8 Embers (no snowball). See /sim/pace.js for the tuning runs.
+const nExp=st=>{const L=embBase(st).max(1).log10()*3.3219-3.3219;if(L<=15)return Math.max(1,L);return Math.min(96,15+(Math.sqrt(1+5.08*(L-15))-1)/2.54)};
+const hPush=b=>b<1000?.25:.25*Math.pow(1000/b,1.4);
+const hTgt=()=>{const b=Math.max(50,S.best||1);return Math.floor(b*(1+hPush(b)))+10};
+const hSlope=h=>{let m=Math.log(1+hW(h));if(EXPH.has(h.id))m+=Math.log(1+h.v*HEXK)*(S.att&&S.att[h.id]?2:1);return m};
+const hG=h=>Math.max(Math.log(1.1),nExp(S.best||1)/12*hSlope(h));
+// Warden + companion levels a Gold budget buys, cheapest first (bulk to a shared price cap, then one by one). Changes S.wl/S.cl/S.gold: callers save and restore them.
+function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,mx:1e15}];COMPS.forEach((c,i)=>{if(S.own[c.id])a.push({c:L=>compCost(i,L),g:()=>S.cl[i],s:L=>S.cl[i]=L,mx:capOf(i)})});return a.filter(x=>x.g()<x.mx)};
+ for(let ps=0;ps<3;ps++){const xs=it();if(!xs.length||S.gold.lte(0))break;const lb=S.gold.ln();
+  const info=xs.map(x=>{const L=x.g(),c0=x.c(L);return{x,L,l0:c0.ln(),g:Math.max(.02,x.c(L+1).ln()-c0.ln())}});const mn=Math.min(...info.map(i=>i.l0));if(lb-mn<Math.log(2000))break;
+  const plan=X=>{let t=0;const o=info.map(i=>{if(i.l0>X)return 0;const n=Math.min(Math.floor((X-i.l0)/i.g)+1,i.x.mx-i.L);t+=Math.exp(i.l0+(n-1)*i.g-lb)/(1-Math.exp(-i.g));return n});return{t,o}};
+  let lo=mn,hi=lb;for(let k=0;k<50;k++){const m=(lo+hi)/2;if(plan(m).t<=.85)lo=m;else hi=m}
+  plan(lo).o.forEach((n,k)=>{if(n<2)return;const i=info[k],n2=n-1,r=Math.exp(i.g);const c=i.x.c(i.L+n2-1).mul(r).sub(i.x.c(i.L)).div(r-1).max(0);if(S.gold.gte(c)){S.gold=S.gold.sub(c);i.x.s(i.L+n2)}})}
+ for(let n=0;n<300;n++){let bc=null,bx=null;for(const x of it()){const k=x.c(x.g());if(!bc||k.lt(bc)){bc=k;bx=x}}if(!bx||S.gold.lt(bc))break;S.gold=S.gold.sub(bc);bx.s(bx.g()+1)}}
+// slack = powers of ten your damage (Gold budget of 600 kills at hTgt(), 4 taps/s) is above what hTgt() needs: the boss inside its timer, a normal enemy in about 2 s. >0 = heirlooms already carry you past the target.
+let hSlk={k:'',v:-99};
+function hSlack(){let n=0;for(const id in S.h)n+=S.h[id];let sk=0;for(const id in S.cx||{})sk+=S.cx[id].st||0;
+ const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length].join('|');if(k===hSlk.k)return hSlk.v;
+ const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold};let v=-99;
+ try{S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
+  const hp=HP(T),pB=tapDmg(true).mul(4).add(dps(EL[(T*7+3)%4],true)),needB=hp.mul(7*1.27/bossTime());
+  let sN=0;for(const e of EL)sN+=tapDmg(false).mul(4).add(dps(e,false)).max(1e-300).log10();
+  v=Math.min(pB.max(1e-300).log10()-needB.log10(),sN/EL.length-hp.mul(1.135/2).log10())}
+ finally{Object.assign(S,keep)}
+ hSlk={k,v};return v}
+const hCost=(h,L)=>{const ex=Math.max(0,hSlack()+(L-hL(h.id))*hSlope(h)*.4343);return Decimal.pow(Math.E,hG(h)*L).mul(Math.pow(L+1,1.5)).mul(Decimal.max((1+h.p)*8,hBase(h).mul(.005))).mul(Decimal.pow(10,8*ex)).ceil()};
 const hFound=()=>Object.keys(S.h).length+Object.keys(S.hb).length;
 // first 15 finds double in price; after that the exponent grows quadratically, so all 96 take until about stage 100,000
 const discCost=()=>{const f=hFound();return Decimal.pow(2,f+1.27*Math.pow(Math.max(0,f-15),2)).mul(10).ceil()};
@@ -1744,7 +1769,8 @@ const nfMul=()=>S.nf?Math.pow(1.1,S.nf.ol||0)*(1+.05*(S.nf.ward||0)):1;
 const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1));
 const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(B.storm>0?spw(SKD('storm')).mul(hm('jar')).add(1):1).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*(1+.04*R('kPack')*activeForm().length));
 const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt'));
-const normMul=()=>hm('hunt').mul(hx('norm')).mul(gm('huntD'));
+// boss heirlooms give half their bonus (the square root) against other enemies too, so bosses and normal enemies can't drift far apart
+const normMul=()=>hm('hunt').mul(hx('norm')).mul(gm('huntD')).mul(hm('gaunt').mul(hm('skull')).mul(hx('boss')).sqrt());
 const tgtMul=boss=>boss?bossMul():normMul();
 function bond(){const c={};for(const id of activeForm())c[COMPS[CI[id]].el]=(c[COMPS[CI[id]].el]||0)+1;let n=0;for(const k in c)if(c[k]>=2)n++;return{n,m:1+n*(.25+.1*R('kBond'))*(res('k',2)?1.5:1),c}}
 function elMod(ce,ee){if(!ee)return 1;if(BEATS[ce]===ee)return advM();if(BEATS[ee]===ce)return penM();return 1}
@@ -2535,7 +2561,7 @@ function renderPanel(){
   h+=`<div class="seg gseg">${[['h','Heirlooms'],['a','Attune'],['b','Barrow']].map(([k,n])=>`<button data-rv="${k}" class="${rView===k?'on':''}">${n}${k==='b'&&Object.keys(S.hb).length?` (${Object.keys(S.hb).length})`:''}${k==='a'&&!all?' 🔒':''}</button>`).join('')}</div>`;
   if(rView==='h'){
    const cp=curPool();
-   h+=`<div class="card hsum"><div class="row"><div><h3>Heirlooms <span class="sub">${Object.keys(S.h).length} owned · ${hFound()}/${HEIR.length} found</span></h3>${hw('Heirlooms',`Every heirloom level adds all damage, plus the heirloom's own effect. They are kept forever. Stronger heirlooms cost more per level, and level prices rise as you own more heirlooms.`)}</div><div class="hdm"><b id="hdmV"></b><small>damage</small></div></div></div>`;
+   h+=`<div class="card hsum"><div class="row"><div><h3>Heirlooms <span class="sub">${Object.keys(S.h).length} owned · ${hFound()}/${HEIR.length} found</span></h3>${hw('Heirlooms',`Every heirloom level adds all damage, plus the heirloom's own effect. They are kept forever. Stronger heirlooms cost more per level. Heirlooms can carry you a little past your best stage (the heirloom reach); levels that would take you further cost far more.`)}<p class="sub" style="margin-top:4px">Heirloom reach: stage ${fmt(hTgt())}</p></div><div class="hdm"><b id="hdmV"></b><small>damage</small></div></div></div>`;
    if(cp>=0){const left=HEIR.filter(x=>x.p===cp&&!S.h[x.id]&&!S.hb[x.id]);
     h+=`<div class="card hdisc" style="--pc:${PCOL[cp]}"><div class="row"><div><h3>Discover · ${POOLS[cp]} pool <span class="sub">${cp+1}/${POOLS.length}</span></h3><p>${left.length} left in this pool.</p>${hw('Discover',`Finds one random heirloom from this pool. Finish it to open the next pool.`)}<div class="hcan">${left.map(x=>hIco(x,'sm')).join('')}</div></div><button class="buy emb" id="hDisc"><span>Discover</span><small id="hDiscC"></small></button></div></div>`}
    else h+=`<div class="card"><h3>Every heirloom found</h3><p>Attune them to double their effects.</p></div>`;
@@ -2807,7 +2833,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v52 2026-12-11';
+const GAME_V='v53 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3034,7 +3060,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
-window.WT={get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,ELH,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
 }
 </script>
