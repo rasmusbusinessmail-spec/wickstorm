@@ -467,8 +467,8 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 .sc .fr svg{width:72%;height:72%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 .sc .fr .gs{position:absolute;top:2px;left:4px;font:500 10px 'Fredoka',sans-serif;color:#fff3a8;text-shadow:var(--ol);letter-spacing:-1px}
 .sc .fr em{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font:500 10px 'Fredoka',sans-serif;font-style:normal;background:#e0503f;color:#fff;border-radius:5px;padding:0 4px;border:1px solid #fff}
-.sc b{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:500 12px 'Fredoka',sans-serif;color:var(--rc);text-shadow:var(--ol);white-space:nowrap;opacity:0;transition:opacity .3s .2s}
-.sc.flip b{opacity:1}
+.sc>b{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:500 12px 'Fredoka',sans-serif;color:var(--rc);text-shadow:var(--ol);white-space:nowrap;opacity:0;transition:opacity .3s .2s}
+.sc.flip>b{opacity:1}
 .sc.hi.flip .fr{box-shadow:0 0 16px var(--rc),0 0 34px var(--rc),0 4px 0 rgba(0,0,0,.5)}
 .sc.hi.flip::after{content:'';position:absolute;left:50%;top:50%;width:110%;aspect-ratio:1;border-radius:50%;border:3px solid var(--rc);box-shadow:0 0 12px var(--rc);transform:translate(-50%,-50%);animation:sxring .7s ease-out forwards;pointer-events:none}
 @keyframes sxring{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
@@ -3475,7 +3475,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v61.1 2026-12-13';
+const GAME_V='v61.2 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
