@@ -3477,7 +3477,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v61.3 2026-12-13';
+const GAME_V='v61.4 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3505,7 +3505,7 @@ function tick(){
  $('#bossRow').hidden=!boss;if(boss){setText($('#btime'),Math.max(0,bossLeft).toFixed(1)+' s');$('#bbar').style.width=pct(clamp(bossLeft/bossTime(),0,1))}
  const kn=KN(S.stage),kw=Math.min(S.wk||0,kn);$('#wbar').style.width=pct(S.farm||S.wave>=10?1:kw/kn);setText($('#wtxt'),S.farm?'Farming · boss escaped':S.wave>=10?'Boss fight!':`Kills ${kw} / ${kn}`);
  $('#fightBoss').hidden=!S.farm;
- setText($('#hLv'),'Lv '+S.wl);$('#hXp').style.width=pct((S.wl%25)/25);setText($('#hXpT'),`${25-S.wl%25} lv → ×2.5`);
+ setText($('#hLv'),'Lv '+(UL('ledger')&&S.lg?S.lg.lv||0:S.wl));/* the profile shows the player's Ledger level once it exists */$('#hXp').style.width=pct((S.wl%25)/25);setText($('#hXpT'),`${25-S.wl%25} lv → ×2.5`);
  setText($('#sTap'),fmt(tapDmg(false)));setText($('#sDps'),fmt(dpsN()));setText($('#sGold'),fmt(GOLD(S.stage).mul(goldMul())));setText($('#sGlow'),'×'+fmt(hDmg().mul(hm('heart')).mul(hm('comet'))));
  {const m=oilMax(),o=Math.min(S.oil||0,m);$('#obar').style.width=pct(o/m);setText($('#opct'),`${Math.floor(o)} / ${Math.floor(m)}`)}
  $('#fbar').style.width=pct(S.flare);setText($('#fpct'),Math.floor(S.flare*100)+'%');
