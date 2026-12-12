@@ -2075,7 +2075,9 @@ function tpBoss(){tpInit();S.tp[S.tpi]=S.form.slice();S.tpb=S.tpb>=2?-1:S.tpb+1;
 function makeLeader(id){if(!S.own[id]||isAway(id))return;let f=S.form.filter(x=>x!==id);f.unshift(id);S.form=f.slice(0,slots());kinC.k='';sfx('buy');toast(`${COMPS[CI[id]].n} now leads your team`);dirty=true;save()}
 function awaken(id){const X=cx(id);if(X.aw||X.st<5)return;if(X.sh<AWK){toast(`Needs ${AWK} shards`);return}X.sh-=AWK;X.aw=1;kinC.k='';sfx('flare');buzz(60);dirty=true;save();
  modal(`<div class="hnew"><div class="por big awk" style="--e:${RAR[CR[CI[id]]].c}">${portrait(id).replace(/^<div class="por[^"]*"[^>]*>|<\/div>$/g,'')}</div><h2>${esc(COMPS[CI[id]].n)} awakens!</h2><p>×3 damage, and ×1.5 stronger as Leader. Their aura shows in battle.</p></div>`,[['Amazing','',null]])}
-function gearKin(){if(S.kv2)return;S.kv2=1;const fix=p=>{if(!p)return;if(p.m&&String(p.m).startsWith('el_'))p.m='compD';if(p.x)for(const x of p.x)if(x[0]==='crateC')x[1]=+(x[1]*.1).toFixed(3)};
+function gearKin(){const first=!S.kv2;S.kv2=1;
+ // runs on every load: a save written by an older open tab can still carry element stats (el_*), which no longer exist
+ const fix=p=>{if(!p)return;if(!ST[p.m])p.m=String(p.m).startsWith('el_')?'compD':(MAINP[p.s]||['allD'])[0];if(p.x){p.x=p.x.filter(x=>ST[x[0]]);if(first)for(const x of p.x)if(x[0]==='crateC')x[1]=+(x[1]*.1).toFixed(3)}};
  (S.inv||[]).forEach(fix);(S.loot||[]).forEach(it=>it.k==='gear'&&fix(it.p));if(S.deals&&S.deals.list)S.deals.list.forEach(d=>fix(d.p))}
 const cDps=i=>ms(S.cl[i]).mul(COMPS[i].b*S.cl[i]*starMul(i)*bondMul(i));
 function dps(ee,boss){let s=D0;for(const id of activeForm()){const i=CI[id];s=s.add(cDps(i).mul(rlh(i)).mul(ssMul(i)*awM(i)))}return s.mul(compMul()).mul(glob()).mul(tgtMul(boss))}
@@ -3445,7 +3447,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v59 2026-12-12';
+const GAME_V='v59.1 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
