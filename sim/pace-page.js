@@ -64,13 +64,13 @@ function pass(sec){st.t+=sec;const s=S();starsUpdate(sec/3600);
 function stageTry(){const s=S(),t=s.stage,hp=W.HP(t),kn=W.KN(t);
  const tapN=W.tapDmg(false),tapB=W.tapDmg(true),hpN=hp.mul(1.135),dN=W.dps(null,false);
  // Overkill 2.0: leftover damage flows into the next enemies 1:1, so a hit worth T enemies kills T of them (one respawn gap per hit)
- const T=tapN.div(hpN).toNumber(),Dd=dN.div(60).div(hpN).toNumber();
+ const T=tapN.div(hpN).toNumber(),Dd=dN.mul(.25).div(hpN).toNumber();
  let kps=1/(hpN.div(tapN.mul(P.tps).add(dN)).toNumber()+.22);
  if(T>=1)kps=Math.max(kps,Math.min(kn,Math.floor(T))/(.22+1/P.tps));
  if(Dd>=1)kps=Math.max(kps,Math.min(kn,Math.floor(Dd))/(.22+1/60));
  const gk=W.GOLD(t).mul(W.goldMul());const tN=kn/kps;
  const hb=hp.mul(7*1.27),dpB=W.dps(null,true),dB=tapB.mul(P.tps).add(dpB);let tB=hb.div(dB).toNumber();
- const hit=Decimal.max(tapB,dpB.div(60)),rk=W.rampK?W.rampK(hit.div(hb).log10()):0;if(hit.gte(hb))tB=Math.min(tB,1/P.tps);
+ const hit=Decimal.max(tapB,dpB.mul(.25)),rk=W.rampK?W.rampK(hit.div(hb).log10()):0;if(hit.gte(hb))tB=Math.min(tB,1/P.tps);
  return{kn,kps,gk,tN,tB,rk,ok:tB<=W.bossTime(),gb:gk.mul(6*W.RX('gBounty')*W.gm('goldB'))}}
 function newBest(){const s=S();if(s.stage>s.maxStage)s.maxStage=s.stage;if(s.stage>s.best){s.best=s.stage;spendTree();pickStyle();for(const m of[100,200,300,500,750,1000,1500,2000,2500,3000,4000,5000,7500,10000,15000,20000,30000,50000,75000,100000])if(s.best>=m&&st.mile[m]==null)st.mile[m]=+(st.t/3600).toFixed(1)}}
 function playRun(){const s=S();let farm=0,stuck=0,peak=-Infinity;const t0=st.t,s0=s.stage;

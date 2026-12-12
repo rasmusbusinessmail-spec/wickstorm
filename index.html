@@ -1161,7 +1161,7 @@ const L132=Math.log10(1.32),L145=Math.log10(1.45),L15=Math.log10(15);
 const HP0=s=>Decimal.pow10(L15+(s<=60?(s-1)*L132:59*L132+(s-60)*L145));
 // v60 frontier: past the record you had when this run began (S.rb, set at Rekindle), enemies grow FRX times faster per stage.
 // Climbing back up is fast with overkill; the time goes into pushing new ground. Gold is unchanged (base HP).
-const FRX=1.15,FRL=Math.log10(1.45)*FRX;
+const FRX=1.25,FRL=Math.log10(1.45)*FRX;
 const frN=s=>{const rb=typeof S!=='undefined'&&S&&S.rb;return rb&&s>rb?s-rb:0};
 const HP=s=>{const f=frN(s);return f?HP0(s).mul(Decimal.pow10(f*FRL)):HP0(s)};
 const GOLD=s=>HP0(s).mul(0.022).add(0.4);
@@ -2148,11 +2148,13 @@ function rampage(k,p){let g=D0,kl=0;for(let j=0;j<k;j++){const st=S.stage+j,kn=K
  addFloat(p.x,p.y-p.r-70,`RAMPAGE! +${k} stage${k>1?'s':''}`,'#ff7a3d',26);addFloat(p.x+p.r*.9,p.y-p.r*.2-40,'+'+fmt(g),'#ffd36b',18);shake=.45;buzz(40);
  if(!RM)for(let i=0;i<10;i++)rings.push({x:p.x,y:p.y,r:10+i*6,life:.5+i*.05,c:i%2?'#ff7a3d':'#ffd36b'});
  if(!S.rampT){S.rampT=1;setTimeout(()=>toast('Rampage! Crushing a boss in one hit skips you ahead, up to 4 stages'),400)}}
-function hit(d,kind){
+// burst: for companion damage (tiny per-frame ticks) the team's damage over a quarter second, about one tap's spacing.
+// It counts as the hit size for Rampage and also carries over the respawn gap, so idle teams overkill too.
+function hit(d,kind,burst){
  if(!en||respawn>0)return;
- if(en.boss)rampR=en.hp.gte(en.max.mul(.5))?D(d).div(en.max).log10():null;
+ if(en.boss)rampR=en.hp.gte(en.max.mul(.5))?D(burst||d).div(en.max).log10():null;
  en.hp=en.hp.sub(d);if(kind!=='dps'){en.flash=.1;en.sq=.12;en.kb=1}
- if(en.hp.lte(0)){setText($('#eHp'),'0 HP');$('#eBar').style.width='0%';const ov=en.hp.neg(),nb=!en.boss&&!S.farm,q=enPos();kill();if(nb&&S.wave<10)overkill(ov,q)}
+ if(en.hp.lte(0)){setText($('#eHp'),'0 HP');$('#eBar').style.width='0%';const ov=en.hp.neg(),nb=!en.boss&&!S.farm,q=enPos();kill();if(nb&&S.wave<10)overkill(burst?ov.add(burst):ov,q)}
 }
 function addFloat(x,y,t,c,s){if(ATT&&(y<H*.5||floats.length>6))return;if(floats.length>40)floats.shift();floats.push({x,y,t,c,s:s||16,life:1})}
 function kill(){
@@ -2263,7 +2265,7 @@ function update(dt){
  if(respawn>0){respawn-=dt;if(respawn<=0){respawn=0;spawn()}}
  if(!en&&respawn<=0)spawn();
  if(en){
-  const d=dps(en.el,en.boss);if(d.gt(0))hit(d.mul(dt),'dps');
+  const d=dps(en.el,en.boss);if(d.gt(0))hit(d.mul(dt),'dps',d.mul(.25));
   if(B.rain>0){B.rainAcc+=dt*Math.min(40,hm('chal').mul(10*gm('rainD')).toNumber());const rm=spw(SKD('rain'));while(B.rainAcc>=1){B.rainAcc--;tapAt(0,0,true,rm)}}
   if(R('fHot')){B.hotAcc+=dt*R('fHot');while(B.hotAcc>=1){B.hotAcc--;tapAt(0,0,true)}}
   if(en&&en.boss&&respawn<=0){if(B.still<=0)bossLeft-=dt;if(bossLeft<=0)bossFail()}
@@ -3467,7 +3469,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v60 2026-12-12';
+const GAME_V='v60.1 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
