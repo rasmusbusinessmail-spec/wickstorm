@@ -920,6 +920,7 @@ nav#tabs button.nw{position:relative}
 @media(prefers-reduced-motion:reduce){.sz-bolt{animation:none;opacity:.6}.sz-fx,.sz-aur,.sz-bar i:after,.sz-card.can,.sz-grand .ray,.sz-claim,.sz-q button.xpb2{animation:none}}
 .ebanner[data-fr]:not([data-fr=""]){position:relative}
 .ebanner[data-fr]:not([data-fr=""])::after{content:attr(data-fr);position:absolute;right:10px;top:-11px;font:800 11px/1 Nunito,sans-serif;color:#3a2414;background:linear-gradient(#ffd36b,#f0a52a);border:1.5px solid #6b3d12;border-radius:8px;padding:3px 7px}
+#panel{overflow-anchor:none}
 /* kindred v59 */
 .kn-pre{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .kn-pre>button{flex:1 1 0;min-width:64px;min-height:44px;border-radius:12px;border:2px solid #6b4329;background:#2a1b11;color:#f3e2c0;font-weight:800;font-size:14px;position:relative}
@@ -2884,7 +2885,8 @@ function regBuy(id,getB){reg(id,el=>{const b=getB();if(b.cap){setText(document.g
 const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
 const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy);if(S.cl[i]+b.n>cap){let c=D0;for(let L=S.cl[i];L<cap;L++)c=c.add(compCost(i,L));return{n:cap-S.cl[i],cost:c,short:S.gold.lt(c)}}return b};
 
-function renderPanel(){if(open)unlOpen();renderPanel0();if(open){const c=unlCardHtml();if(c)$('#panel').insertAdjacentHTML('afterbegin',c)}}
+// a rebuild of the same view keeps the scroll position exactly (the browser's scroll anchoring nudged it down on every new best)
+function renderPanel(){const P=$('#panel'),k0=P._t,y=P.scrollTop;if(open)unlOpen();renderPanel0();if(open){const c=unlCardHtml();if(c)P.insertAdjacentHTML('afterbegin',c)}if(P._t===k0&&P.scrollTop!==y)P.scrollTop=y}
 function renderPanel0(){
  UP=[];const P=$('#panel');let h='';{const k=tab+gView+qView+treeTab+cView+(tab==='comp'&&cDet?'|det:'+cDet:'');if(P._t!==k){P._s=P._s||{};const was=P._t||'';P._s[was]=P.scrollTop;const back=was.includes('|det:')&&!k.includes('|det:');P._t=k;P._back=back?(P._s[k]||0):0;P.scrollTop=0;if(P._back)requestAnimationFrame(()=>{P.scrollTop=P._back})}}
  if(tab==='warden'){
@@ -3473,7 +3475,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v61 2026-12-13';
+const GAME_V='v61.1 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
