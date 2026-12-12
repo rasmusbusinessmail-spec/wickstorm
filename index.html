@@ -918,6 +918,8 @@ nav#tabs button.nw{position:relative}
 .szd{display:flex;flex-direction:column;gap:8px;margin:10px 0}.szd>div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.06);border:2px solid #a06a3a;border-radius:12px;padding:6px 10px;font:500 14px 'Fredoka',sans-serif}#mcard .szd svg{width:36px;height:36px;flex:none}.szd .egi svg{width:26px;height:32px}.szd b{min-width:44px}
 .sz-bolt{animation:szbolt 4s steps(1) infinite;opacity:0}@keyframes szbolt{0%,100%{opacity:0}62%{opacity:.95}64%{opacity:0}67%{opacity:.8}70%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sz-bolt{animation:none;opacity:.6}.sz-fx,.sz-aur,.sz-bar i:after,.sz-card.can,.sz-grand .ray,.sz-claim,.sz-q button.xpb2{animation:none}}
+.ebanner[data-fr]:not([data-fr=""]){position:relative}
+.ebanner[data-fr]:not([data-fr=""])::after{content:attr(data-fr);position:absolute;right:10px;top:-11px;font:800 11px/1 Nunito,sans-serif;color:#3a2414;background:linear-gradient(#ffd36b,#f0a52a);border:1.5px solid #6b3d12;border-radius:8px;padding:3px 7px}
 /* kindred v59 */
 .kn-pre{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .kn-pre>button{flex:1 1 0;min-width:64px;min-height:44px;border-radius:12px;border:2px solid #6b4329;background:#2a1b11;color:#f3e2c0;font-weight:800;font-size:14px;position:relative}
@@ -1156,8 +1158,13 @@ const pct=x=>Math.round(x*100)+'%';
 
 /* ---------- balance ---------- */
 const L132=Math.log10(1.32),L145=Math.log10(1.45),L15=Math.log10(15);
-const HP=s=>Decimal.pow10(L15+(s<=60?(s-1)*L132:59*L132+(s-60)*L145));
-const GOLD=s=>HP(s).mul(0.022).add(0.4);
+const HP0=s=>Decimal.pow10(L15+(s<=60?(s-1)*L132:59*L132+(s-60)*L145));
+// v60 frontier: past the record you had when this run began (S.rb, set at Rekindle), enemies grow FRX times faster per stage.
+// Climbing back up is fast with overkill; the time goes into pushing new ground. Gold is unchanged (base HP).
+const FRX=1.15,FRL=Math.log10(1.45)*FRX;
+const frN=s=>{const rb=typeof S!=='undefined'&&S&&S.rb;return rb&&s>rb?s-rb:0};
+const HP=s=>{const f=frN(s);return f?HP0(s).mul(Decimal.pow10(f*FRL)):HP0(s)};
+const GOLD=s=>HP0(s).mul(0.022).add(0.4);
 const MPW=[[500,5],[300,4],[150,3],[50,2]];const mpw=st=>{for(const m of MPW)if(st>=m[0])return m[1];return 1};const KN=st=>{const b=Math.min(50,10+Math.floor(Math.max(0,st-50)/25));if(!S||!S.tree||!S.tree.l)return b;return Math.max(3,Math.round(b*(1-R('wRoot')/100)*(R('wPath')?.5:1)))};
 const BOSS_HP=7,BOSS_GOLD=6;
 const wTap=L=>Decimal.pow(2.5,Math.floor(L/25)).mul(2*L);
@@ -1460,8 +1467,8 @@ function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,m
 let hSlk={k:'',v:-99};
 function hSlack(){let n=0;for(const id in S.h)n+=S.h[id];let sk=0;for(const id in S.cx||{})sk+=S.cx[id].st||0;
  const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length,activeForm().join(','),S.lg?S.lg.lv+'/'+S.lg.pg:0].join('|');if(k===hSlk.k)return hSlk.v;
- const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold};let v=-99;
- try{S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
+ const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold,rb:S.rb};let v=-99;
+ try{S.rb=0;/* heirlooms are priced against base HP; New ground slows only the in-run push */S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
   const hp=HP(T),pB=tapDmg(true).mul(4).add(dps(EL[(T*7+3)%4],true)),needB=hp.mul(7*1.27/bossTime());
   let sN=0;for(const e of EL)sN+=tapDmg(false).mul(4).add(dps(e,false)).max(1e-300).log10();
   v=Math.min(pB.max(1e-300).log10()-needB.log10(),sN/EL.length-hp.mul(1.135/2).log10())}
@@ -2125,15 +2132,25 @@ function spawn(){
 let bossLeft=0;
 function enPos(){const r=Math.min((en&&en.boss?92:62)*K*(en&&en.k.wide?1.12:1),H*(en&&en.boss?.21:.16));return{x:W*(W<560?.73:.66),y:gY()-r*.95,r}}
 
-const OVK=20;
+// Overkill 2.0 (v60): leftover damage from a kill flows into the next enemies of the stage, 1:1
+const OVK=1,RCAP=4,RSTEP=2*Math.log10(1.45);
+let rampR=null;
+// a boss killed mostly by one hit r times its HP skips ahead: +1 stage per ×2.1 (two stages of HP growth), at most RCAP
+const rampK=r=>r==null?0:Math.max(0,Math.min(RCAP,Math.floor(r/RSTEP+1e-9)));
 function overkill(rem,q){const kn=KN(S.stage);let n=0;
  while(S.wk+n<kn&&n<200){const h=HP(S.stage).mul(1+.27*Math.min(1,(S.wk+n)/kn));if(rem.lt(h.mul(OVK)))break;rem=rem.sub(h);n++}
  if(!n)return;const g=GOLD(S.stage).mul(goldMul()).mul(n);S.gold=S.gold.add(g);S.st.kills+=n;bondGain(n);S.st.ovk=(S.st.ovk||0)+n;
  S.wk+=n;if(S.wk>=kn){S.wk=kn;S.wave=10}
- addFloat(q.x,q.y-q.r-40,`Overkill! +${n} kill${n>1?'s':''}`,'#ffb547',20);addFloat(q.x+q.r*.9,q.y-q.r*.2-26,'+'+fmt(g),'#ffd36b',17);
+ addFloat(q.x,q.y-q.r-40,`Overkill ×${n+1}`,'#ffb547',n>=10?24:20);addFloat(q.x+q.r*.9,q.y-q.r*.2-26,'+'+fmt(g),'#ffd36b',17);
  if(!RM)for(let i=0;i<Math.min(16,4+n);i++)puffs.push({x:q.x+rnd(-q.r,q.r)*.8,y:q.y+rnd(-q.r,q.r)*.6,r:rnd(.2,.4)*q.r,life:rnd(.4,.7),c:'#ffb547'})}
+function rampage(k,p){let g=D0,kl=0;for(let j=0;j<k;j++){const st=S.stage+j,kn=KN(st);g=g.add(GOLD(st).mul(kn+BOSS_GOLD*RX('gBounty')*gm('goldB')));kl+=kn}
+ g=g.mul(goldMul());S.gold=S.gold.add(g);S.stage+=k;S.st.kills+=kl;S.st.bosses+=k;S.st.ramp=(S.st.ramp||0)+k;bondGain(kl);
+ addFloat(p.x,p.y-p.r-70,`RAMPAGE! +${k} stage${k>1?'s':''}`,'#ff7a3d',26);addFloat(p.x+p.r*.9,p.y-p.r*.2-40,'+'+fmt(g),'#ffd36b',18);shake=.45;buzz(40);
+ if(!RM)for(let i=0;i<10;i++)rings.push({x:p.x,y:p.y,r:10+i*6,life:.5+i*.05,c:i%2?'#ff7a3d':'#ffd36b'});
+ if(!S.rampT){S.rampT=1;setTimeout(()=>toast('Rampage! Crushing a boss in one hit skips you ahead, up to 4 stages'),400)}}
 function hit(d,kind){
  if(!en||respawn>0)return;
+ if(en.boss)rampR=en.hp.gte(en.max.mul(.5))?D(d).div(en.max).log10():null;
  en.hp=en.hp.sub(d);if(kind!=='dps'){en.flash=.1;en.sq=.12;en.kb=1}
  if(en.hp.lte(0)){setText($('#eHp'),'0 HP');$('#eBar').style.width='0%';const ov=en.hp.neg(),nb=!en.boss&&!S.farm,q=enPos();kill();if(nb&&S.wave<10)overkill(ov,q)}
 }
@@ -2151,7 +2168,9 @@ function kill(){
  if(en.boss){
   S.st.bosses++;buzz(30);if(!S.fc){if(S.stage>=UU.eggs-1){S.fc=1;dropLoot({k:'egg',t:'wild'},p.x,p.y)}}else{const r=Math.random();const em=kinFx().egg;if(r<.0001*em)dropLoot({k:'egg',t:'star'},p.x,p.y);else if(r<.0009*em)dropLoot({k:'egg',t:'glow'},p.x,p.y);else if(r<.0009*em+(.004+gs('crateC')/100+hs('eggC')/10)*em)dropLoot({k:'egg',t:'wild'},p.x,p.y)}if(res('g',1)&&Math.random()<.1){S.gems+=5;addFloat(p.x,p.y-p.r-80,'+5 Starglass','#a9e4ff',18)}
   if(UL('gear')&&(!S.fg||Math.random()<GDROP+hs('gearC'))){S.fg=1;farmDrop()}
-{const lp=!S.fails&&R('wLeap')>0&&Math.random()<R('wLeap')/100;S.stage+=lp?2:1;if(lp)setTimeout(()=>toast('Leap! You skipped a stage'),250)}S.wave=1;S.wk=0;S.farm=false;S.fails=0;S.farmKills=0;
+{const lp=!S.fails&&R('wLeap')>0&&Math.random()<R('wLeap')/100;S.stage+=lp?2:1;if(lp)setTimeout(()=>toast('Leap! You skipped a stage'),250)}
+  {const rk=rampK(rampR);rampR=null;if(rk)rampage(rk,p)}
+  if(frN(S.stage)>0&&!S.frT){S.frT=1;setTimeout(()=>toast('New ground! Past your record, enemies get tougher with every stage'),900)}S.wave=1;S.wk=0;S.farm=false;S.fails=0;S.farmKills=0;
   if(S.stage>S.maxStage)S.maxStage=S.stage;
   if(S.stage>S.best){const ob=S.best;S.best=S.stage;onBest(ob)}
   shake=.35;
@@ -2212,6 +2231,7 @@ function fireFlare(){if(!UL('flare'))return;
   if(!en){if(S.wave>=10&&!S.farm&&n>0)break;spawn();respawn=0}
   const bm=en.boss?bossMul():D1,need=en.hp.div(bm);const take=Decimal.min(d,need);
   const p=enPos();addFloat(p.x,p.y-30,fmt(take.mul(bm)),'#ffe08a',24);
+  if(en.boss)rampR=en.hp.gte(en.max.mul(.5))?d.mul(bm).div(en.max).log10():null;
   en.hp=en.hp.sub(take.mul(bm));d=d.sub(take);n++;
   if(en.hp.lte(en.max.mul(1e-9))){en.hp=D0;kill();respawn=.22}else break;
  }
@@ -3105,7 +3125,7 @@ function renderPanel0(){
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
  }
  if(tab==='rek'){
-  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${rekStart()}. You earn Embers to spend on Heirlooms. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay.`)}
+  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${rekStart()}. You earn Embers to spend on Heirlooms. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay. Climbing back is quick: leftover damage carries into the next enemies, and a boss crushed in one hit skips you ahead up to 4 stages. Past the record you had when the run began (New ground), enemies get tougher a little faster with every stage.`)}
    <div class="big" id="advE" style="margin-top:8px"></div><p id="advT"></p><div class="row" style="margin-top:10px"><span class="sub" id="advR"></span><button class="btn" id="rekBtn">Rekindle</button></div></div>`;
   const all=hFound()>=HEIR.length;
   h+=`<div class="seg gseg">${[['h','Heirlooms'],['a','Attune'],['b','Barrow']].map(([k,n])=>`<button data-rv="${k}" class="${rView===k?'on':''}">${n}${k==='b'&&Object.keys(S.hb).length?` (${Object.keys(S.hb).length})`:''}${k==='a'&&!all?' 🔒':''}</button>`).join('')}</div>`;
@@ -3443,11 +3463,11 @@ function rekindle(force){
  const e=runEmb();if(!e.gt(0)&&!force)return;
  S.emb=S.emb.add(e);S.embTot=S.embTot.add(e);S.rek++;S.st.reks++;ssXP(40,1);{const g=Math.round(Math.min(500,embBase(S.maxStage).mul(2).toNumber()));S.gems+=g;setTimeout(()=>toast(`Rekindle bonus: +${g} Starglass`),600)}
  const st=rekStart(),g0=st>1?Decimal.max(GOLD(st).mul(60),runSpent().mul(REKG)):D0;
- Object.assign(S,{styF:1,rs:st,sl:{},gold:g0,stage:st,wave:1,wk:0,maxStage:st,wl:1,cl:COMPS.map(c=>S.own[c.id]?1:0),farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0});
+ Object.assign(S,{rb:S.best,styF:1,rs:st,sl:{},gold:g0,stage:st,wave:1,wk:0,maxStage:st,wl:1,cl:COMPS.map(c=>S.own[c.id]?1:0),farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0});
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v59.1 2026-12-12';
+const GAME_V='v60 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3471,7 +3491,7 @@ function tick(){
  qCheck();setText($('#cGems'),fmt(S.gems));setText($('#cGold'),fmt(S.gold));setText($('#cEmb'),fmt(S.emb));setText($('#cPts'),String(ptsFree()));
  const isl=Math.floor((S.stage-1)/10),boss=en&&en.boss&&respawn<=0;
  setText($('#stg'),String(S.stage));setText($('#isl'),S.farm?'FARM':boss?'BOSS':`${Math.min(S.wk||0,KN(S.stage))}/${KN(S.stage)}`);setText($('#bPrev'),S.stage>1?String(S.stage-1):'');setText($('#bNext'),String(S.stage+1));$('#bCur').classList.toggle('boss',!!boss);
- const eb=$('#eban');if(en){const col=ELC[en.el];eb.style.setProperty('--e',col);eb.classList.toggle('boss',en.boss);setText($('#eName'),(en.boss?'Boss · ':'')+en.name);setText($('#eHp'),fmt(Decimal.max(0,en.hp))+' HP');$('#eBar').style.width=pct(clamp(en.hp.div(en.max).toNumber(),0,1));const ei=$('#eIco'),ek=en.boss?'b':'n';if(ei._v!==ek){ei._v=ek;ei.innerHTML=en.boss?IC.shield:IC.sword}}else{setText($('#eHp'),'0 HP');$('#eBar').style.width='0%'}
+ const eb=$('#eban');if(en){const col=ELC[en.el];eb.style.setProperty('--e',col);eb.classList.toggle('boss',en.boss);{const f=frN(S.stage),v=f?`New ground +${f}`:'';if(eb.dataset.fr!==v)eb.dataset.fr=v}setText($('#eName'),(en.boss?'Boss · ':'')+en.name);setText($('#eHp'),fmt(Decimal.max(0,en.hp))+' HP');$('#eBar').style.width=pct(clamp(en.hp.div(en.max).toNumber(),0,1));const ei=$('#eIco'),ek=en.boss?'b':'n';if(ei._v!==ek){ei._v=ek;ei.innerHTML=en.boss?IC.shield:IC.sword}}else{setText($('#eHp'),'0 HP');$('#eBar').style.width='0%'}
  $('#bossRow').hidden=!boss;if(boss){setText($('#btime'),Math.max(0,bossLeft).toFixed(1)+' s');$('#bbar').style.width=pct(clamp(bossLeft/bossTime(),0,1))}
  const kn=KN(S.stage),kw=Math.min(S.wk||0,kn);$('#wbar').style.width=pct(S.farm||S.wave>=10?1:kw/kn);setText($('#wtxt'),S.farm?'Farming · boss escaped':S.wave>=10?'Boss fight!':`Kills ${kw} / ${kn}`);
  $('#fightBoss').hidden=!S.farm;
@@ -3497,7 +3517,7 @@ function tick(){
 /* ---------- save / load ---------- */
 function save(){if(ATT)return;CLD.d=1;S.last=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function exportCode(){save();return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
+function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();if(S.rb==null&&S.rek>0)S.rb=S.best;gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
   // shortcut: past 3000 levels the tail is summed as last price ×11 (1/(1-1/1.1)), well under 1% off; only hit by runaway saves
   const top=Math.min(L,3000);for(let l=1;l<top;l++)back=back.add(Decimal.pow(1.1,l).mul(Math.pow(l+1,1.5)).mul(b).ceil());if(L>3000)back=back.add(Decimal.pow(1.1,L-1).mul(Math.pow(L,1.5)).mul(b).mul(11));n+=L-1;S.h[id]=1}
   S.emb=D(S.emb).add(back.floor());S.hsp={};S.hv3=1;if(n)setTimeout(()=>toast(`Heirloom prices changed: ${fmt(n)} levels refunded as ${fmt(back)} Embers. Spend them on Heirlooms in Rekindle.`),2000)}
@@ -3676,7 +3696,7 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
 window.WLG={ORD,CLD,DEEDS,dReach,dTier,dReady,lgXP,lgLvOf,lgClaim,lgTick,lgInit,lgDmg,lgGold,LGP,lgReady};
 window.WSS={ssXP,ssTierOf,ssClaimable,ssClaim,ssQs,ssQp,ssTh,ssNum,LB,go:t=>{tab=t;open=true;dirty=true;buildTabs()},dirty:()=>{dirty=true},save};
-window.WT={kinFx,ROLE,ROLES,SYN,ldPow,pityLeft,pityPick,eggPool,eggPick,get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={rampK,kinFx,ROLE,ROLES,SYN,ldPow,pityLeft,pityPick,eggPool,eggPick,get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
 }
 </script>
