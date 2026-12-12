@@ -797,6 +797,36 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
 @keyframes ttfl{to{transform:scale(1.08,.92)}}
 @keyframes ttin{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tt-lamp,.tt-lamp .fl,.tt-fx i,.tt-card{animation:none}.tt-fx i{opacity:.6}}
+/* unlocks */
+.ulk{display:none!important}
+nav#tabs button.lockt{background:#5a4636;color:#d9c6a8;filter:saturate(.3)}
+nav#tabs button.lockt svg{opacity:.45}
+nav#tabs button.lockt .ls{font-size:11px}
+@keyframes nwp{0%,100%{box-shadow:0 0 0 2px #ffd866,0 0 6px #ffcf4a}50%{box-shadow:0 0 0 4px #ffe9a3,0 0 22px #ffcf4a}}
+.nw{animation:nwp 1.1s ease-in-out infinite;z-index:4}
+nav#tabs button.nw{position:relative}
+#unl{position:absolute;left:66px;right:66px;top:8px;z-index:6;background:#fff4d6;border:3px solid var(--wood0);border-radius:14px;box-shadow:0 4px 0 #3e2615,0 10px 26px rgba(0,0,0,.45);padding:9px 10px 8px;color:#3a2414;animation:unlin .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes unlin{from{transform:translateY(-130%)}to{transform:none}}
+#unl .uh{display:flex;gap:9px;align-items:center}
+#unl .uic{flex:0 0 42px;height:42px;border-radius:11px;background:linear-gradient(#ffd866,#e9a23b);border:2px solid #3a2414;display:grid;place-items:center;color:#3a2414}
+#unl .uic svg{width:28px;height:28px}
+#unl small{display:block;font:600 11px 'Fredoka',sans-serif;color:#b0601a;letter-spacing:.06em;text-transform:uppercase}
+#unl b{font:600 17px 'Fredoka',sans-serif;line-height:1.1}
+#unl p{margin:6px 0 7px;font-size:13px;line-height:1.3}
+#unl .ub{display:flex;gap:6px;justify-content:flex-end}
+#unl .ub .btn{min-height:34px;padding:4px 14px;font-size:14px}
+#goal{align-self:center;margin-top:6px;pointer-events:auto;display:flex;align-items:center;gap:7px;max-width:100%;background:rgba(29,18,11,.82);border:2px solid #6b4329;border-radius:999px;padding:3px 12px 3px 5px;color:#fff;font:500 13px 'Fredoka',sans-serif;cursor:pointer}
+#goal .gi{width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#ffcf4a;display:grid;place-items:center}
+#goal .gi svg{width:15px;height:15px}
+#goal .gb{width:46px;height:6px;border-radius:3px;background:#3e2615;overflow:hidden;flex:0 0 46px}
+#goal .gb i{display:block;height:100%;background:#ffcf4a}
+#goal.tap{animation:nwp 1.1s ease-in-out infinite}
+.unlcard{border:3px solid #e9a23b!important;background:#fff8e2!important}
+.unlcard ul{margin:6px 0 8px 18px;padding:0;font-size:13px}
+.unlcard li{margin:3px 0}
+.road{list-style:none;margin:8px 0 4px;padding:0;max-height:52vh;overflow:auto;text-align:left}
+.road li{display:flex;justify-content:space-between;gap:10px;padding:6px 4px;border-bottom:1px solid #e3cfa6;font-size:14px}
+.road li.ok{color:#7a6a55}.road li.nx{font-weight:700;color:#b0601a}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -805,7 +835,7 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
  <header id="top">
   <button class="me" id="meBtn" aria-label="Open Warden"><span id="mePor"></span><b class="lvb" id="hLv">Lv 1</b></button>
   <div class="mid"><div class="nm g out">Lantern Warden</div><div class="xpb" title="Levels until your tap damage doubles"><i id="hXp"></i><span id="hXpT"></span></div></div>
-  <div class="cur"><span title="Gold"><svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg><b id="cGold">0</b></span><span title="Starglass"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1l5.5 4.5L8 15 2.5 5.5z" fill="#a9e4ff" stroke="#24406e" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.5h11M8 1L6 5.5 8 15l2-9.5z" fill="none" stroke="#24406e" stroke-width=".8" stroke-opacity=".55"/><path d="M5 3.5l1 2" stroke="#fff" stroke-width="1.2"/></svg><b id="cGems">0</b></span><span title="Embers"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg><b id="cEmb">0</b></span></div>
+  <div class="cur"><span title="Gold"><svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg><b id="cGold">0</b></span><span title="Starglass" id="curG"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1l5.5 4.5L8 15 2.5 5.5z" fill="#a9e4ff" stroke="#24406e" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.5h11M8 1L6 5.5 8 15l2-9.5z" fill="none" stroke="#24406e" stroke-width=".8" stroke-opacity=".55"/><path d="M5 3.5l1 2" stroke="#fff" stroke-width="1.2"/></svg><b id="cGems">0</b></span><span title="Embers" id="curE"><svg class="ico" viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg><b id="cEmb">0</b></span></div>
   <button class="menu" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="18" height="3" rx="1.5"/><rect x="3" y="11" width="18" height="3" rx="1.5"/><rect x="3" y="17" width="18" height="3" rx="1.5"/></svg></button>
   <b id="cPts" hidden></b>
  </header>
@@ -819,7 +849,9 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
     <div class="pr"><span class="pic"><svg viewBox="0 0 16 16"><path d="M8 1.5c3.6 0 6 2.4 6 5.4 0 1.9-1 3-2.2 3.7V13H4.2v-2.4C3 9.9 2 8.8 2 6.9 2 3.9 4.4 1.5 8 1.5z" fill="#f3e4c4" stroke="#3a2414" stroke-width="1.2"/><circle cx="5.6" cy="7.2" r="1.5" fill="#3a2414"/><circle cx="10.4" cy="7.2" r="1.5" fill="#3a2414"/></svg></span><div class="pb"><i id="wbar"></i><span id="wtxt"></span></div></div>
    </div>
    <button class="btn red" id="fightBoss" hidden>Fight boss</button>
+   <button id="goal" hidden aria-label="Next unlock"></button>
   </div>
+  <div id="unl" hidden role="status"></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="combo" hidden><b id="cbN"></b><span id="cbM"></span></div>
   <button class="hb" id="qBtn" style="left:8px" aria-label="Daily quests"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H7a2 2 0 0 1-2-2V4z" fill="#fff4d6"/><path d="M5 18a3 3 0 0 0 3 3" fill="none"/></g><g stroke="#8a5a32" stroke-width="1.6" stroke-linecap="round"><path d="M9 8h7M9 12h7M9 16h4"/></g><path d="M16 15l1.5 1.5L21 13" stroke="#4fae44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Quests<i class="badge" id="qDot" hidden></i></button>
@@ -833,7 +865,7 @@ body.att #app{background:linear-gradient(#2e1d12,#160d07)}
    <div class="sr" style="--lc:#ff9b5e"><span class="si" id="siTap"></span><div><b id="sTap">0</b><small>Tap damage</small></div></div>
    <div class="sr" style="--lc:#ff7a8a"><span class="si" id="siDps"></span><div><b id="sDps">0</b><small>Team damage /s</small></div></div>
    <div class="sr" style="--lc:#ffcf4a"><span class="si"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffcf4a" stroke="#8a5a12" stroke-width="1.2"/><circle cx="8" cy="8" r="4.2" fill="none" stroke="#c98a14" stroke-width="1.3"/><circle cx="6" cy="5.5" r="1.3" fill="#fff6c8"/></svg></span><div><b id="sGold">0</b><small>Gold per kill</small></div></div>
-   <div class="sr" style="--lc:#ff9b3d"><span class="si"><svg viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg></span><div><b id="sGlow">×1</b><small>Heirloom damage</small></div></div>
+   <div class="sr" id="srGlow" style="--lc:#ff9b3d"><span class="si"><svg viewBox="0 0 16 16"><path d="M8 1C10 5 13 6 13 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C7 6 7 4 8 1z" fill="#ff7a3d" stroke="#7a2a0a" stroke-width="1"/><path d="M8 7c1 2 2.5 2.5 2.5 4.2a2.5 2.5 0 0 1-5 0C5.5 10 7 9.5 8 7z" fill="#ffd36b"/></svg></span><div><b id="sGlow">×1</b><small>Heirloom damage</small></div></div>
   </div>
   <div class="mana oil"><span>Oil</span><div class="mb"><i id="obar"></i></div><b id="opct">0</b></div>
   <div class="mana"><span>Flare</span><div class="mb"><i id="fbar"></i></div><b id="fpct">0%</b><button class="auto mini" id="autoBtn" aria-label="Auto-cast skills"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.6 0 3.1.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg>AUTO</button></div>
@@ -1653,8 +1685,8 @@ const xEl=st=>EL[(st*7+3)%4];
 const xTopStage=()=>Math.max(10,Math.floor(S.best/10)*10);
 const xui=c=>expUI[c]||(expUI[c]={s:null,h:4});
 function xAuto(ids,h){if(!ids.length)return xTopStage();for(let st=xTopStage();st>10;st-=10)if(expPreview(st,h,ids).ch>=1)return st;return 10}
-function expPreview(st,h,ids){const el=xEl(st),need=HP(st).mul(BOSS_HP);let dps=D0,pw=1,gm2=1,gc=XGEAR,fm=1;
- for(const id of ids){const i=CI[id];dps=dps.add(cOne(i,el,true));const pk=XPERK[TK[id][0]][0];if(pk==='pow')pw+=.25;if(pk==='Gold')gm2+=.25;if(pk==='gear')gc+=.05;if(pk==='fs')fm+=.5}
+function expPreview(st,h,ids){const el=xEl(st),need=HP(st).mul(BOSS_HP);let dps=D0,pw=1,gm2=1,gc=UL('gear')?XGEAR:0,fm=1;
+ for(const id of ids){const i=CI[id];dps=dps.add(cOne(i,el,true));const pk=XPERK[TK[id][0]][0];if(pk==='pow')pw+=.25;if(pk==='Gold')gm2+=.25;if(pk==='gear'&&gc)gc+=.05;if(pk==='fs')fm+=.5}
  dps=dps.mul(pw);const ch=ids.length?clamp(dps.mul(30).div(need).toNumber(),0,1):0,fights=XFIGHT*h,won=Math.round(fights*ch),M=hm('map')*(1+hs('exp'));
  return{st,h,el,need,dps,ch,fights,won,gc,il:Math.max(1,Math.floor(st/10)),gold:GOLD(st).mul(goldMul()).mul(won*BOSS_GOLD*gm2*M),g:Math.round(won*M),f:Math.round(won/2*fm*M),sh:Math.max(1,Math.round(2*h*M)),tsec:dps.gt(0)?need.div(dps).toNumber():Infinity}}
 function expStart(c){const u=xui(c),ids=(expSel[c]||[]).filter(id=>!isAway(id));if(!ids.length){toast('Pick at least one companion');return}if(S.exp[c])return;
@@ -1727,7 +1759,7 @@ let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:
 function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,
  tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
  st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
- mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it on Kin Crates or the Kindred Shrine in Team.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{}}}
+ mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it in the Shop, or to crack eggs early.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{},unl:{}}}
 let S=fresh();let ATT=true;try{if(sessionStorage.getItem('ws-go'))ATT=false}catch(e){}if(location.hash==='#play')ATT=false;const CLD={d:0,u:null,name:''};const LB={k:'all',all:null,week:null,err:'',at:0};let sb=null,ttMode='in',ttBusy=0,ATTI=[];
 const B={fury:0,after:0,gh:0,rain:0,storm:0,frenzy:0,still:0,oh:0,ohT:0,rainAcc:0,hotAcc:0};
 const SK={sun:0,rain:0,gold:0,storm:0,frenzy:0,still:0};
@@ -1845,8 +1877,8 @@ function kill(){
  if(!RM)for(let i=0;i<(en.boss?20:8);i++)parts.push({x:p.x+rnd(-p.r,p.r)*.6,y:p.y+rnd(-p.r,p.r)*.6,vx:rnd(-160,160),vy:rnd(-220,40),life:rnd(1,1.6),tx:L.x,ty:L.y,c:ELC[en.el]});
  sfx(en.boss?'bosskill':'kill');
  if(en.boss){
-  S.st.bosses++;buzz(30);if(!S.fc){S.fc=1;dropLoot({k:'egg',t:'wild'},p.x,p.y)}else{const r=Math.random();if(r<.0005)dropLoot({k:'egg',t:'star'},p.x,p.y);else if(r<.0045)dropLoot({k:'egg',t:'glow'},p.x,p.y);else if(r<.0045+.04+gs('crateC')/100+hs('eggC'))dropLoot({k:'egg',t:'wild'},p.x,p.y)}if(res('g',1)&&Math.random()<.1){S.gems+=5;addFloat(p.x,p.y-p.r-80,'+5 Starglass','#a9e4ff',18)}
-  if(Math.random()<GDROP+hs('gearC'))farmDrop();
+  S.st.bosses++;buzz(30);if(!S.fc){if(S.stage>=UU.eggs-1){S.fc=1;dropLoot({k:'egg',t:'wild'},p.x,p.y)}}else{const r=Math.random();if(r<.0005)dropLoot({k:'egg',t:'star'},p.x,p.y);else if(r<.0045)dropLoot({k:'egg',t:'glow'},p.x,p.y);else if(r<.0045+.04+gs('crateC')/100+hs('eggC'))dropLoot({k:'egg',t:'wild'},p.x,p.y)}if(res('g',1)&&Math.random()<.1){S.gems+=5;addFloat(p.x,p.y-p.r-80,'+5 Starglass','#a9e4ff',18)}
+  if(UL('gear')&&(!S.fg||Math.random()<GDROP+hs('gearC'))){S.fg=1;farmDrop()}
 {const lp=!S.fails&&R('wLeap')>0&&Math.random()<R('wLeap')/100;S.stage+=lp?2:1;if(lp)setTimeout(()=>toast('Leap! You skipped a stage'),250)}S.wave=1;S.wk=0;S.farm=false;S.fails=0;S.farmKills=0;
   if(S.stage>S.maxStage)S.maxStage=S.stage;
   if(S.stage>S.best){const ob=S.best;S.best=S.stage;onBest(ob)}
@@ -1862,9 +1894,9 @@ function goldTarget(){const g=document.getElementById('cGold'),c=cv.getBoundingC
 let bumpT=0;function bumpGold(){const now=performance.now();if(now-bumpT<120)return;bumpT=now;const el=document.getElementById('cGold').parentNode;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function onBest(ob){
  if(Math.floor((S.best-1)/10)>Math.floor((ob-1)/10)){const isl=Math.floor((S.best-1)/10),g=20+Math.min(180,4*isl);S.gems+=g;const et=isl%50===0?'star':isl%10===0?'glow':'wild';eggs()[et]++;toast(`Island cleared! +${g} Starglass and a ${EGI[et].n}`)}
- SKILLS.forEach(s=>{if(ob<s.u&&S.best>=s.u){toast(`New skill: ${s.n}`);buildSkills()}});
- if(Math.floor(ob/PTS_EVERY)<Math.floor(S.best/PTS_EVERY)){toast('+1 skill point! Spend it in Skills');sfx('flare')}
- if(ob<25&&S.best>=25)toast('Rekindle unlocked: see the Rekindle tab');
+ SKILLS.forEach(s=>{if(ob<s.u&&S.best>=s.u)buildSkills()});
+ if(ob>=UU.tree&&Math.floor(ob/PTS_EVERY)<Math.floor(S.best/PTS_EVERY)){toast('+1 skill point! Spend it in Skills');sfx('flare')}
+ unlScan();
  dirty=true;
 }
 function bossFail(){S.farm=true;S.fails++;S.farmKills=0;S.wave=10;toast('The boss escaped. Level up, then try again.');en=null;respawn=.3}
@@ -1884,6 +1916,7 @@ function tapAt(x,y,auto,mul){
   if(R('fWild')&&++wildCount%10===0){const wd=tapDmg(en.boss).mul(glintMul()).mul(10+5*R('fWild'));rings.push({x:p.x,y:p.y,r:10,life:1,c:'#ff7a3d'});addFloat(p.x,p.y-p.r-40,'Wildfire '+fmt(wd),'#ff9b5e',24);hit(d,'tap');if(en)hit(wd,'tap');return}
  }else if(Math.random()<critCh()){d=d.mul(hm('fang')).mul(hx('crit')).mul((3+.5*R('fMolten'))*gm('critD'));col='#ffb547';sz=18}
  if(!auto)addFlare(.008);
+ if(!auto&&S.best<150&&d.gte(en.max)){sz+=7;col=col==='#fff'?'#ffe9a3':col;rings.push({x:p.x,y:p.y,r:p.r*.6,life:.45,c:col})}
  if(!auto||Math.random()<.3)addFloat(p.x+rnd(-p.r*.9,p.r*.9),p.y-rnd(-p.r*.3,p.r*.8),fmt(d),col,sz);
  if(!auto){lanternPulse=1;sfx('hit')}
  hit(d,'tap');
@@ -1893,7 +1926,7 @@ function addGlint(){const a=rnd(0,Math.PI*2),rr=rnd(.15,.65),l=1.15*(1+.1*R('fGl
 function comboUI(){const el=$('#combo');if(!el)return;if(combo<5){el.hidden=true;return}el.hidden=false;setText($('#cbN'),combo+' combo');setText($('#cbM'),'×'+comboMul().toFixed(2)+' taps');
  const cap=combo>=comboCap();el.classList.toggle('max',cap);if(combo%50===0||combo===comboCap()){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
 function addFlare(a){S.flare=Math.min(1,S.flare+a*(1+.1*R('lCharge'))*gX('c',0)*(sty('fist')?1.5:1)*hm('bellow')*(res('l',0)?1.25:1)*(1+.1*trk('flare')))}
-function fireFlare(){
+function fireFlare(){if(!UL('flare'))return;
  if(S.flare<1)return;
  S.flare=Math.min(.9,.06*R('lKeep')+hv('plume')+gs('keepF')/100);S.st.flares++;
  let d=tapDmg(false).mul(25).add(dpsN().mul(6)).mul(hm('flint')).mul(hx('flare')).mul(RX('lBlind')*(1+.6*R('lMulti'))*gm('flareD'));
@@ -2052,6 +2085,7 @@ function draw(){
  for(const o of orbs){const t=o.t,x=o.x0+(o.x1-o.x0)*t,y=o.y0+(o.y1-o.y0)*t-Math.sin(t*Math.PI)*40*K;
   const og=ctx.createRadialGradient(x,y,0,x,y,10*K);og.addColorStop(0,'#fff');og.addColorStop(.35,o.c);og.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=og;ctx.beginPath();ctx.arc(x,y,10*K,0,7);ctx.fill()}
  for(const r of rings){ctx.strokeStyle=r.c;ctx.globalAlpha=Math.max(0,r.life);ctx.lineWidth=8*K*r.life;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke()}
+ if(!ATT&&en&&S.st.taps<3&&S.best<2){const p=enPos(),a=.5+.5*Math.sin(T*6);ctx.strokeStyle='#fff';ctx.globalAlpha=.3+.5*a;ctx.lineWidth=4*K;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1.2+.12*a),0,Math.PI*2);ctx.stroke()}
  ctx.globalAlpha=1;
  for(const p of parts){ctx.globalAlpha=clamp(p.life*1.5,0,1);if(p.coin){ctx.fillStyle='#ffcf4a';ctx.strokeStyle='#7a4a0a';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(p.x,p.y,5*K*Math.abs(Math.cos(T*8+p.x)),5*K,0,0,7);ctx.fill();ctx.stroke()}else{ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.6*K,0,Math.PI*2);ctx.fill()}}
  ctx.globalAlpha=1;
@@ -2273,14 +2307,71 @@ function nodeState(n){const L=S.tree.l[S.tree.a],r=L[n.id]||0,sp=spentIn(n.tree)
  const c=lvCost(n,r);return{r,c,can:ptsFree()>=c}}
 const treeSel={f:'fRoot',l:'lRoot',k:'kRoot',g:'gRoot'};
 let tab='warden',treeTab='f',UP=[];
+/* ---------- unlocks: features open one at a time, each with a short introduction ---------- */
+const hbI=id=>{const e=document.querySelector('#'+id+' svg');return e?e.outerHTML:''};
+const FLAG='<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13" stroke="#3a2414" stroke-width="1.6"/><path d="M4 2h9l-2 3 2 3H4z" fill="#d4472f" stroke="#3a2414" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+const UNL=[
+ {id:'team',u:2,n:'Companions',tab:'comp',cv:'team',ic:()=>ICO.comp,d:'Pip has been fighting beside you. Companions attack on their own, even when you stop tapping.',h:['Spend Gold in Team to level companions up.','Up to 5 fight at once. More join you from eggs.']},
+ {id:'eggs',u:4,n:'Eggs',tab:'comp',cv:'eggs',ic:()=>eggSvg(EGI.wild),d:'A boss dropped an egg! Eggs hatch into new companions.',h:['Tap an egg on the ground to pick it up.','Put it in a nest. When the timer ends, it hatches.']},
+ {id:'spell',u:5,n:'Spells and Oil',ic:()=>SKI.sun,d:'Sunburst is your first spell. Tap it to blast the enemy. Spells cost Oil, which refills by itself.'},
+ {id:'flare',u:7,n:'Flare',ic:()=>hbI('flareBtn'),d:'Every tap charges your Flare. When it is full, tap the Flare button to burn through several enemies. This one is ready now!'},
+ {id:'quest',u:10,n:'Quests and mail',tab:'quest',ic:()=>hbI('qBtn'),d:'Quests and a daily gift pay Starglass, the rare currency. Your mailbox has a welcome present.',h:['Daily quests reset every day. Finish them all for a bonus.','Weekly quests and Goals pay even more.','Come back each day: day 7 of the login gift is the big one.']},
+ {id:'exp',u:11,n:'Expeditions',tab:'comp',cv:'exp',ic:()=>FLAG,d:'Send companions to fight bosses you already beat. They bring back Gold and Starglass, even while you are away.',h:['Pick a camp, a boss stage and up to 3 companions.','Companions on an expedition leave your team until they return.']},
+ {id:'chest',u:14,n:'Free chest',ic:()=>hbI('cBtn'),d:'A free chest fills up every 4 hours. Tap it for Starglass, an egg and Forge Shards for crafting gear.'},
+ {id:'gear',u:16,n:'Gear',tab:'gear',ic:()=>ICO.gear,d:'Bosses now drop gear. Your first piece drops from the next boss!',h:['Wear one piece in each of the 5 slots.','A green arrow shows a piece that beats what you wear.','Collect a full set for a permanent bonus.']},
+ {id:'shop',u:18,n:'Shop',tab:'shop',ic:()=>ICO.shop,d:'Spend Starglass on chests full of Gold, eggs, gear and Embers.',h:['Chests grow with your best stage.','Deals change every 8 hours.']},
+ {id:'ranks',u:22,n:'Ranks',tab:'lb',ic:()=>hbI('lbBtn'),d:'See how far other Wardens have climbed. Sign in to get your own place on the board.',h:['All time and weekly boards.','Sign in from the Menu to appear here.']},
+ {id:'rek',u:25,n:'Rekindle',tab:'rek',ic:()=>ICO.rek,d:'Rekindle restarts your run a little further back and pays Embers. Embers buy Heirlooms: permanent boosts that make every run go further.',h:['Push as far as you can, then Rekindle when progress slows.','Discover Heirlooms with Embers, then level them up.','Heirlooms, companions, gear and skill points are kept.']},
+ {id:'order',u:35,ok:()=>!!S.nf,n:'Orders',tab:'ord',ic:()=>hbI('ordBtn'),d:'Join an Order of Wardens: chat, climb together and fight the weekly Nightfall boss.',h:['Sign in to create or join an Order.','No Order yet? Nightfall also has a solo version.']},
+ {id:'tree',u:50,ok:()=>ptsTotal()>0,n:'Skill trees',tab:'tree',ic:()=>ICO.tree,d:'You earned your first skill point! You get one every 50 stages, and they stay through Rekindle.',h:['5 trees: taps, spells, companions, Gold and Wayfinder.','Wayfinder can automate upgrades and the AUTO spell button.','Resetting your points is free.']},
+ {id:'pond',u:POND_U,n:'The Pond',tab:'comp',cv:'find',ic:()=>ICO.comp,d:'Go fishing at the Pond for water companions, Forge Shards and Starglass.',h:['Pick a bait, wait, then reel in your catch.']},
+ {id:'style',u:STY_U,n:'Warden styles',tab:'warden',ic:()=>ICO.warden,d:'Pick one big specialty for your Warden: taps, spells, companions or Gold.',h:['One free change every Rekindle.']},
+ ...SKILLS.slice(1).map(k=>({id:'sk-'+k.id,u:k.u,n:'New spell: '+k.n,ic:()=>SKI[k.id],d:()=>k.d(skPow())+' Tap it in the spell row.'}))
+].sort((a,b)=>a.u-b.u);
+const UU={};UNL.forEach(x=>UU[x.id]=x.u);
+const UX={};UNL.forEach(x=>UX[x.id]=x);
+const UL=id=>!S||S.best>=UU[id]||!!(UX[id].ok&&UX[id].ok());
+const TABU={comp:'team',gear:'gear',tree:'tree',rek:'rek',shop:'shop'};
+const tabOk=id=>!TABU[id]||UL(TABU[id]);
+let unlQ=[],unlCur=null,unlCard=null,gateK=-1,wlMs=1e9;
+function unlScan(){if(ATT)return;for(const x of UNL)if(UL(x.id)&&!S.unl[x.id]&&!unlQ.includes(x)&&unlCur!==x)unlQ.push(x);unlNext()}
+function unlNext(){const el=$('#unl');if(unlCur||!unlQ.length){if(!unlCur)el.hidden=true;return}const x=unlCur=unlQ.shift();
+ if(x.id==='flare')S.flare=1;
+ el.innerHTML=`<div class="uh"><span class="uic">${x.ic()}</span><div><small>New unlock</small><b>${x.n}</b></div></div><p>${typeof x.d==='function'?x.d():x.d}</p><div class="ub">${x.tab?`<button class="btn ghost" data-uok>Later</button><button class="btn" data-ugo>Show me</button>`:`<button class="btn" data-uok>Got it</button>`}</div>`;
+ el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';sfx('flare');gateK=-1}
+$('#unl').onclick=e=>{const x=unlCur;if(!x)return;const go=e.target.closest('[data-ugo]'),ok=e.target.closest('[data-uok]');if(!go&&!ok)return;
+ S.unl[x.id]=x.tab?1:2;unlCur=null;
+ if(go){if(x.tab==='quest')qView='q';if(x.cv)cView=x.cv,cDet=null;open=true;tab=x.tab;dirty=true;buildTabs();if(tab==='lb')lbLoad();if(tab==='ord')ordLoad()}
+ gateK=-1;unlNext()};
+function unlCardHtml(){if(!unlCard)return'';const x=UNL.find(y=>y.id===unlCard);if(!x||x.tab!==tab||(x.cv&&tab==='comp'&&x.cv!==cView))return'';
+ return`<div class="card unlcard"><h3>New: ${x.n}</h3><ul>${(x.h||[]).map(l=>`<li>${l}</li>`).join('')}</ul><button class="btn" data-unlok>Got it</button></div>`}
+function unlOpen(){for(const x of UNL)if(S.unl[x.id]===1&&x.tab===tab&&(!x.cv||tab!=='comp'||x.cv===cView)){S.unl[x.id]=2;unlCard=x.id;gateK=-1;break}}
+const nextUnl=()=>UNL.find(x=>!UL(x.id)&&!x.id.startsWith('sk-'))||null;
+function gateUI(){if(ATT)return;
+ for(const x of UNL)if(!S.unl[x.id]&&unlCur!==x&&!unlQ.includes(x)&&UL(x.id)){unlScan();break}
+ const g=$('#goal'),x=nextUnl();
+ if(S.st.taps<3&&S.best<2){g.hidden=false;g.classList.add('tap');if(g._k!=='tap'){g._k='tap';g.innerHTML=`<span class="gi">${FLAG}</span><span>Tap the enemy to attack!</span>`}}
+ else if(x){g.hidden=false;g.classList.remove('tap');const pv=[...UNL].reverse().find(y=>y.u<=S.best&&!y.id.startsWith('sk-')),a=pv?pv.u:1,f=Math.max(0,Math.min(1,(S.best-a)/(x.u-a)));const k=x.id+'|'+S.best;
+  if(g._k!==k){g._k=k;g.innerHTML=`<span class="gi">${FLAG}</span><span>Stage ${x.u}: ${x.n}</span><span class="gb"><i style="width:${Math.round(f*100)}%"></i></span>`}}
+ else g.hidden=true;
+ const nw=(sel,id)=>{const e=$(sel);if(e)e.classList.toggle('nw',S.unl[id]===1)};nw('#qBtn','quest');nw('#lbBtn','ranks');nw('#ordBtn','order');
+ const k=S.best+'|'+JSON.stringify(S.unl)+UL('tree')+(S.gems>0);if(gateK===k)return;gateK=k;
+ const sh=(sel,on)=>document.querySelectorAll(sel).forEach(e=>e.classList.toggle('ulk',!on));
+ sh('#qBtn,#mBtn',UL('quest'));sh('#curG',UL('quest')||S.gems>0);sh('#cBtn',UL('chest'));sh('#lbBtn',UL('ranks'));sh('#ordBtn',UL('order'));
+ sh('.mana.oil',UL('spell'));sh('.mana:not(.oil),#flareBtn',UL('flare'));sh('#autoBtn',UL('tree'));sh('#curE,#srGlow',UL('rek'));
+ let y=10;for(const id of['qBtn','lbBtn','ordBtn','cBtn']){const b=$('#'+id);if(!b.classList.contains('ulk')){b.style.top=y+'px';y+=64}}
+ buildTabs();resize()}
+function roadmap(){const nx=nextUnl();
+ modal(`<h2>Unlocks</h2><p class="sub">New things open as you reach new stages.</p><ul class="road">${UNL.map(x=>{const ok=UL(x.id);return`<li class="${ok?'ok':x===nx?'nx':''}"><span>${ok?'✓ ':''}${x.n}</span><span>Stage ${fmt(x.u)}</span></li>`}).join('')}</ul>`,[['Close','',null]])}
+$('#goal').onclick=()=>{if(S.st.taps<3&&S.best<2)return;roadmap()};
 const TABS=[['warden','Warden','Hero'],['comp','Companions','Team'],['gear','Gear','Gear'],['tree','Skill trees','Skills'],['rek','Rekindle','Rekindle'],['shop','Shop','Shop']];
 const phone=()=>true;let open=false;
 function applySheet(){$('#side').classList.toggle('open',open);setText($('#sheetT'),tab==='quest'?'Quests and mail':tab==='shop'?'Shop':tab==='more'?'Menu':tab==='lb'?'Leaderboard':tab==='ord'?'Order':TABS.find(t=>t[0]===tab)[1]);document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px')}
 const TABC={warden:'#d98e1f',comp:'#2f9e8f',gear:'#3a7fc4',tree:'#7457c9',rek:'#d4472f',shop:'#2f8fd0',more:'#56698f'};
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function buildTabs(){$('#tabs').innerHTML=TABS.map(([id,n,sn])=>`<button role="tab" data-tab="${id}" style="--tc:${TABC[id]}" aria-selected="${open&&tab===id}">${ICO[id]}<span class="lf">${n}</span><span class="ls">${sn}</span><i class="badge" id="dot-${id}" hidden></i></button>`).join('');applySheet()}
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const id=b.dataset.tab;if(phone()&&open&&tab===id)open=false;else{open=true;tab=id;dirty=true}buildTabs()};
+function buildTabs(){if(open&&TABU[tab]&&!tabOk(tab))open=false;$('#tabs').innerHTML=TABS.map(([id,n,sn])=>tabOk(id)?`<button role="tab" data-tab="${id}" class="${S.unl[TABU[id]]===1?'nw':''}" style="--tc:${TABC[id]}" aria-selected="${open&&tab===id}">${ICO[id]}<span class="lf">${n}</span><span class="ls">${sn}</span><i class="badge" id="dot-${id}" hidden></i></button>`:`<button role="tab" data-tab="${id}" class="lockt" aria-disabled="true" aria-label="${n}, unlocks at stage ${UU[TABU[id]]}">${ICO[id]}<span class="lf">${n} · stage ${UU[TABU[id]]}</span><span class="ls">Stage ${UU[TABU[id]]}</span></button>`).join('');applySheet()}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const id=b.dataset.tab;if(!tabOk(id)){toast(`${TABS.find(t=>t[0]===id)[1]} unlocks at stage ${UU[TABU[id]]}`);return}if(phone()&&open&&tab===id)open=false;else{open=true;tab=id;dirty=true}buildTabs()};
 $('#sheetX').onclick=()=>{open=false;buildTabs()};
 $('#meBtn').onclick=()=>{open=!(open&&tab==='warden');tab='warden';dirty=true;buildTabs()};
 $('#qBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='q');tab='quest';qView='q';dirty=true;buildTabs()};
@@ -2311,7 +2402,8 @@ function regBuy(id,getB){reg(id,el=>{const b=getB();if(b.cap){setText(document.g
 const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
 const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy);if(S.cl[i]+b.n>cap){let c=D0;for(let L=S.cl[i];L<cap;L++)c=c.add(compCost(i,L));return{n:cap-S.cl[i],cost:c,short:S.gold.lt(c)}}return b};
 
-function renderPanel(){
+function renderPanel(){if(open)unlOpen();renderPanel0();if(open){const c=unlCardHtml();if(c)$('#panel').insertAdjacentHTML('afterbegin',c)}}
+function renderPanel0(){
  UP=[];const P=$('#panel');let h='';{const k=tab+gView+qView+treeTab+cView+(tab==='comp'&&cDet?'|det:'+cDet:'');if(P._t!==k){P._s=P._s||{};const was=P._t||'';P._s[was]=P.scrollTop;const back=was.includes('|det:')&&!k.includes('|det:');P._t=k;P._back=back?(P._s[k]||0):0;P.scrollTop=0;if(P._back)requestAnimationFrame(()=>{P.scrollTop=P._back})}}
  if(tab==='warden'){
   h+=`<div class="row" style="margin-bottom:10px"><span class="sub">Buy amount</span>${buyMode()}</div>`;
@@ -2342,8 +2434,8 @@ function renderPanel(){
   reg('wxpt',el=>setText(el,`${25-S.wl%25} levels to ×2 damage`));
   regBuy('bw',wB);
  }
- if(tab==='comp'){if(cView==='find'&&S.best<POND_U)cView='team';
-  h+=`<div class="seg gseg"><button data-cv="team" class="${cView==='team'?'on':''}">Team</button>${S.best>=POND_U?`<button data-cv="find" class="${cView==='find'?'on':''}">Find${pondReady()?' (!)':''}</button>`:''}<button data-cv="exp" class="${cView==='exp'?'on':''}">Expeditions${expReady()?` (${expReady()})`:''}</button><button data-cv="eggs" class="${cView==='eggs'?'on':''}">Eggs${nestReady()?` (${nestReady()})`:''}</button></div>`;
+ if(tab==='comp'){if(cView==='find'&&S.best<POND_U||cView==='exp'&&!UL('exp')||cView==='eggs'&&!UL('eggs'))cView='team';
+  h+=`<div class="seg gseg"><button data-cv="team" class="${cView==='team'?'on':''}">Team</button>${S.best>=POND_U?`<button data-cv="find" class="${cView==='find'?'on':''}">Find${pondReady()?' (!)':''}</button>`:''}${UL('exp')?`<button data-cv="exp" class="${cView==='exp'?'on':''}">Expeditions${expReady()?` (${expReady()})`:''}</button>`:''}${UL('eggs')?`<button data-cv="eggs" class="${cView==='eggs'?'on':''}">Eggs${nestReady()?` (${nestReady()})`:''}</button>`:''}</div>`;
  }
  if(tab==='comp'&&cDet){
   const id=cDet,i=CI[id],c=COMPS[i],X=cx(id),tr=TRAIT[id],sp=SPEC[id],bl=bondLv(id),inF=activeForm().includes(id),need=STAR_NEED[X.st];
@@ -2363,7 +2455,7 @@ function renderPanel(){
    if(lock){h+=`<div class="dest" style="--e:#6b4329"><div class="dh"><h3>Camp ${ci+1}</h3><span class="tag">🔒 Stage ${CAMPU[ci]}</span></div><p class="dd" style="padding-bottom:10px">Reach stage ${CAMPU[ci]} to open this camp.</p></div>`;return}
    if(e){const r=e.rw,done=Date.now()>=e.end;
     h+=`<div class="dest" style="--e:${ELC[r.el]}"><div class="dh"><h3>Camp ${ci+1} · Stage ${fmt(r.st)}</h3><span class="tag">${r.h} h</span></div><p class="dd">${ELN[r.el]} bosses · winning ${r.won} of ${r.fights} fights</p>
-     <div class="chips"><span>${fmt(r.gold)} Gold</span><span>~${(r.won*r.gc).toFixed(1)} gear · item level ${r.il}</span><span>${FSI} ${r.f}</span><span>${GEMI} ${r.g}</span><span>${SHI} ${r.sh} each</span></div>
+     <div class="chips"><span>${fmt(r.gold)} Gold</span>${r.gc?`<span>~${(r.won*r.gc).toFixed(1)} gear · item level ${r.il}</span>`:''}<span>${FSI} ${r.f}</span><span>${GEMI} ${r.g}</span><span>${SHI} ${r.sh} each</span></div>
      <div class="sent">${e.ids.map(id=>portrait(id)).join('')}</div><div class="df"><div class="pb2"><i id="xb-${c}"></i><span id="xt-${c}"></span></div>${done?`<button class="buy gem" data-noh data-xc="${c}"><span>Collect</span><small>${r.g}</small></button>`:`<button class="btn ghost" data-xr="${c}">Recall</button>`}</div></div>`;return}
    const u=xui(c);if(u.s>xTopStage())u.s=xTopStage();
    const sel=(expSel[c]||[]).filter(id=>!isAway(id));expSel[c]=sel;const st=u.s||xAuto(sel,u.h),el=xEl(st);const pv=expPreview(st,u.h,sel);const av=COMPS.filter((x,i)=>unlockedC(i)&&!isAway(x.id)&&S.cl[i]>0);
@@ -2372,7 +2464,7 @@ function renderPanel(){
     <div class="xh">${XH.map(x=>`<button class="${u.h===x?'on':''}" data-xh="${c}:${x}">${x} h</button>`).join('')}</div>
     <div class="pick">${av.length?av.map(x=>`<button class="${sel.includes(x.id)?'on':''} ${BEATS[x.el]===el?'fav':''}" data-xp="${c}:${x.id}" aria-label="${esc(x.n)}">${portrait(x.id)}</button>`).join(''):'<span class="dd">Everyone is busy or not hired yet.</span>'}</div>
     ${sel.length?`<p class="dd">Win chance <b>${Math.round(pv.ch*100)}%</b> · about ${pv.won} of ${pv.fights} fights${pv.tsec<1e9?` · ${pv.tsec<30?'beats a boss in '+(pv.tsec<1?'under 1':Math.round(pv.tsec))+' s':'needs '+fmt(pv.tsec)+' s, timer is 30 s'}`:''}</p>
-    <div class="chips"><span>${fmt(pv.gold)} Gold</span><span>~${(pv.won*pv.gc).toFixed(1)} gear · item level ${pv.il}</span><span>${FSI} ${pv.f}</span><span>${GEMI} ${pv.g}</span><span>${SHI} ${pv.sh} each</span></div>
+    <div class="chips"><span>${fmt(pv.gold)} Gold</span>${pv.gc?`<span>~${(pv.won*pv.gc).toFixed(1)} gear · item level ${pv.il}</span>`:''}<span>${FSI} ${pv.f}</span><span>${GEMI} ${pv.g}</span><span>${SHI} ${pv.sh} each</span></div>
     <p class="dd">${sel.map(id=>`${COMPS[CI[id]].n}: ${XPERK[TK[id][0]][1]}`).join(' · ')}</p>`:`<p class="dd">Tap up to 3 companions. A glow means their element beats this boss.</p>`}
     <div class="df"><span class="dd" style="padding:0">${sel.length?`${sel.length}/3 picked${sel.some(id=>S.form.slice(0,slots()).includes(id))?' · they leave the team while away':''}`:''}</span><button class="btn" data-xs="${c}" ${sel.length&&pv.won?'':'disabled'}>Send</button></div></div>`});
   P.innerHTML=h;
@@ -2657,7 +2749,6 @@ function renderPanel(){
   h+=`<div class="ttl">Stats</div><div class="card"><table id="stt"></table></div>`;
   h+=`<div class="ttl">Save</div><div class="card"><p>The game saves in this browser every 10 seconds. Copy a save code to move it to another browser.</p>
    <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start"><button class="btn ghost" id="exp">Show save code</button><button class="btn ghost" id="imp">Load a save code</button><button class="btn ghost" id="wipe" style="background:linear-gradient(#f07a62,#e0503f);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #8e2318">Start over</button></div><div id="sbox"></div></div>`;
-  h+=`<div class="card"><p>First playable build. Balance numbers are guesses. Gear, dungeons, guilds, seasons and the second prestige are planned next.</p></div>`;
   P.innerHTML=h;
   reg('acN',el=>setText(el,CLD.u?(CLD.name||'Signed in'):'Playing offline'));reg('acS',el=>setText(el,CLD.u?(CLD.u.email||'')+' · saved online':'Progress stays on this device'));reg('acB',el=>setText(el,CLD.u?'Sign out':'Sign in'));
   reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN().mul(.05))],['Flame tree tap bonus','×'+RX('fRoot').toFixed(2)],['Heirloom damage','×'+fmt(hDmg())],['Nightfall (Order power, Dusk Ward)','×'+fmt(nfMul())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Bond','×'+bond().m.toFixed(2)],['Boss multiplier',xm(bossMul())],['Gold multiplier',xm(goldMul())],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit',xm(glintMul())],['Boss timer',bossTime()+' s']];
@@ -2697,6 +2788,7 @@ function advice(){
 }
 $('#panel').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;audioInit();
+ if(t.dataset.unlok!==undefined){unlCard=null;dirty=true;return}
  if(t.dataset.mode){S.set.buy=t.dataset.mode==='max'?'max':+t.dataset.mode;dirty=true;return}
  if(t.classList.contains('buy')){if(held){held=false;return}doBuy(t);return}
  if(t.dataset.hw){modal(`<h2>${t.dataset.hw}</h2><p>${HWT[t.dataset.hw]||''}</p>`,[['Got it','',null]]);return}
@@ -2833,7 +2925,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v53 2026-12-12';
+const GAME_V='v54 2026-12-12';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -2872,7 +2964,7 @@ function tick(){
  // tab dots
  const dots={warden:S.gold.gte(wCost(S.wl))||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold.gte(skCost(sk,skL(sk)))),comp:nestReady()>0||!!pondReady(),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb.gte(discCost()))};
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;
- S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
+ gateUI();{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
  {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+aReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
  const cnt={gear:'!',warden:'!',comp:String(nestReady()+(pondReady()?1:0)),tree:String(ptsFree()),rek:'!'};
@@ -2883,7 +2975,7 @@ function tick(){
 /* ---------- save / load ---------- */
 function save(){if(ATT)return;CLD.d=1;S.last=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function exportCode(){save();return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
+function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u)S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
   // shortcut: past 3000 levels the tail is summed as last price ×11 (1/(1-1/1.1)), well under 1% off; only hit by runaway saves
   const top=Math.min(L,3000);for(let l=1;l<top;l++)back=back.add(Decimal.pow(1.1,l).mul(Math.pow(l+1,1.5)).mul(b).ceil());if(L>3000)back=back.add(Decimal.pow(1.1,L-1).mul(Math.pow(L,1.5)).mul(b).mul(11));n+=L-1;S.h[id]=1}
   S.emb=D(S.emb).add(back.floor());S.hsp={};S.hv3=1;if(n)setTimeout(()=>toast(`Heirloom prices changed: ${fmt(n)} levels refunded as ${fmt(back)} Embers. Spend them on Heirlooms in Rekindle.`),2000)}
@@ -2902,13 +2994,13 @@ document.addEventListener('visibilitychange',()=>{if(ATT)return;if(document.hidd
 addEventListener('pagehide',save);
 
 /* ---------- loop ---------- */
-setTimeout(()=>{if(!ATT&&loginReady()&&$('#modal').hidden&&$('#sumx').hidden)loginModal()},1600);
+setTimeout(()=>{if(!ATT&&UL('quest')&&loginReady()&&$('#modal').hidden&&$('#sumx').hidden)loginModal()},1600);setTimeout(unlScan,900);
 $('#mePor').innerHTML=WPOR.replace('class="por"','class="por" style="width:100%;height:100%;border:0;border-radius:7px"');$('#siTap').innerHTML=IC.sword;$('#siDps').innerHTML=IC.paw;
 buildTabs();buildSkills();resize();
 let last=performance.now(),uiT=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);if(W>0)draw();uiT-=dt;if(dirty)renderPanel();else if(uiT<=0){uiT=.2;tick()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-if(!ATT&&!S.st.taps)setTimeout(()=>toast('Tap the battle to attack. Tap the sparkles for big crits!'),600);
+if(!ATT&&!S.st.taps)setTimeout(()=>toast('Tip: tap the sparkles on enemies for big crits!'),8000);
 
 /* ---------- title screen, accounts, cloud save ---------- */
 const SB_URL='https://csgpsmyesxxqftpybjto.supabase.co',SB_KEY='sb_publishable_T_kf8fHH4FpnADhOdWQSiQ_95jPTCdn';
