@@ -370,24 +370,64 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 .sh-tag{position:absolute;top:8px;left:10px;font:500 12px 'Fredoka',sans-serif;color:#fff;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 8px;border:1px solid rgba(255,255,255,.25)}
 #lootx{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,rgba(43,26,77,.92),rgba(10,6,18,.94) 70%);opacity:0;transition:opacity .2s;user-select:none;-webkit-user-select:none}
 #lootx[hidden]{display:none}
-.dlh h3{margin:0}.dlh .buy{min-width:104px}
-.dlg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.dl{margin:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border-color:color-mix(in srgb,var(--r) 70%,#2a190f)}
-.dl .dlic .gt{width:64px}.dl h4{margin:2px 0 0;font:600 14px/1.15 'Fredoka',sans-serif;color:var(--ink)}.dl p{font-size:12px!important;line-height:1.25;margin:0!important;flex:1}
-.dl .buy{min-width:0;width:100%;min-height:42px;margin-top:4px}.dl.sold{opacity:.6}.dl .eqtag{margin-top:6px}
 .dli{width:64px;height:64px;display:grid;place-items:center;border-radius:12px;background:#f6e9cc;border:3px solid var(--wood0)}.dli svg,.dli .ico{width:40px;height:40px}
 .dlsh{position:relative}.dlsh .por{width:64px;height:64px}.dlsh b{position:absolute;right:-4px;bottom:-4px;font:600 13px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol);background:#7457c9;border-radius:8px;padding:0 5px;border:2px solid #2a190f}
 .dlm{display:flex;justify-content:center;margin:8px 0}.dlm .gt{width:80px}
-.shc{text-align:center;padding:0 0 12px;overflow:hidden;border-color:#2a190f}
-.shban{background:linear-gradient(#e0473a,#a82a20);color:#fff;font:600 20px 'Fredoka',sans-serif;text-shadow:var(--ol);padding:8px 10px;border-bottom:3px solid #2a190f}
-.shart{background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--cc) 45%,#fff) 0,color-mix(in srgb,var(--cc) 40%,#1d2b4d) 70%);padding:12px 0 4px}
-.shart svg{width:150px;height:112px;filter:drop-shadow(0 0 18px rgba(255,230,150,.6))}.shc.big .shart svg{width:190px;height:142px}
-.shct{margin:8px 0 6px!important;font:500 14px 'Fredoka',sans-serif;color:var(--inkm)}
-.shg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px;text-align:left}
-.shi{display:flex;gap:8px;align-items:center;background:#f6e9cc;border:2px solid #c9ab7c;border-radius:10px;padding:6px 8px}
-.shi .ico,.shi .egi svg{width:26px;height:26px;flex:none}.shi .egi{display:flex}
-.shi b{display:block;font:600 16px 'Fredoka',sans-serif;color:var(--ink)}.shi span{display:block;font-size:12px;line-height:1.2;color:var(--inkm)}
-.shbuy{margin-top:10px;min-width:160px}
+.bz{margin:-2px 0 6px}
+.bz-hero{position:relative;height:150px;margin:0 -10px 10px;overflow:hidden;border-bottom:3px solid #2a190f;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.bz-sky{position:absolute;inset:0;width:100%;height:100%}
+.bz-tw{animation:bztw 2.4s ease-in-out infinite}@keyframes bztw{50%{opacity:.2}}
+.bz-ln{animation:bzln 3.2s ease-in-out infinite;transform-origin:0 0}@keyframes bzln{50%{transform:rotate(6deg)}}
+.bz-ht{position:absolute;left:14px;bottom:12px;color:#fff}
+.bz-ht small{font:500 11px 'Fredoka',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffcf9a}
+.bz-ht h2{margin:0;font:600 28px/1 'Fredoka',sans-serif;color:#ffe08a;text-shadow:0 0 12px rgba(255,190,90,.7),var(--ol)}
+.bz-ht p{margin:2px 0 0;font:500 13px 'Fredoka',sans-serif;color:#f3e4c4;text-shadow:var(--ol)}
+.bz-wal{position:absolute;right:10px;bottom:14px;display:flex;align-items:center;gap:6px;background:rgba(20,10,30,.75);border:2px solid #a9e4ff;border-radius:999px;padding:4px 12px 4px 8px;box-shadow:0 0 14px rgba(124,200,255,.45)}
+.bz-wal .ico{width:20px;height:20px}.bz-wal b{font:600 18px 'Fredoka',sans-serif;color:#fff}
+.bz-mart{display:flex;justify-content:center;margin:-4px 0 2px}.bz-mart svg{width:120px;height:100px;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--cc) 70%,transparent));animation:hpop .5s ease-out}
+.bz-hw{display:flex;justify-content:center;margin-top:12px}
+.bz-free{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#3a2416,#2a1a10);border:2px solid #6b4329;border-radius:14px;padding:6px 10px 6px 6px;margin-bottom:10px;color:#fff}
+.bz-fa svg{width:48px;height:40px;display:block}.bz-fm{flex:1;min-width:0}.bz-fm b{display:block;font:600 16px 'Fredoka',sans-serif}.bz-fm small{font-size:12.5px;color:#e8d6b4}
+.bz-free .btn{min-width:84px}.bz-free .btn.go{animation:cpop .8s infinite}
+.bz-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#1d120b;border:2px solid #6b4329;border-radius:14px;padding:4px;margin-bottom:12px}
+.bz-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:8px 6px;font:600 16px 'Fredoka',sans-serif;color:#e8d6b4;background:transparent;border:0}
+.bz-tabs button i{display:flex;width:24px;height:20px}.bz-tabs i svg,.bz-tabs i .ico{width:100%;height:100%}
+.bz-tabs button.on{background:linear-gradient(#ffd36b,#e0a526);color:#3a2414;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #7a4a0a}
+.bz-tabs em{font:500 11px 'Fredoka',sans-serif;font-style:normal;background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:1px 6px}
+.bz-feat{position:relative;text-align:center;border-radius:18px;padding:0 12px 14px;margin-bottom:12px;overflow:hidden;background:linear-gradient(#3a2210,#22140a);border:3px solid #2a190f;box-shadow:0 0 0 2px #ffcf4a,0 0 22px rgba(255,200,80,.35),0 5px 0 rgba(0,0,0,.4);color:#fff}
+.bz-rib{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:linear-gradient(#ff6a4a,#c8321e);color:#fff;font:600 12px 'Fredoka',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:4px 40px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.5);text-shadow:var(--ol)}
+.bz-stage{position:relative;height:150px;margin:0 -12px 6px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--cc) 70%,#fff) 0,color-mix(in srgb,var(--cc) 35%,#1a0f2a) 55%,#140a1e 100%)}
+.bz-stage.sm{align-self:stretch;height:96px;margin:-8px -8px 4px;border-radius:12px 12px 0 0}
+.bz-rays{position:absolute;left:50%;top:55%;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(255,236,170,.28) 0 10deg,transparent 10deg 24deg);animation:bzrot 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%)}
+@keyframes bzrot{to{transform:rotate(360deg)}}
+.bz-art{position:relative;animation:bzbob 2.8s ease-in-out infinite}.bz-art svg{display:block;width:170px;height:142px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.bz-stage.sm .bz-art svg{width:104px;height:86px}
+@keyframes bzbob{50%{transform:translateY(-4px)}}
+.bz-fl{animation:bzfl .5s ease-in-out infinite alternate;transform-origin:60px 30px}@keyframes bzfl{to{transform:scale(1.06,.92)}}
+.bz-feat h3{margin:2px 0 0;font:600 24px 'Fredoka',sans-serif;color:#ffe08a;text-shadow:var(--ol)}
+.bz-feat .bz-tg{color:#e8d6b4}
+.bz-tg{margin:2px 0 8px!important;font-size:12.5px!important;line-height:1.3}
+.bz-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:10px}
+.bz-chip{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 9px 3px 4px}
+.bz-chip .ico,.bz-chip .egi svg{width:20px;height:20px;flex:none}.bz-chip .egi{display:flex}
+.bz-chip b{font:600 13.5px 'Fredoka',sans-serif;color:#fff}.bz-chip small{font-size:11px;color:#e8d6b4}
+.bz-bb{min-width:200px;min-height:54px;font-size:18px}
+.bz-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bz-c{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:14px;padding:8px 8px 10px;background:linear-gradient(#3a2416,#24160d);border:3px solid #2a190f;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cc) 75%,#000),0 4px 0 rgba(0,0,0,.4);color:#fff;overflow:hidden}
+.bz-c h4{margin:2px 0 0;font:600 16px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}.bz-c .bz-tg{color:#d9c6a2;flex:1}
+.bz-c .bz-chips{flex-direction:column;align-items:stretch;width:100%}.bz-c .bz-chip{justify-content:flex-start}
+.bz-c .buy{width:100%;min-width:0}
+.bz-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#2a1a40,#3a2416);border:2px solid #6b4329;border-radius:14px;padding:8px 10px;margin-bottom:10px;color:#fff}
+.bz-dh small{display:block;font-size:12px;color:#d9c6ff}.bz-dh b{font:600 22px 'Fredoka',sans-serif;letter-spacing:1px;color:#fff}.bz-dh .buy{min-width:110px}
+.bz-dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bz-tk{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border-radius:14px;padding:22px 8px 10px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--r) 45%,transparent),transparent 60%),linear-gradient(#3a2416,#24160d);border:3px solid #2a190f;box-shadow:0 0 0 1.5px var(--r),0 4px 0 rgba(0,0,0,.4);color:#fff;overflow:hidden}
+.bz-rr{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--r);color:#fff;font:600 11px 'Fredoka',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:2px 12px;border-radius:0 0 10px 10px;text-shadow:var(--ol)}
+.bz-md{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--r) 60%,#fff) 0,color-mix(in srgb,var(--r) 30%,#1a0f2a) 70%);border:2px solid var(--r);box-shadow:0 0 14px color-mix(in srgb,var(--r) 60%,transparent)}
+.bz-md .gt{width:58px}.bz-md .dli,.bz-md .dlsh{transform:scale(.9)}
+.bz-tk h4{margin:4px 0 0;font:600 14px/1.15 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}.bz-tk p{font-size:11.5px!important;line-height:1.25;margin:0!important;color:#d9c6a2;flex:1}
+.bz-tk .buy{width:100%;min-width:0;min-height:44px;margin-top:6px}
+.bz-tk.sold>*:not(.bz-sold){opacity:.45}
+.bz-sold{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);font:600 26px 'Fredoka',sans-serif;letter-spacing:3px;color:#ff6a4a;border:3px solid #ff6a4a;border-radius:8px;padding:0 12px;background:rgba(20,10,10,.6)}
 .shl{display:flex;flex-direction:column;gap:6px;text-align:left;margin:8px 0}.shl div{display:flex;gap:8px;align-items:center}.shl .ico,.shl .egi svg{width:22px;height:22px}.shl .egi{display:flex}.shl span{color:var(--inkm);font-size:14px}
 .shcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%}.shcard svg{width:46%;height:auto;max-height:55%}.shcard b{font:600 14px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}#lootx.on{opacity:1}
 #lootx .lx{width:min(330px,88vw);display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -1804,7 +1844,21 @@ const SHOPC=[
 ];
 const SHOPI={gold:COINI,emb:EMBI,fs:'',sp:SPI,gear:GEARI};
 const shopIco=k=>k==='fs'?FSI:EGI[k]?`<span class="egi">${eggSvg(EGI[k])}</span>`:SHOPI[k];
-const CHESTSVG=`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="50" ry="6" fill="rgba(0,0,0,.35)"/><path d="M14 40h92v38a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" style="fill:var(--cc)" stroke="#2a190f" stroke-width="3.5"/><path d="M14 40c0-22 14-30 46-30s46 8 46 30z" style="fill:color-mix(in srgb,var(--cc) 75%,#fff)" stroke="#2a190f" stroke-width="3.5"/><path d="M14 40h92" stroke="#2a190f" stroke-width="3.5"/><path d="M30 12v72M90 12v72" stroke="#ffd36b" stroke-width="7"/><path d="M30 12v72M90 12v72" stroke="#2a190f" stroke-width="1.5" opacity=".5"/><rect x="50" y="34" width="20" height="22" rx="4" fill="#ffd36b" stroke="#2a190f" stroke-width="3"/><circle cx="60" cy="44" r="3" fill="#2a190f"/></svg>`;
+/* Lantern Bazaar (shop look): one art piece per chest */
+const BZT={pouch:'About 400 kills of Gold at your stage',eggs:'Eggs to hatch in your nests',ember:'Embers for one Rekindle at your best stage',arms:()=>`Uncommon or better gear, item level ${shopIl()}`,hoard:()=>`Rare or better gear, four Rekindles of Embers, skill points and rare eggs`};
+const BZS={gold:'Gold',wild:'Wild Egg',glow:'Glowing Egg',star:'Starlit Egg',emb:'Embers',fs:'Forge Shards',gear:'Gear',sp:'Skill point'};
+const bzLbl=(k,v)=>{const n=BZS[k]||'';return v>1&&/(Egg|point)$/.test(n)?n+'s':n};
+const bzBox=(c,l,bd,front,top)=>`<ellipse cx="60" cy="93" rx="46" ry="5" fill="rgba(0,0,0,.35)"/><path d="M16 48h88v36a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="${c}" stroke="#2a190f" stroke-width="3.5"/><path d="M16 48c0-22 14-30 44-30s44 8 44 30z" fill="${l}" stroke="#2a190f" stroke-width="3.5"/><path d="M22 30c8-8 22-10 38-10" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 48h88" stroke="#2a190f" stroke-width="3.5"/><path d="M32 20v70M88 20v70" stroke="${bd}" stroke-width="7"/><path d="M32 20v70M88 20v70" stroke="#2a190f" stroke-width="1.4" opacity=".45"/>${front}${top||''}`;
+const BZLOCK='<rect x="50" y="42" width="20" height="22" rx="4" fill="#ffd36b" stroke="#2a190f" stroke-width="3"/><circle cx="60" cy="51" r="3" fill="#2a190f"/><path d="M60 52v6" stroke="#2a190f" stroke-width="2.4"/>';
+const BZART={
+ pouch:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="93" rx="40" ry="5" fill="rgba(0,0,0,.35)"/><path d="M38 40C18 56 22 90 60 90S102 56 82 40z" fill="#c98a4a" stroke="#2a190f" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 54c-4 10-2 22 6 28" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 40l-6-12q26-10 52 0l-6 12z" fill="#a8703a" stroke="#2a190f" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 41q22 8 44 0" stroke="#ffd36b" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="66" r="13" fill="#ffcf4a" stroke="#7a4a0a" stroke-width="3"/><circle cx="60" cy="66" r="7.5" fill="none" stroke="#c98a14" stroke-width="2.4"/>${[[24,86,7],[96,85,6],[86,92,5],[14,90,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffcf4a" stroke="#7a4a0a" stroke-width="2"/>`).join('')}</svg>`,
+ eggs:()=>`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="93" rx="46" ry="5" fill="rgba(0,0,0,.35)"/><path d="M26 54Q60 -6 94 54" fill="none" stroke="#2a190f" stroke-width="9"/><path d="M26 54Q60 -6 94 54" fill="none" stroke="#a86a32" stroke-width="5"/>${[[38,30,'wild',-12],[60,24,'glow',0],[82,30,'wild',12]].map(([x,y,t,r])=>`<g transform="translate(${x-14} ${y}) rotate(${r} 14 17) scale(.7)">${eggSvg(EGI[t]).replace('<svg viewBox="0 0 40 48">','').replace('</svg>','')}</g>`).join('')}<path d="M18 52h84l-10 38H28z" fill="#c4863f" stroke="#2a190f" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 64h76M25 76h70M37 52l4 38M60 52v38M83 52l-4 38" stroke="#8a5428" stroke-width="2.4"/><rect x="14" y="47" width="92" height="9" rx="4" fill="#d9a05a" stroke="#2a190f" stroke-width="3"/></svg>`,
+ ember:`<svg viewBox="0 0 120 100"><g class="bz-fl"><path d="M44 30q-6-14 4-24q-2 10 8 14q-2-10 6-18q4 14 14 16q4-6 2-12q10 10 4 26z" fill="#ff7a3d" stroke="#2a190f" stroke-width="2.4" stroke-linejoin="round"/><path d="M52 28q-2-8 4-12q0 6 6 8q2-6 6-8q2 8-2 14z" fill="#ffd36b"/></g>${bzBox('#9a2e1c','#c4462a','#3a2a22','<path d="M60 40c-8 8-10 14-6 20 2 4 10 4 12 0 4-6 2-12-6-20z" fill="#ffcf4a" stroke="#2a190f" stroke-width="2.6"/><path d="M60 50c-3 4-3 7-1 9" stroke="#ff7a3d" stroke-width="2.4" fill="none"/>')}</svg>`,
+ arms:`<svg viewBox="0 0 120 100">${bzBox('#4f6f8f','#6f90b0','#2a3440','<g stroke="#2a190f" stroke-width="2.6" stroke-linejoin="round"><path d="M44 72l30-30 4 4-30 30z" fill="#e8eef4"/><path d="M76 72L46 42l-4 4 30 30z" fill="#e8eef4"/><path d="M40 70l10 10M80 70l-10 10" stroke="#ffd36b" stroke-width="5"/></g>'+[[22,56],[22,80],[98,56],[98,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#c9d6e2" stroke="#2a190f" stroke-width="1.2"/>`).join(''))}</svg>`,
+ hoard:`<svg viewBox="0 0 120 100">${bzBox('#c99316','#f0c23a','#7a4a0a',BZLOCK,'<g stroke="#2a190f" stroke-width="2.2" stroke-linejoin="round"><circle cx="40" cy="20" r="7" fill="#ffcf4a"/><circle cx="80" cy="22" r="6" fill="#ffcf4a"/><path d="M60 2l9 9-9 13-9-13z" fill="#7cc8ff"/><path d="M47 14l6 6-6 9-6-9z" fill="#b07cff"/><path d="M73 10l6 6-6 9-6-9z" fill="#ff6a8a"/></g>')}</svg>`};
+const bzArt=id=>{const a=BZART[id];return typeof a==='function'?a():a};
+const bzChip=([k,v])=>`<span class="bz-chip">${shopIco(k)}<b>${k==='gold'||k==='emb'?fmt(v):'×'+fmt(v)}</b><small>${bzLbl(k,v)}</small></span>`;
+const BZHERO=`<svg class="bz-sky" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bzS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160c2e"/><stop offset=".7" stop-color="#3a1f4a"/><stop offset="1" stop-color="#6a3040"/></linearGradient><radialGradient id="bzG"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="url(#bzS)"/>${[[30,40],[70,18],[120,52],[200,14],[250,44],[300,22],[340,58],[160,30],[275,70],[20,80]].map(([x,y],i)=>`<circle class="bz-tw" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${x}" cy="${y}" r="${i%3?1:1.6}" fill="#fff"/>`).join('')}<path d="M0 118Q60 100 120 112T240 106T360 114V150H0z" fill="#24122e"/><path d="M-10 22Q90 56 180 34T370 26" fill="none" stroke="#2a190f" stroke-width="2"/>${[[40,30],[110,44],[180,34],[250,36],[320,28]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="bz-ln" style="animation-delay:${(-i*.6).toFixed(1)}s"><circle cx="0" cy="22" r="20" fill="url(#bzG)"/><path d="M0 0v8" stroke="#2a190f" stroke-width="2"/><rect x="-7" y="8" width="14" height="4" rx="1.5" fill="#3a2414"/><path d="M-8 12h16l-2 16h-12z" fill="${['#ffb347','#ff7a5a','#ffd36b','#ff9b5e','#ffcf4a'][i]}" stroke="#2a190f" stroke-width="2" stroke-linejoin="round"/><rect x="-6" y="28" width="12" height="3" rx="1.5" fill="#3a2414"/></g></g>`).join('')}<path d="M0 0h360v14H0z" fill="#7a1f1a"/>${Array.from({length:12},(_,i)=>`<path d="M${i*30} 14h30v6a15 12 0 0 1-30 0z" fill="${i%2?'#f3e4c4':'#b3302a'}" stroke="#2a190f" stroke-width="1.5"/>`).join('')}</svg>`;
 /* rotating deals */
 const DEAL_H=8,DGC=[0,0,600,1500,4000,10000];let shView='c';
 const dayKey=()=>new Date().toDateString();
@@ -1834,7 +1888,7 @@ function dealBuy(i){const d=deals().list[i];if(!d||d.sold)return;if(S.gems<d.cos
   sfx('buy');gDirty=1;dirty=true;save()}]])}
 function rollMin(m){let r;do{r=rollG()}while(r<m);return r}
 function shopBuy(id){const C=SHOPC.find(c=>c.id===id);if(!C)return;if(S.gems<C.cost){toast('Not enough Starglass');return}
- const L=C.it();modal(`<h2>${C.n}</h2><div class="szd">${L.map(([k,v,n])=>`<div>${shopIco(k)}<b>×${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>`,[['Not now','ghost',null],[`Buy for ${fmt(C.cost)} Starglass`,'',()=>shopOpen(C,L)]])}
+ const L=C.it();modal(`<div class="bz-mart" style="--cc:${C.col}">${bzArt(C.id)}</div><h2>${C.n}</h2><div class="szd">${L.map(([k,v,n])=>`<div>${shopIco(k)}<b>×${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>`,[['Not now','ghost',null],[`Buy for ${fmt(C.cost)} Starglass`,'',()=>shopOpen(C,L)]])}
 function shopOpen(C,L){if(S.gems<C.cost)return;S.gems-=C.cost;S.st.shop=(S.st.shop||0)+1;const cards=grantCards(L,C.big?2:1);
  sfx('buy');save();dirty=true;gDirty=1;
  showPulls({title:C.n,sub:()=>`${fmt(S.gems)} Starglass left`,cost:C.cost,count:cards.length,noAgain:1,again:()=>{},msg:b=>b>=5?'A legendary glow!':b>=3?'The chest blazes!':'The chest creaks open...'},cards)}
@@ -3183,25 +3237,26 @@ function renderPanel0(){
   reg('gStat',el=>{const ks=Object.keys(ST).filter(k=>gs(k)>0);const v=ks.map(k=>stTxt(k,gs(k))).join('|');if(el._v!==v){el._v=v;el.innerHTML=ks.length?ks.map(k=>`<span>${stTxt(k,gs(k))}</span>`).join(''):'<p class="sub">No gear yet.</p>'}});
   reg('gEnh',el=>{const p=pieceBy(gPick);if(!p)return;const mx=p.lv>=pCap(p),c=waxCost(p.r*4+2,p.lv);setText($('#gEnhC'),mx?'Max':c+' Wax');el.disabled=mx||S.wax<c;el.classList.toggle('can',!mx&&S.wax>=c)});
  }
- if(tab==='shop'){
-  h+=`<div class="wallet"><span>${GEMI}<b id="shG">${fmt(S.gems)}</b></span></div>`;
-  h+=`<div class="seg gseg"><button data-shv="c" class="${shView==='c'?'on':''}">Chests</button><button data-shv="d" class="${shView==='d'?'on':''}">Deals</button></div>`;
-  if(shView==='d'){const D=deals();
-   h+=`<div class="card dlh"><div class="row"><div><h3>Deals</h3><p class="sub">New deals in <b id="dlT"></b></p></div><button class="buy gem" data-noh data-drf="1" id="dlRf"><span>Refresh</span><small id="dlRfC"></small></button></div>${hw('Deals',`Six offers that change every ${DEAL_H} hours. Each can be bought once. You get one free refresh a day, and after that each refresh costs more Starglass (150, 300, 600 and so on). Shards are only offered for companions you have.`)}</div>`;
-   h+=`<div class="dlg">${D.list.map((d,i)=>`<div class="card dl ${d.sold?'sold':''}" style="--r:${d.k==='gear'?RAR[d.p.r].c:'#c9ab7c'}"><div class="dlic">${dealIco(d)}</div><h4>${esc(dealName(d))}</h4><p>${dealSub(d)}</p>${d.sold?'<span class="eqtag">Sold</span>':`<button class="buy gem" data-noh data-deal="${i}" id="dlb-${i}"><span>Buy</span><small>${fmt(d.cost)}</small></button>`}</div>`).join('')}</div>`;
-   P.innerHTML=h;reg('shG',el=>setText(el,fmt(S.gems)));
-   reg('dlT',el=>{const m=Math.max(0,deals().end-Date.now()),hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;setText(el,`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`)});
-   reg('dlRf',el=>{const c=rfCost();setText($('#dlRfC'),c?fmt(c):'Free');el.disabled=S.gems<c;el.classList.toggle('can',S.gems>=c)});
-   D.list.forEach((d,i)=>{if(!d.sold)reg('dlb-'+i,el=>{const ok=S.gems>=d.cost;el.disabled=!ok;el.classList.toggle('can',ok)})});
+ if(tab==='shop'){const D=deals(),ff=UL('chest');
+  h+=`<div class="bz"><div class="bz-hero">${BZHERO}<div class="bz-ht"><small>Wickstorm</small><h2>Lantern Bazaar</h2><p>Treasures for Starglass</p></div><div class="bz-wal">${GEMI}<b id="shG">${fmt(S.gems)}</b></div></div>`;
+  if(ff)h+=`<div class="bz-free"><div class="bz-fa">${BZART.hoard}</div><div class="bz-fm"><b>Free chest</b><small id="bzFcT"></small></div><button class="btn grn" id="bzFc">Open</button></div>`;
+  h+=`<div class="bz-tabs"><button data-shv="c" class="${shView==='c'?'on':''}"><i>${BZART.hoard}</i>Chests</button><button data-shv="d" class="${shView==='d'?'on':''}"><i>${GEMI}</i>Deals<em id="bzDt"></em></button></div>`;
+  if(shView==='d'){
+   h+=`<div class="bz-dh"><div><small>New deals in</small><b id="dlT"></b></div><button class="buy gem" data-noh data-drf="1" id="dlRf"><span>Refresh</span><small id="dlRfC"></small></button></div>`;
+   h+=`<div class="bz-dg">${D.list.map((d,i)=>{const r=d.k==='gear'?d.p.r:d.k==='egg'?(d.t==='star'?4:3):d.k==='sp'?3:2;return`<div class="bz-tk ${d.sold?'sold':''}" style="--r:${RAR[r].c}"><span class="bz-rr">${d.k==='gear'?RAR[d.p.r].n:d.k==='sh'?'Shards':d.k==='sp'?'Rare':d.k==='egg'?'Egg':'Bundle'}</span><div class="bz-md">${dealIco(d)}</div><h4>${esc(dealName(d))}</h4><p>${dealSub(d)}</p>${d.sold?'<span class="bz-sold">SOLD</span>':`<button class="buy gem" data-noh data-deal="${i}" id="dlb-${i}"><span>Buy</span><small>${fmt(d.cost)}</small></button>`}</div>`}).join('')}</div>`;
   }else{
-  h+=`<div class="card">${hw('Shop',`Spend Starglass on chests. What's inside grows with your best stage: Gold and Embers match what you'd earn there, and gear drops at your current item level. Starglass comes from quests, goals, the free chest, golden moths, new best stages and more (see Quests → All ways to earn Starglass).`)}</div>`;
-  for(const C of SHOPC){const L=C.it();h+=`<div class="card shc ${C.big?'big':''}" style="--cc:${C.col}"><div class="shban">${C.n}</div><div class="shart">${CHESTSVG}</div><p class="shct">This chest contains:</p>
-   <div class="shg">${L.map(([k,v,n])=>`<div class="shi">${shopIco(k)}<div><b>×${fmt(v)}</b><span>${n}</span></div></div>`).join('')}</div>
-   <button class="buy gem shbuy" data-noh data-shop="${C.id}" id="shb-${C.id}"><span>Buy</span><small>${fmt(C.cost)}</small></button></div>`}
-  P.innerHTML=h;
+   const F=SHOPC.find(c=>c.big),R=SHOPC.filter(c=>!c.big);
+   h+=`<div class="bz-feat" style="--cc:${F.col}"><span class="bz-rib">Best value</span><div class="bz-stage"><div class="bz-rays"></div><div class="bz-art">${bzArt(F.id)}</div></div><h3>${F.n}</h3><p class="bz-tg">${typeof BZT[F.id]==='function'?BZT[F.id]():BZT[F.id]}</p><div class="bz-chips">${F.it().map(bzChip).join('')}</div><button class="buy gem bz-bb" data-noh data-shop="${F.id}" id="shb-${F.id}"><span>Buy</span><small>${fmt(F.cost)}</small></button></div>`;
+   h+=`<div class="bz-grid">${R.map(C=>`<div class="bz-c" style="--cc:${C.col}"><div class="bz-stage sm"><div class="bz-art">${bzArt(C.id)}</div></div><h4>${C.n}</h4><p class="bz-tg">${typeof BZT[C.id]==='function'?BZT[C.id]():BZT[C.id]}</p><div class="bz-chips">${C.it().map(bzChip).join('')}</div><button class="buy gem" data-noh data-shop="${C.id}" id="shb-${C.id}"><span>Buy</span><small>${fmt(C.cost)}</small></button></div>`).join('')}</div>`}
+  h+=`<div class="bz-hw">${hw('Shop',`Spend Starglass on chests and deals. What's inside grows with your progress: Gold and Embers match what you'd earn at your stage, and gear comes at your current item level. Deals are six offers that change every ${DEAL_H} hours. Each can be bought once. You get one free refresh a day, and after that each refresh costs more Starglass (150, 300, 600 and so on). Shards are only offered for companions you have. Starglass comes from quests, the free chest, golden moths, new best stages, the Season track and more (see Quests → All ways to earn Starglass).`)}</div></div>`;P.innerHTML=h;
   reg('shG',el=>setText(el,fmt(S.gems)));
-  for(const C of SHOPC)reg('shb-'+C.id,el=>{const ok=S.gems>=C.cost;el.disabled=!ok;el.classList.toggle('can',ok)});
-  }
+  const hms=m=>{const hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;return`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`};
+  if(ff){reg('bzFcT',el=>{const l=chestLeft();setText(el,l<=0?'Ready to open!':`Refills in ${hms(l)}`)});reg('bzFc',el=>{const ok=chestLeft()<=0;el.disabled=!ok;el.classList.toggle('go',ok)})}
+  reg('bzDt',el=>setText(el,hms(Math.max(0,deals().end-Date.now())).slice(0,5)));
+  if(shView==='d'){reg('dlT',el=>setText(el,hms(Math.max(0,deals().end-Date.now()))));
+   reg('dlRf',el=>{const c=rfCost();setText($('#dlRfC'),c?fmt(c):'Free');el.disabled=S.gems<c;el.classList.toggle('can',S.gems>=c)});
+   D.list.forEach((d,i)=>{if(!d.sold)reg('dlb-'+i,el=>{const ok=S.gems>=d.cost;el.disabled=!ok;el.classList.toggle('can',ok)})})}
+  else for(const C of SHOPC)reg('shb-'+C.id,el=>{const ok=S.gems>=C.cost;el.disabled=!ok;el.classList.toggle('can',ok)});
  }
  if(tab==='quest'){
   const all=qL().every(q=>S.q.done[q.id]),wall=WEEKLY.every(q=>S.q2.done[q.id]);
@@ -3456,6 +3511,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.pdca){castAll(t.dataset.pdca);return}
  if(t.dataset.pdr){reelRod(+t.dataset.pdr);return}
  if(t.id==='pdAll'){reelAll();return}
+ if(t.id==='bzFc'){chestOpen();dirty=true;return}
  if(t.dataset.rv){rView=t.dataset.rv;dirty=true;return}
  if(t.dataset.hm){S.set.hb=t.dataset.hm;dirty=true;return}
  if(t.dataset.hf){S.hfav[t.dataset.hf]?delete S.hfav[t.dataset.hf]:S.hfav[t.dataset.hf]=1;t.classList.toggle('on');return}
@@ -3576,7 +3632,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v62 2026-12-13';
+const GAME_V='v63 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
