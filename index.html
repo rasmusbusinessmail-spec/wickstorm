@@ -1179,7 +1179,7 @@ nav#tabs button.nw{position:relative}
 .tg.lk span small{display:flex;align-items:center;gap:4px;font-size:12px;opacity:.75;margin-top:2px}.tg.lk span small svg{width:12px;height:12px}.tg.lk span{display:flex;flex-direction:column}
 .skc .skt{position:relative;border:0;padding:0;cursor:pointer}.skc .skt>i{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#fff7e6;border:2px solid #6b4329;color:#3a2414;font:800 11px/14px 'Fredoka',sans-serif;font-style:normal;text-align:center}
 .skc .skt.op{box-shadow:0 0 0 3px #ffcf4a}.skc .skx p{margin:2px 0 4px}.skc .stats{margin-top:4px}
-.skc .skt1{margin:0 0 2px;font-size:13px;color:var(--inkm)}
+.skc .skt1{margin:0 0 2px;font-size:13px;color:var(--inkm)}.skc .skt1 b{display:block;color:#b5341c}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -1333,6 +1333,14 @@ const SKILLS=[
  {id:'still',o:40,n:'Stillness',u:65,cd:120,dur:10,d:p=>`The boss timer stops and taps deal ×${fmtS(D(p).add(1))}.`},
 ];
 const SKT={sun:'Big burst of damage',rain:'Free taps rain down',gold:'Extra Gold',storm:'Companions hit harder',frenzy:'Glints pop up nonstop',still:'Stops the boss timer'};// one-line summary on the Hero tab
+// the number players care about for each spell, shown next to its one-liner
+const skVal=s=>{const p=spw(s);switch(s.id){
+ case 'sun':return fmt(dps(null,false).mul(15).add(tapDmg(false).mul(20)).mul(p).mul(RX('lSun')*gm('sunD')))+' damage';
+ case 'rain':return fmt(tapDmg(false).mul(p))+' per drop';
+ case 'gold':return '×'+fmtS(D(p).sqrt().mul(2))+' Gold';
+ case 'storm':return '×'+fmtS(D(p).add(1))+' damage';
+ case 'frenzy':return '×'+fmtS(D(p).mul(.5).add(1))+' per glint';
+ case 'still':return '×'+fmtS(D(p).add(1))+' taps'}};
 const SKSH={sun:'Sun',rain:'Rain',gold:'Gold',storm:'Storm',frenzy:'Frenzy',still:'Still'};
 const ISL=[
  {n:'Ashen Shore',g:['#120c2a','#2a1f4d'],d:['#4a3a8a','#ff9e6b'],grass:'#5fae5a'},
@@ -3166,7 +3174,7 @@ function renderPanel0(){
   h+=S.best<STY_U?`<div class="card"><h3>Warden style</h3><p style="font-size:13px">Unlocks at stage ${STY_U} (best ${S.best}). Pick one big specialty that fits your build: Ember Fist (taps), Lantern Ward (skills), Wild Kin (companions) or Gilded Hand (Gold).</p></div>`
    :`<div class="card"><h3>Warden style</h3><p id="styD" style="font-size:13px">${STYLES.find(x=>x.id===S.style).d}</p><div class="styl">${STYLES.map(x=>`<button data-sty="${x.id}" class="${S.style===x.id?'on':''}" title="${x.d}">${x.n}</button>`).join('')}</div><p class="sub" style="margin:6px 0 0">${S.styF?'Your next change is free. You get a free change after every Rekindle.':`Changing costs ${STY_COST} Starglass until your next Rekindle.`}</p></div>`;
   h+=`<div class="ttl">Skills</div>${hw('Skills',`Level skills with Gold. Every level multiplies the skill's power by ×1.4, so it grows fast: Lv 10 is ×21, Lv 20 is ×600, Lv 50 is ×14 million. Each level costs about 9× more than the last, so you earn roughly one level per 6 stages of progress. Every 4 levels: −5% cooldown (up to −50% at Lv 41). Levels reset on Rekindle. Keys 1–6 cast them.<br><br>Casting a skill costs Oil. Each skill level adds 10% to its Oil cost. Oil refills over time. Max Oil and refill speed grow with your best stage, and with Deep Well in the Lantern path. Each spell is powered by one Spell Path in Skills (Ember Rain and Glint Frenzy by Flame, Wick Storm by Kindred, Sunburst by Lantern, Golden Hour by Fortune, Stillness by Hunter).`)}`;
-  for(const s of SKILLS){const on=S.best>=s.u;h+=`<div class="card skc ${on?'':'locked'}"><div class="row"><div class="who"><button class="ski skt ${skOpen.has(s.id)?'op':''}" data-skx="${s.id}" aria-expanded="${skOpen.has(s.id)}" aria-label="${s.n}: details">${SKI[s.id]}<i>${skOpen.has(s.id)?'−':'i'}</i></button><div><h3>${s.n} ${on?`<span class="lvt" id="skl-${s.id}"></span>`:''}</h3><p class="skt1">${SKT[s.id]}</p><div class="skx" ${skOpen.has(s.id)?'':'hidden'}><p id="skd-${s.id}">${esc(s.d(spw(s)))}</p>${on?spPowered(s):''}${on?`<p class="nx" id="skn-${s.id}"></p>`:''}</div><div class="stats">${on?`<span class="st">${NIC.drop}<b id="sko2-${s.id}">${oilCost(s)} Oil</b></span><span class="st">${IC.clock}<b>${Math.round(cdOf(s))} s</b></span>${s.dur?`<span class="st">${IC.hour}<b>${Math.round(durOf(s))} s</b></span>`:''}`:`<span class="st">${IC.lock}<b>Stage ${s.u}</b></span>`}</div></div></div>${on?`<div class="skbb"><button class="buy" data-skl="${s.id}" id="skb-${s.id}"><span>Level up</span><small id="skc2-${s.id}"></small></button><button class="buy mx" data-noh data-sklm="${s.id}" id="skm-${s.id}"><span id="skmn-${s.id}">Max</span><small id="skmc-${s.id}"></small></button></div>`:''}</div></div>`}
+  for(const s of SKILLS){const on=S.best>=s.u;h+=`<div class="card skc ${on?'':'locked'}"><div class="row"><div class="who"><button class="ski skt ${skOpen.has(s.id)?'op':''}" data-skx="${s.id}" aria-expanded="${skOpen.has(s.id)}" aria-label="${s.n}: details">${SKI[s.id]}<i>${skOpen.has(s.id)?'−':'i'}</i></button><div><h3>${s.n} ${on?`<span class="lvt" id="skl-${s.id}"></span>`:''}</h3><p class="skt1">${SKT[s.id]}${on?`<b id="skv-${s.id}">${skVal(s)}</b>`:''}</p><div class="skx" ${skOpen.has(s.id)?'':'hidden'}><p id="skd-${s.id}">${esc(s.d(spw(s)))}</p>${on?spPowered(s):''}${on?`<p class="nx" id="skn-${s.id}"></p>`:''}</div><div class="stats">${on?`<span class="st">${NIC.drop}<b id="sko2-${s.id}">${oilCost(s)} Oil</b></span><span class="st">${IC.clock}<b>${Math.round(cdOf(s))} s</b></span>${s.dur?`<span class="st">${IC.hour}<b>${Math.round(durOf(s))} s</b></span>`:''}`:`<span class="st">${IC.lock}<b>Stage ${s.u}</b></span>`}</div></div></div>${on?`<div class="skbb"><button class="buy" data-skl="${s.id}" id="skb-${s.id}"><span>Level up</span><small id="skc2-${s.id}"></small></button><button class="buy mx" data-noh data-sklm="${s.id}" id="skm-${s.id}"><span id="skmn-${s.id}">Max</span><small id="skmc-${s.id}"></small></button></div>`:''}</div></div>`}
   h+=`<details class="card help"><summary class="g">How to play</summary><ul><li>Tap the battle to attack.</li><li>Tap the sparkles on enemies for a ${xm(glintMul())} crit. They also charge Flare fastest.</li><li>Flare burns through several enemies at once.</li><li>After enough kills a boss with a timer appears. Later stages need more kills.</li><li>Catch the golden moth for a bonus.</li><li>Hold a level-up button to keep buying.</li><li>Keys: Space taps, F fires Flare, 1 to 3 cast skills.</li></ul></details>`;
   P.innerHTML=h;
   reg('mxp',el=>{const r=mRank();el.style.width=pct(r>=100?1:((S.st.taps||0)-mNeed(r))/(mNeed(r+1)-mNeed(r)))});
@@ -3175,7 +3183,7 @@ function renderPanel0(){
   for(const s of SKILLS){if(S.best<s.u)continue;
    reg('skl-'+s.id,el=>setText(el,`Lv ${skL(s)}`));
    reg('sko2-'+s.id,el=>setText(el,`${oilCost(s)} Oil`));
-   reg('skd-'+s.id,el=>setText(el,s.d(spw(s))));
+   reg('skd-'+s.id,el=>setText(el,s.d(spw(s))));reg('skv-'+s.id,el=>setText(el,skVal(s)));
    reg('skn-'+s.id,el=>{const L=skL(s);setText(el,`Next: power ×${SKG}${L%4===0&&L<=40?' and −5% cooldown':''}`)});
    reg('skm-'+s.id,el=>{const b=bulk(c=>skCost(s,c),skL(s),S.gold,'max');setText(document.getElementById('skmn-'+s.id),b.short?'Max':`Max +${b.n}`);setText(document.getElementById('skmc-'+s.id),fmt(b.cost));el.disabled=b.short;el.classList.toggle('can',!b.short)});
    reg('skb-'+s.id,el=>{const L=skL(s),c=skCost(s,L),mx=L>=SKMAX;setText(document.getElementById('skc2-'+s.id),mx?'Max':fmt(c));const can=!mx&&S.gold.gte(c);el.disabled=!can;el.classList.toggle('can',can)})}
@@ -3786,7 +3794,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v65.5 2026-12-13';
+const GAME_V='v65.6 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
