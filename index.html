@@ -1150,6 +1150,32 @@ nav#tabs button.nw{position:relative}
 .skrow:has(#skills.many) #flareBtn{width:56px;height:56px}
 @media(max-width:460px){.mid{display:none}}
 #menuBtn{margin-left:auto}
+/* v65 Team screen */
+.tm-team .tm-hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}.tm-team .tm-hd h3{margin:0;flex:1}
+.tm-pre{display:flex;gap:4px}.tm-pre>button{width:38px;height:38px;border-radius:10px;border:2px solid #6b4329;background:#2a1b11;color:#f3e2c0;font-weight:800;font-size:15px;position:relative}
+.tm-pre>button.on{background:linear-gradient(#ffcf4a,#e6a21e);color:#3a2414;border-color:#8a5a12}
+.tm-pre>button i{position:absolute;top:-8px;right:-7px;width:18px;height:18px;border-radius:50%;background:#3d8fe0;display:grid;place-items:center}.tm-pre>button i svg{width:12px;height:12px}
+.tm-chs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tm-ch{display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 6px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:color-mix(in srgb,var(--c) 70%,#2a1b11);border:1px solid color-mix(in srgb,var(--c) 60%,#fff)}
+.tm-ch svg{width:14px;height:14px}.tm-none{font-size:12px;opacity:.75}
+.tm-ft{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(160,110,60,.5)}
+.tm-more{margin-left:auto;min-height:40px;padding:0 6px;border:0;background:none;color:inherit;font-weight:800;font-size:13px}
+.tm-bt{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 8px;border-radius:999px;border:2px solid #6b4329;background:#2a1b11;color:#f3e2c0;font-size:12px;font-weight:700}
+.tm-bt svg{width:14px;height:14px;padding:3px;border-radius:50%;background:#f3e2c0;box-sizing:content-box}.tm-bt.on{background:linear-gradient(#5aa6f0,#2f6fbf);color:#fff;border-color:#1d4a85}
+.tm-bon{margin-top:6px}.tm-bon .kn-p,.tm-bon .kn-sy{color:#3a2414}.tm-bon .kn-sh{color:#f3e2c0}
+.tm-up .tm-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(107,67,41,.25)}
+.tm-up .tm-r .pw{width:52px;flex:none}.tm-rn{flex:1;min-width:0}.tm-rn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-rn small{display:block;font-size:12px}.tm-rn .nx{color:#8a6a3c;margin:0}
+.tm-up .tm-r .buy{flex:none;min-width:104px}
+.tm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tm-t{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px 5px;border-radius:12px;border:2px solid #d9c09a;background:#fff7e6;color:#3a2414;min-height:44px;min-width:0}
+.tm-t .por{width:100%;max-width:62px}.tm-t b{font-size:11px;line-height:1.1;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm-t small{font-size:10px;color:#8a6a3c}
+.tm-t .kn-ri{position:absolute;top:3px;left:3px}
+.tm-t.in{border-color:#3fa34d;background:#eefbe9}.tm-t.aw{opacity:.6}
+.tm-in,.tm-add{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#3fa34d;color:#fff;font-style:normal;font-size:11px;font-weight:900;display:grid;place-items:center}.tm-add{background:#e6a21e}
+.tm-dot{position:absolute;top:24px;right:4px;width:10px;height:10px;border-radius:50%;background:#9a62f0;box-shadow:0 0 6px #9a62f0}
+.tm-t.q{background:#3a2a1c;border-color:#5a4029}.tm-t.q small{color:#a88f6a}
+.tm-qp{width:100%;max-width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--r);background:#24170e;border:2px solid color-mix(in srgb,var(--r) 50%,#24170e)}
+.tm-dl .row{gap:8px}.tm-dl .nx{margin:0;flex:1}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -2167,7 +2193,7 @@ function kSummon(count){const cost=count===11?500:1500;if(S.gems<cost){toast('No
  dirty=true;save();
  showPulls({title:`Kindred Shrine ×${count}`,sub:()=>`Shards go straight to each companion · ${fmt(S.gems)} Starglass left`,cost,count,again:()=>kSummon(count)},
   out.map(([i,n])=>({r:CR[i],front:`${portrait(COMPS[i].id)}<span class="gs n">+${n}</span>`,nw:false,label:COMPS[i].n.split(' ').pop(),name:`${COMPS[i].n} +${n} shards`})))}
-let cView='team',cDet=null,teamEd=false,teamSnap=null;
+let cView='team',cDet=null,teamEd=false,teamSnap=null,tmBon=false;
 let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:null};
 
 /* ---------- state ---------- */
@@ -3152,6 +3178,7 @@ function renderPanel0(){
   const id=cDet,i=CI[id],c=COMPS[i],X=cx(id),tr=TRAIT[id],sp=SPEC[id],bl=bondLv(id),inF=activeForm().includes(id),need=STAR_NEED[X.st],r=ROLE[id],RO=ROLES[r],isL=S.form[0]===id,syn=SYN.filter(s=>s.ids.includes(id));
   h+=`<button class="btn ghost" data-cd="" style="margin-bottom:8px">← All companions</button>`;
   h+=`<div class="card cdet"><div class="who"><div class="pw">${portrait(id)}<i class="lv g">Lv ${S.cl[i]}</i></div><div><h3>${esc(c.n)}</h3><p class="ti"><span class="kn-role sm" style="--c:${RO.c}">${RO.ic()}${RO.n}</span> <span class="kn-rar" style="--r:${RAR[CR[i]].c}">${RAR[CR[i]].n}</span>${X.aw?' <span class="kn-awt">Awakened</span>':''}</p><p class="ti">${esc(c.t)}</p>${cStars(X.st)}<div class="stats"><span class="st">${IC.paw}<b id="dDps"></b></span><span class="st">♥ <b>Bond ${bl}</b></span>${isAway(id)?'<span class="away">On expedition</span>':''}</div></div></div><p class="lore">${LORE[id]}</p></div>`;
+  h+=`<div class="card tm-dl"><div class="row"><span class="st">${IC.paw}<b id="dDps2"></b></span>${isAway(id)?'<span class="tog">Away</span>':`<button class="tog ${inF?'rmv':''}" data-tog="${id}">${inF?'Remove from team':'+ Add to team'}</button>`}</div>${buyMode()}<div class="row"><p class="nx" id="cd${i}"></p>${buyBtn('bc'+i,'')}</div></div>`;
   h+=`<div class="card kn-ls" style="--c:${RO.c}"><div class="row"><h3><i class="kn-cr">${CROWN}</i> Leader skill</h3>${isL?'<span class="tag">Leading</span>':`<button class="btn" data-lead="${id}" ${isAway(id)?'disabled':''}>Make leader</button>`}</div><p><b>×${ldPow(id).toFixed(2)}</b> ${RO.lead}.</p><p class="sub">${isL?'Active now.':'Works when this companion is first in your team.'} Gets stronger with rarity, stars and awakening.</p></div>`;
   if(syn.length)h+=`<div class="card kn-b"><h3>Synergies</h3><div class="kn-syn">${syn.map(sy=>`<div class="kn-sy"><div class="kn-sm">${sy.ids.map(x=>S.own[x]?`<span class="in">${portrait(x)}</span>`:'<span class="q">?</span>').join('')}</div><div class="kn-st"><b>${sy.n}</b><small>${synTxt(sy)} with all of them in your team</small></div></div>`).join('')}</div></div>`;
   h+=`<div class="card"><div class="row"><h3>${X.st>=5?'Awakening':'Ascension'} ${cStars(X.st)}</h3>${X.st<5?`<button class="buy sh" data-noh data-asc="${id}" ${X.sh>=need?'':'disabled'}><span>Ascend</span><small>${need}</small></button>`:X.aw?'<span class="tag">Awakened</span>':`<button class="buy sh" data-noh data-awk="${id}" ${X.sh>=AWK?'':'disabled'}><span>Awaken</span><small>${AWK}</small></button>`}</div>
@@ -3160,7 +3187,8 @@ function renderPanel0(){
   h+=`<div class="card"><div class="ab"><span class="ai" style="--e:${RO.c}">${IC.crit}</span><div><h3 style="margin:0">Trait: ${tr.n} <span class="bk">${BUILDK[TK[id][0]]}</span></h3><p>${tr.d((1+.5*X.st)*RF[CR[i]])}${X.st<5?` <span class="sub">(next star: ${tr.d((1.5+.5*X.st)*RF[CR[i]])})</span>`:''}</p><p class="sub">${inF?'Active: in your team':'Only works while in your team'}</p></div></div></div>`;
   h+=`<div class="card"><div class="ab"><span class="ai" style="--e:${RO.c}">${SKI.sun}</span><div><h3 style="margin:0">Special: ${sp.n}</h3><p>Every ${sp.cd} s: ${sp.k} seconds of ${esc(c.n.split(' ').pop())}'s damage${X.st?` ×${(1+.5*X.st).toFixed(1)}`:''}. ${sp.d} ${SPX[TK[id][0]]}</p><p class="sub">${S.cl[i]>=10?'Ready in battle. Watch the ring around them.':'Unlocks at level 10'}</p></div></div></div>`;
   h+=`<div class="card"><h3>Bond level ${bl}${bl>=10?' (max)':''}</h3><div class="cbar bd"><i style="width:${bl>=10?100:Math.min(100,(X.bx-(BOND_T[bl-1]||0))/(BOND_T[bl]-(BOND_T[bl-1]||0))*100)}%"></i><span>${bl>=10?'Max':`${fmt(X.bx)} / ${fmt(BOND_T[bl])}`}</span></div>${hw('Bond',`Grows with every enemy defeated while in your team (bosses count 5). Each level: +5% damage, plus shards and Starglass.`)}</div>`;
-  P.innerHTML=h;reg('dDps',el=>setText(el,fmt(cDps(i))+'/s'));
+  P.innerHTML=h;reg('dDps',el=>setText(el,fmt(cDps(i))+'/s'));reg('dDps2',el=>setText(el,fmt(cDps(i))+'/s'));
+  reg('cd'+i,el=>{const b=cB(i),L=S.cl[i];setText(el,L===0?'Not hired yet':!b.n?'Max level for now':`Lv ${L} → ${L+b.n}`)});regBuy('bc'+i,()=>cB(i));
  }else if(tab==='comp'&&cView==='exp'){
   h+=`<div class="card">${hw('Expeditions',`Pick a boss stage you have already beaten (Auto picks the highest stage they always win) and send up to 3 companions. They fight ${XFIGHT} bosses an hour using their real damage, with the normal 30 s timer. Each win pays that stage's boss Gold, Starglass and Forge Shards, and has a ${Math.round(XGEAR*100)}% chance to drop gear with that stage's item level. Their builds add perks: Gold build +25% Gold, Tap and Glint builds +5% gear chance, Boss and Companion builds +25% power, Flare and Skill builds +50% Forge Shards. They leave your team while away.`)}</div>`;
   if(S.best<11)h+=`<div class="card"><p>Beat the stage 10 boss to unlock expeditions.</p></div>`;
@@ -3217,32 +3245,45 @@ function renderPanel0(){
   P.innerHTML=h;
   nests().forEach((n,k)=>{if(!n)return;reg('nt'+k,el=>{const m=nestLeft(k);if(m<=0){setText(el,'Ready to hatch!');if(!n._d){n._d=1;dirty=true}return}const hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;setText(el,hh?`${hh} h ${mm} min`:`${mm}:${String(ss).padStart(2,'0')}`)});reg('nc'+k,el=>setText(el,String(crackCost(k))))});
  }else if(tab==='comp'){tpInit();
-  const nS=slots(),UF=S.form.slice(0,nS).filter(id=>unlockedC(CI[id])&&!isAway(id)),fx=kinFx(UF),sn=ssNum();
-  h+=`<div class="kn-pre">${[0,1,2].map(k=>`<button data-tpi="${k}" class="${S.tpi===k?'on':''}">Team ${k+1}${S.tpb===k?'<i>Boss</i>':''}</button>`).join('')}<button class="kn-bt ${S.tpb>=0?'on':''}" data-tpb>${IC.shield}<span>Boss team<b>${S.tpb<0?'Off':'Team '+(S.tpb+1)}</b></span></button></div>`;
-  h+=`<div class="card kn-f ${teamEd?'tmed':''}"><div class="row"><h3>Team ${S.tpi+1} <span class="tag">${UF.length}/${nS}</span></h3><div class="tmb">${teamEd?'<button class="btn ghost" id="tmCx">Cancel</button><button class="btn grn" id="tmOk">Done</button>':'<button class="btn ghost" id="tmEd">Edit team</button>'}</div></div>${teamEd?'<p class="tmhint">Tap a companion to remove them, or use Add / Remove below. The first one leads.</p>':''}<div class="kn-slots">`;
+  // v65 Team screen: 1) your team (presets, slots, leader, active bonuses), 2) level up the team, 3) collection grid. Details live on each companion's page.
+  const nS=slots(),UF=S.form.slice(0,nS).filter(id=>unlockedC(CI[id])&&!isAway(id)),fx=kinFx(UF),sn=ssNum(),inT=id=>S.form.slice(0,nS).includes(id);
+  const canAsc=id=>{const X=cx(id);return X.st<5?X.sh>=STAR_NEED[X.st]:!X.aw&&X.sh>=AWK};
+  h+=`<div class="card kn-f tm-team ${teamEd?'tmed':''}"><div class="tm-hd"><h3>Your team</h3><div class="tm-pre">${[0,1,2].map(k=>`<button data-tpi="${k}" class="${S.tpi===k?'on':''}" aria-label="Team ${k+1}">${k+1}${S.tpb===k?`<i>${IC.shield}</i>`:''}</button>`).join('')}</div>${teamEd?'<button class="btn ghost" id="tmCx">Cancel</button><button class="btn grn" id="tmOk">Done</button>':'<button class="btn ghost" id="tmEd">Edit</button>'}</div>`;
+  if(teamEd)h+=`<p class="tmhint">Tap a companion below to add them, or a team slot to remove them. The first one leads.</p>`;
+  h+=`<div class="kn-slots">`;
   for(let i=0;i<6;i++){const id=S.form[i];if(i>=nS){h+=`<div class="kn-s x">${IC.lock}<small>Sixth Light</small></div>`;continue}
    if(id&&unlockedC(CI[id])){const c=COMPS[CI[id]],r=ROLE[id];h+=`<button class="kn-s f ${i===0?'ld':''} ${isAway(id)?'aw':''}" ${teamEd?`data-rm="${id}"`:`data-cd="${id}"`} aria-label="${esc(c.n)}">${i===0?`<i class="kn-cr">${CROWN}</i>`:''}${teamEd?'<i class="rmx">✕</i>':''}${portrait(id)}<span class="kn-ri" style="--c:${ROLES[r].c}">${ROLES[r].ic()}</span><b>${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</b>${cStars(cx(id).st)}</button>`}
    else h+=`<div class="kn-s e ${i===0?'ld':''}">${i===0?`<i class="kn-cr">${CROWN}</i>`:''}<small>${i===0?'Leader':'Empty'}</small></div>`}
   h+=`</div>`;
-  {const L=fx.lead;h+=L?`<div class="kn-lead" style="--c:${ROLES[L.r].c}"><i class="kn-cr">${CROWN}</i><div><b>${esc(COMPS[CI[L.id]].n)} leads · ${ROLES[L.r].n}</b><span>×${L.L.toFixed(2)} ${ROLES[L.r].lead}</span></div></div>`:`<div class="kn-lead off"><i class="kn-cr">${CROWN}</i><div><b>No leader yet</b><span>The first companion in your team leads it.</span></div></div>`}
-  if(ssOn())h+=`<p class="kn-ss" style="--c:${ROLES[ssRole(sn)].c}">${ROLES[ssRole(sn)].ic()}<span>Season ${sn}: <b>${ROLES[ssRole(sn)].n}s deal ×3 damage</b></span></p>`;
-  h+=`</div>`;
-  h+=`<div class="card kn-b"><div class="row"><h3>Team bonuses</h3>${hw('Team bonuses',`<b>Leader:</b> the first companion in your team leads it. Their role decides the Leader skill, and rarity, stars and awakening make it stronger.<br><b>Role pairs:</b> 2 or more of the same role give that role's bonus. 4 different roles give Full Circle.<br><b>Synergies:</b> put every member of a named group in your team.<br><b>Boss team:</b> pick one of your 3 teams to swap in for every boss fight.`)}</div>
+  {const L=fx.lead;h+=L?`<div class="kn-lead" style="--c:${ROLES[L.r].c}"><i class="kn-cr">${CROWN}</i><div><b>${esc(COMPS[CI[L.id]].n)} leads</b><span>×${L.L.toFixed(2)} ${ROLES[L.r].lead}</span></div></div>`:`<div class="kn-lead off"><i class="kn-cr">${CROWN}</i><div><b>No leader yet</b><span>The first companion in your team leads it.</span></div></div>`}
+  // only the bonuses that are on right now; the full list opens below
+  {const ch=[];for(const r of fx.pairs)ch.push(`<span class="tm-ch" style="--c:${ROLES[r].c}">${ROLES[r].ic()}${ROLES[r].n} pair +${Math.round(pairV(r)*100)}%</span>`);
+   if(fx.full)ch.push(`<span class="tm-ch" style="--c:#2fcfc0">${IC.up}Full Circle ×1.3</span>`);
+   for(const s of fx.syns){const sy=SYN.find(x=>x.id===s);ch.push(`<span class="tm-ch" style="--c:#1fa596">${IC.link||IC.up}${sy.n} ${synTxt(sy).replace(/ (companion|boss|tap|all) damage| spell power| Gold| egg drops/,'')}</span>`)}
+   if(ssOn())ch.push(`<span class="tm-ch" style="--c:${ROLES[ssRole(sn)].c}">${ROLES[ssRole(sn)].ic()}Season: ${ROLES[ssRole(sn)].n}s ×3</span>`);
+   h+=`<div class="tm-chs">${ch.length?ch.join(''):'<span class="tm-none">No team bonuses yet</span>'}</div><div class="tm-ft"><button class="tm-bt ${S.tpb>=0?'on':''}" data-tpb>${IC.shield}<span>Boss team: <b>${S.tpb<0?'Off':'Team '+(S.tpb+1)}</b></span></button><button class="tm-more" data-tmb>${tmBon?'Hide':'All'} bonuses ${tmBon?'▲':'▼'}</button></div>`}
+  if(tmBon)h+=`<div class="tm-bon"><div class="row"><b>Role pairs</b>${hw('Team bonuses',`<b>Leader:</b> the first companion in your team leads it. Their role decides the Leader skill, and rarity, stars and awakening make it stronger.<br><b>Role pairs:</b> 2 or more of the same role give that role's bonus. 4 different roles give Full Circle.<br><b>Synergies:</b> put every member of a named group in your team.<br><b>Boss team:</b> pick one of your 3 teams to swap in for every boss fight.`)}</div>
    <div class="kn-pairs">${RL.map(r=>{const n=fx.cnt[r]||0,on=n>=2;return`<span class="kn-p ${on?'on':''}" style="--c:${ROLES[r].c}">${ROLES[r].ic()}<b>${ROLES[r].n} ×${n}</b><small>${on?'+':'2 for +'}${Math.round(pairV(r)*100)}% ${ROLES[r].pair}</small></span>`}).join('')}<span class="kn-p full ${fx.full?'on':''}" style="--c:#2fcfc0">${IC.up}<b>Full Circle</b><small>4 roles: ×1.3 all damage</small></span></div>
    <div class="kn-sh">Synergies</div><div class="kn-syn">${SYN.slice().sort((a,b)=>b.ids.filter(x=>UF.includes(x)).length/b.ids.length-a.ids.filter(x=>UF.includes(x)).length/a.ids.length).map(sy=>{const on=fx.syns.includes(sy.id);return`<div class="kn-sy ${on?'on':''}"><div class="kn-sm">${sy.ids.map(id=>S.own[id]?`<span class="${UF.includes(id)?'in':''}">${portrait(id)}</span>`:'<span class="q">?</span>').join('')}</div><div class="kn-st"><b>${sy.n}</b><small>${synTxt(sy)}</small></div>${on?'<em>Active</em>':''}</div>`}).join('')}</div></div>`;
-  h+=`<div class="row" style="margin:6px 0 10px"><span class="st dark">${IC.paw}<b id="cdps"></b></span>${buyMode()}</div>`;
-  COMPS.map((c,i)=>i).filter(i=>unlockedC(i)).sort((a,b)=>(S.form.slice(0,nS).includes(COMPS[b].id)-S.form.slice(0,nS).includes(COMPS[a].id))||(CR[b]-CR[a])).forEach(i=>{const c=COMPS[i],r=ROLE[c.id];
-   const inF=S.form.slice(0,nS).includes(c.id);
-   h+=`<div class="card cc ${inF?'':'rest'}"><div class="row"><div class="who"><button class="pw pbtn" data-cd="${c.id}" aria-label="${esc(c.n)} details">${portrait(c.id)}<i class="lv g" id="cl${i}"></i></button><div><h3><button class="pbtn" data-cd="${c.id}" style="font:inherit;color:inherit">${esc(c.n)}</button></h3><p class="ti"><span class="kn-role sm" style="--c:${ROLES[r].c}">${ROLES[r].ic()}${ROLES[r].n}</span> <span class="kn-rar" style="--r:${RAR[CR[i]].c}">${RAR[CR[i]].n}</span> ${cStars(cx(c.id).st)} ${isAway(c.id)?'<span class="away">Away</span>':''} ${S.form[0]===c.id?'<span class="away" style="background:#d99a17">Leader</span>':''} ${(cx(c.id).st<5&&cx(c.id).sh>=STAR_NEED[cx(c.id).st])||(cx(c.id).st>=5&&!cx(c.id).aw&&cx(c.id).sh>=AWK)?'<span class="away" style="background:#9a62f0">Can ascend</span>':''}</p><div class="stats"><span class="st">${IC.paw}<b id="cv${i}"></b></span></div><p class="nx" id="cd${i}"></p></div></div>
-    <div class="acts">${buyBtn('bc'+i,'')}${isAway(c.id)?'<span class="tog">Away</span>':inF?(teamEd?`<button class="tog rmv" data-tog="${c.id}">Remove</button>`:'<span class="tog on">✓ In team</span>'):`<button class="tog" data-tog="${c.id}">+ Add to team</button>`}</div></div></div>`;
-  });
-  {const nf=COMPS.filter((c,i)=>!unlockedC(i));if(nf.length)h+=`<div class="ttl">Not found yet · ${COMPS.length-nf.length}/${COMPS.length}</div><div class="card"><div class="unf">${nf.map(c=>`<div class="uf"><div class="por" style="--e:${RAR[CR[CI[c.id]]].c};filter:brightness(.25) saturate(0)">${portrait(c.id).replace(/^<div class="por[^"]*"[^>]*>|<\/div>$/g,'')}</div><div><b>??? <span class="kn-role sm" style="--c:${ROLES[ROLE[c.id]].c}">${ROLES[ROLE[c.id]].ic()}${ROLES[ROLE[c.id]].n}</span> <span class="rn2" style="color:${RAR[CR[CI[c.id]]].c}">${RAR[CR[CI[c.id]]].n}</span></b><small>${srcTxt(c.id)}</small></div></div>`).join('')}</div></div>`}
+  h+=`</div>`;
+  // 2) level up: only companions in the team deal damage, so only they are here
+  const TI=teamEd?[]:S.form.slice(0,nS).filter(id=>unlockedC(CI[id])).map(id=>CI[id]);
+  if(!teamEd)h+=`<div class="card tm-up"><div class="row"><h3>Level up</h3><span class="st">${IC.paw}<b id="cdps"></b></span></div>${buyMode()}`;
+  if(!teamEd)h+=TI.length?TI.map(i=>{const c=COMPS[i];return`<div class="tm-r"><button class="pw pbtn" data-cd="${c.id}" aria-label="${esc(c.n)} details">${portrait(c.id)}<i class="lv g" id="cl${i}"></i></button><div class="tm-rn"><b>${esc(c.n)}</b><small id="cv${i}"></small><small class="nx" id="cd${i}"></small></div>${buyBtn('bc'+i,'')}</div>`}).join(''):'<p class="sub">Add companions to your team to level them up here.</p>';
+  if(!teamEd)h+=`</div>`;
+  // 3) collection: every companion as a tile; tap for details (or to add while editing)
+  const own=COMPS.map((c,i)=>i).filter(i=>unlockedC(i)).sort((a,b)=>(CR[b]-CR[a])||(S.cl[b]-S.cl[a])),nf=COMPS.map((c,i)=>i).filter(i=>!unlockedC(i)).sort((a,b)=>CR[a]-CR[b]);
+  h+=`<div class="card tm-col"><div class="row"><h3>Companions <span class="sub">${own.length}/${COMPS.length} found</span></h3></div><div class="tm-grid">`;
+  for(const i of own){const c=COMPS[i],id=c.id,r=ROLE[id],t=inT(id);
+   h+=`<button class="tm-t ${t?'in':''} ${isAway(id)?'aw':''}" ${teamEd?`data-tog="${id}"`:`data-cd="${id}"`} aria-label="${esc(c.n)}">${portrait(id)}<span class="kn-ri" style="--c:${ROLES[r].c}">${ROLES[r].ic()}</span>${t?'<i class="tm-in">✓</i>':teamEd?'<i class="tm-add">+</i>':''}${canAsc(id)?'<i class="tm-dot"></i>':''}<b>${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</b><small>${isAway(id)?'Away':'Lv '+S.cl[i]}</small></button>`}
+  for(const i of nf){const c=COMPS[i];h+=`<button class="tm-t q" data-src="${c.id}" aria-label="Not found yet"><span class="tm-qp" style="--r:${RAR[CR[i]].c}">?</span><b style="color:${RAR[CR[i]].c}">${RAR[CR[i]].n}</b><small>Not found</small></button>`}
+  h+=`</div></div>`;
   P.innerHTML=h;
-  reg('cdps',el=>setText(el,`Team ${fmt(dpsN())}/s`));
-  COMPS.forEach((c,i)=>{if(!unlockedC(i))return;reg('cl'+i,el=>setText(el,'Lv '+S.cl[i]));
+  reg('cdps',el=>setText(el,`${fmt(dpsN())}/s`));
+  for(const i of TI){reg('cl'+i,el=>setText(el,'Lv '+S.cl[i]));
    reg('cv'+i,el=>setText(el,fmt(cDps(i))+'/s'));
-   reg('cd'+i,el=>{const b=cB(i),L=S.cl[i];const nx=ms(L+b.n).mul(COMPS[i].b*(L+b.n)*starMul(i)*bondMul(i));setText(el,L===0?'Not hired yet':!b.n?`At level cap ${capOf(i)}: ascend ★ to raise it`:`Next ${fmt(nx)}/s (+${fmt(Decimal.max(0,nx.sub(cDps(i))))})${ms(L+b.n).gt(ms(L))?'  ×3 milestone!':''}`)});
-   regBuy('bc'+i,()=>cB(i))});
+   reg('cd'+i,el=>{const b=cB(i),L=S.cl[i];const nx=ms(L+b.n).mul(COMPS[i].b*(L+b.n)*starMul(i)*bondMul(i));setText(el,L===0?'Not hired yet':!b.n?'':`Next +${fmt(Decimal.max(0,nx.sub(cDps(i))))}/s${ms(L+b.n).gt(ms(L))?'  ×3 milestone!':''}`)});
+   regBuy('bc'+i,()=>cB(i))}
  }
  if(tab==='tree'){
   const tr=TREES.find(t=>t.id===treeTab),L=S.tree.l[S.tree.a];
@@ -3582,6 +3623,8 @@ $('#panel').addEventListener('click',e=>{
   if(f.includes(id))S.form=S.form.filter(x=>x!==id);
   else{if(f.length>=slots()){if(teamEd){toast('Team is full. Remove someone first.');return}teamSwap(id,f);return}S.form=[...f,id,...S.form.filter(x=>!f.includes(x)&&x!==id)];if(!teamEd)toast(`${COMPS[CI[id]].n} joined the team`)}
   dirty=true;return}
+ if(t.dataset.tmb!==undefined){tmBon=!tmBon;dirty=true;return}
+ if(t.dataset.src){toast(`Not found yet. ${srcTxt(t.dataset.src)}`);return}
  if(t.dataset.rm){if(!teamEd)return;S.form=S.form.filter(x=>x!==t.dataset.rm);dirty=true;return}
  if(t.id==='tmEd'){teamEd=true;teamSnap=S.form.slice();dirty=true;return}
  if(t.id==='tmCx'){if(teamSnap)S.form=teamSnap;teamEd=false;teamSnap=null;dirty=true;toast('Changes cancelled');return}
@@ -3725,7 +3768,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v64 2026-12-13';
+const GAME_V='v65 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
