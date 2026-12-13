@@ -1766,14 +1766,18 @@ function lootPos(f){const gy=gY()-14*K,tx=(f.it.k==='gear'&&lootStk()?.5:f.tx)*W
  const b=f.age-D;return{x:tx,y:gy-Math.abs(Math.sin(b*9))*16*K*Math.exp(-b*5)-(b>1?Math.max(0,Math.sin(T*3+f.ph))*3*K:0),air:0,rot:0}}
 let autoT=1;
 function autoTick(){const A=S.set,on=k=>A[k]!==false;
- if(R('wFlare')&&on('autoF')&&S.flare>=1&&en&&respawn<=0)fireFlare();
  if(R('wLoot')&&on('autoL')){if(lootStk()&&lootFx.some(f=>f.it.k==='gear'&&f.age>8))collectStack(true);else for(const f of lootFx.slice())if(f.age>8)collectLoot(f,true)}
  if(R('wEgg')&&on('autoE')){nests().forEach((n,k)=>{if(n&&nestLeft(k)<=0)hatch(k,false,true)});for(const t of['star','glow','wild'])while(eggs()[t]>0&&freeNest()>=0)nestPut(t)}
- let n=0;while(n<40){let bc=null,bf=null;
-  if(R('wUpg')&&on('autoW')){const c=wCost(S.wl);if(!bc||c.lt(bc)){bc=c;bf=()=>{S.wl++}}}
-  if(R('wComp')&&on('autoC'))COMPS.forEach((c,i)=>{if(!unlockedC(i)||!(S.cl[i]>0)||S.cl[i]>=capOf(i))return;const k=compCost(i,S.cl[i]);if(!bc||k.lt(bc)){bc=k;bf=()=>{S.cl[i]++}}});
-  if(R('wSpell')&&on('autoS'))SKILLS.forEach(sk=>{if(S.best<sk.u)return;const L=skL(sk),k=skCost(sk,L);if(!bc||k.lt(bc)){bc=k;bf=()=>{S.sl[sk.id]=L+1}}});
-  if(!bf||S.gold.lt(bc))break;S.gold=S.gold.sub(bc);bf();n++}}
+ // cheapest first, but in bulk: raise the cheapest item until its next level costs as much as the next-cheapest item.
+ // (One level at a time spent many minutes on cheap bench levels before the Warden got a single level.)
+ for(let n=0;n<40;n++){const it=[];
+  if(R('wUpg')&&on('autoW'))it.push({f:wCost,L:S.wl,lim:Infinity,set:v=>{S.wl=v}});
+  if(R('wComp')&&on('autoC'))COMPS.forEach((c,i)=>{if(!unlockedC(i)||!(S.cl[i]>0)||S.cl[i]>=capOf(i))return;it.push({f:L=>compCost(i,L),L:S.cl[i],lim:capOf(i)-S.cl[i],set:v=>{S.cl[i]=v}})});
+  if(R('wSpell')&&on('autoS'))SKILLS.forEach(sk=>{if(S.best<sk.u)return;it.push({f:L=>skCost(sk,L),L:skL(sk),lim:Infinity,set:v=>{S.sl[sk.id]=v}})});
+  if(!it.length)break;for(const x of it)x.c=x.f(x.L);it.sort((a,b)=>a.c.cmp(b.c));
+  const a=it[0];if(S.gold.lt(a.c))break;
+  let k=a.lim;if(it[1]){const tg=Decimal.max(it[1].c,S.gold.div(30*it.length));/* levels far below the budget are bought in one go */let lo=1,hi=1;while(hi<a.lim&&a.f(a.L+hi).lte(tg)){lo=hi;hi*=2}hi=Math.min(hi,a.lim);while(hi-lo>1){const m=Math.floor((lo+hi)/2);if(a.f(a.L+m-1).lte(tg))lo=m;else hi=m}k=lo}
+  const b=bulk(a.f,a.L,S.gold,'max',k);if(b.short||!b.n)break;S.gold=S.gold.sub(b.cost);a.set(a.L+b.n)}}
 function restoreLoot(){lootFx=[];lootQ().forEach(it=>spawnLootFx(it,0,0,true))}
 function drawLoot(){const stk=lootStk(),gl=stk?lootFx.filter(f=>f.it.k==='gear'&&f.age>=.75):[],lead=gl[0],nS=gl.length,rB=gl.reduce((a,f)=>Math.max(a,f.it.p.r),0);
  for(const f of lootFx){if(stk&&f.it.k==='gear'&&f.age>=.75&&f!==lead)continue;const isL=f===lead,p=lootPos(f),r=isL?rB:lootR(f.it),c=RAR[r].c,k=Math.max(.8,K)*(isL?1.35:1),gy=gY()-14*K;
@@ -2526,6 +2530,7 @@ function update(dt){
  specials(dt*(sty('kin')?1.5:1)*hm('collar')*(res('k',1)?1.25:1)*gm('specC')*(B.storm>0&&R('kEye')?2:1));
  if(respawn>0){respawn-=dt;if(respawn<=0){respawn=0;spawn()}}
  if(!en&&respawn<=0)spawn();
+ if(en&&respawn<=0&&S.flare>=1&&R('wFlare')&&S.set.autoF!==false)fireFlare();
  if(en){
   const d=dps(en.el,en.boss);if(d.gt(0))hit(d.mul(dt),'dps',d.mul(.25));
   if(B.rain>0){B.rainAcc+=dt*Math.min(40,hm('chal').mul(10*gm('rainD')).toNumber());const rm=spw(SKD('rain'));while(B.rainAcc>=1&&en){B.rainAcc--;tapAt(0,0,'rain',rm)}}
@@ -3776,7 +3781,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v65.2 2026-12-13';
+const GAME_V='v65.3 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
