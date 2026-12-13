@@ -2340,8 +2340,13 @@ const compCost=(i,L)=>Decimal.pow(1.095,Math.max(0,L-100)).mul(COMPS[i].c*(1+Mat
 const offMul=()=>gm('goldO')*RX('gIdle')*(res('g',2)?1.5:1)*(1+.25*hv('quilt'))*(1+hs('offl'))*(res('w',0)?1.5:1);
 const nextBossEl=()=>EL[(S.stage*7+3)%4];
 
-function bulk(costFn,L,gold,mode){
- if(mode==='max'){let n=0,c=D0;while(n<5000){const k=costFn(L+n),c2=c.add(k);if(c2.gt(gold))break;c=c2;n++}if(!n)return{n:1,cost:costFn(L),short:true};return{n,cost:c,short:false}}
+function bulk(costFn,L,gold,mode,lim=Infinity){
+ if(mode==='max'){gold=D(gold);let n=0,c=D0;
+  // exact for the first 200 levels, then geometric chunks (costs grow by a fixed ratio there) so Max has no level cap
+  while(n<200&&n<lim){const c2=c.add(costFn(L+n));if(c2.gt(gold))break;c=c2;n++}
+  if(n===200&&n<lim){let m=64;while(m>=1){if(n+m>lim){m=Math.floor(m/2);continue}const a=costFn(L+n),z=costFn(L+n+m),r=z.div(a).pow(1/m),sm=r.sub(1).abs().lt(1e-9)?a.mul(m):a.mul(r.pow(m).sub(1)).div(r.sub(1)),c2=c.add(sm);
+   if(c2.lte(gold)&&sm.gte(a)){c=c2;n+=m;m*=2}else m=Math.floor(m/2)}}
+  if(!n)return{n:1,cost:costFn(L),short:true};return{n,cost:c,short:false}}
  let c=D0;for(let j=0;j<mode;j++)c=c.add(costFn(L+j));return{n:mode,cost:c,short:D(gold).lt(c)};
 }
 
@@ -3136,7 +3141,7 @@ function pDetail(p){const E=geq(),cu=E[p.s]!=null&&E[p.s]!==p.u?pieceBy(E[p.s]):
 function buyBtn(id,label){return`<button class="buy" id="${id}" data-a="${id}"><span id="${id}-l">${label}</span><small id="${id}-c"></small></button>`}
 function regBuy(id,getB){reg(id,el=>{const b=getB();if(b.cap){setText(document.getElementById(id+'-l'),'Level cap');setText(document.getElementById(id+'-c'),'Ascend ★ to raise');el.disabled=true;el.classList.remove('can');return}const l=document.getElementById(id+'-l'),c=document.getElementById(id+'-c');setText(l,'+'+b.n+(b.n>1?' levels':' level'));setText(c,fmt(b.cost)+' Gold');const can=S.gold.gte(b.cost);el.disabled=!can;el.classList.toggle('can',can)})}
 const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
-const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy);if(S.cl[i]+b.n>cap){let c=D0;for(let L=S.cl[i];L<cap;L++)c=c.add(compCost(i,L));return{n:cap-S.cl[i],cost:c,short:S.gold.lt(c)}}return b};
+const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy,cap-S.cl[i]);if(S.cl[i]+b.n>cap){let c=D0;for(let L=S.cl[i];L<cap;L++)c=c.add(compCost(i,L));return{n:cap-S.cl[i],cost:c,short:S.gold.lt(c)}}return b};
 
 // a rebuild of the same view keeps the scroll position exactly (the browser's scroll anchoring nudged it down on every new best)
 function renderPanel(){const P=$('#panel'),k0=P._t,y=P.scrollTop;if(open)unlOpen();renderPanel0();if(open){const c=unlCardHtml();if(c)P.insertAdjacentHTML('afterbegin',c)}if(P._t===k0&&P.scrollTop!==y)P.scrollTop=y}
@@ -3768,7 +3773,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v65 2026-12-13';
+const GAME_V='v65.1 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -4003,7 +4008,7 @@ window.WEV=x=>eval(x);// test hook: read game internals (state is already open t
 window.WLG={ORD,CLD,DEEDS,dReach,dTier,dReady,lgXP,lgLvOf,lgClaim,lgTick,lgInit,lgDmg,lgGold,LGP,lgReady};
 window.WSS={ssXP,ssTierOf,ssClaimable,ssClaim,ssQs,ssQp,ssTh,ssNum,LB,go:t=>{tab=t;open=true;dirty=true;buildTabs()},dirty:()=>{dirty=true},save};
 window.WT={rampK,kinFx,ROLE,ROLES,SYN,ldPow,pityLeft,pityPick,eggPool,eggPick,get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,setFRX,skCost,SKILLS,skL,spellDps,upt,oilF,set SPAVG(v){SPAVG=v},get SPAVG(){return SPAVG},TREES,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
- buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
+ buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max',capOf(i)-S.cl[i]);if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
 }
 </script>
 </body>
