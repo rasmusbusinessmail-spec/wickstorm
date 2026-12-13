@@ -1176,6 +1176,7 @@ nav#tabs button.nw{position:relative}
 .tm-t.q{background:#3a2a1c;border-color:#5a4029}.tm-t.q small{color:#a88f6a}
 .tm-qp{width:100%;max-width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--r);background:#24170e;border:2px solid color-mix(in srgb,var(--r) 50%,#24170e)}
 .tm-dl .row{gap:8px}.tm-dl .nx{margin:0;flex:1}
+.tg.lk span small{display:flex;align-items:center;gap:4px;font-size:12px;opacity:.75;margin-top:2px}.tg.lk span small svg{width:12px;height:12px}.tg.lk span{display:flex;flex-direction:column}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -2218,6 +2219,7 @@ const spw=s=>skPow().mul(Decimal.pow(SKG,skL(s)-1));
 // they count at their average (1-u)+u·M, where u is the share of time the spell runs with steady casting, limited by Oil.
 let SPAVG=0;
 const SPB={sun:'spot',rain:'rain',gold:'gh',storm:'storm',frenzy:'frenzy',still:'still',mom:'mom'};
+const AUTOREQ={autoW:'wUpg',autoC:'wComp',autoS:'wSpell',autoF:'wFlare',autoL:'wLoot',autoE:'wEgg',autoSk:'lAuto'};// setting → skill-tree node that makes it work
 const castF=()=>R('lAuto')?1:.5;// without AUTO, assume about half the casts by hand
 function oilF(){let need=0;for(const s of SKILLS)if(S.best>=s.u)need+=oilCost(s)/cdOf(s);need*=1-.02*R('lSecond');return need>0?Math.min(1,oilRegen()*(R('lFlow')?1.5:1)/need):1}
 function upt(id){if(id==='mom')return 0;const s=SKD(id);if(!s||S.best<s.u)return 0;return Math.min(1,(id==='sun'?5:durOf(s))/cdOf(s))*oilF()*castF()}
@@ -3121,7 +3123,7 @@ $('#lbBtn').onclick=()=>{open=!(open&&tab==='lb');tab='lb';dirty=true;buildTabs(
 $('#sBtn').onclick=()=>{szJump=true;open=!(open&&tab==='season');tab='season';dirty=true;buildTabs()};
 $('#mBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='m');tab='quest';qView='m';dirty=true;buildTabs()};
 $('#menuBtn').onclick=()=>{open=!(open&&tab==='more');tab='more';dirty=true;buildTabs()};
-$('#autoBtn').onclick=()=>{if(!R('lAuto')){toast('Learn Clockwork Wick in the Lantern skill tree to unlock AUTO');return}S.set.autoSk=!S.set.autoSk};
+$('#autoBtn').onclick=()=>{if(!R('lAuto')){toast('AUTO needs Clockwork Wick in the Lantern skill tree');treeTab='l';open=true;tab='tree';dirty=true;buildTabs();return}S.set.autoSk=!S.set.autoSk};
 addEventListener('resize',()=>document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px'));
 function buildSkills(){
  $('#skills').innerHTML=SKILLS.filter(s=>S.best>=s.u).map((s,i)=>`<button class="sk" style="--pc:${TREES.find(t=>t.id===SPP[s.id]).col}" data-sk="${s.id}" title="${s.n}: ${esc(s.d(skPow()))} Key ${i+1}" aria-label="${s.n}">${SKI[s.id]}<i class="t" id="skt-${s.id}"></i><i class="oc" id="sko-${s.id}"></i><b id="skc-${s.id}">${SKSH[s.id]}</b></button>`).join('');$('#skills').classList.toggle('many',SKILLS.filter(s=>S.best>=s.u).length>4);
@@ -3573,7 +3575,7 @@ function renderPanel0(){
   h+=`<div class="ttl">Feedback</div><div class="card"><p>Found a bug, or have an idea to make the game better? Tell us. Every message is read.</p><div class="fbb">${FBK.map(([k,n])=>`<button class="btn ghost" data-fb="${k}">${n}</button>`).join('')}</div></div>`;
   h+=`<div class="ttl">Power breakdown</div><div class="card"><table id="pb"></table></div>`;
   h+=`<div class="ttl">Settings</div><div class="card">
-   ${[['snd','Sound'],['vib','Vibration on crits and bosses (phones that support it)'],['autoBoss','Retry a failed boss automatically'],['autoW','Auto-upgrade Warden (Apprentice)'],['autoC','Auto-upgrade companions (Quartermaster)'],['autoS','Auto-upgrade spells (Spellwright)'],['autoF','Auto-Flare (Steady Flame)'],['autoL','Auto-pick up loot (Magpie)'],['autoE','Auto-hatch eggs (Hatchkeeper)'],['autoSk','Auto-cast skills (needs Clockwork Wick)']].map(([k,n])=>`<div class="tg"><span>${n}</span><button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}" aria-label="${n}"></button></div>`).join('')}</div>`;
+   ${[['snd','Sound'],['vib','Vibration on crits and bosses (phones that support it)'],['autoBoss','Retry a failed boss automatically'],['autoW','Auto-upgrade Warden (Apprentice)'],['autoC','Auto-upgrade companions (Quartermaster)'],['autoS','Auto-upgrade spells (Spellwright)'],['autoF','Auto-Flare (Steady Flame)'],['autoL','Auto-pick up loot (Magpie)'],['autoE','Auto-hatch eggs (Hatchkeeper)'],['autoSk','Auto-cast skills (Clockwork Wick)']].map(([k,n])=>{const nd=NODE[AUTOREQ[k]];if(nd&&!R(nd.id)){const tr=TREES.find(t=>t.id===nd.tree);return`<div class="tg lk"><span>${n}<small>${IC.lock} Learn ${nd.n} in the ${tr.n} skill tree</small></span><button class="btn ghost" data-golk="${nd.tree}">Unlock</button></div>`}return`<div class="tg"><span>${n}</span><button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}" aria-label="${n}"></button></div>`}).join('')}</div>`;
   h+=`<div class="ttl">Stats</div><div class="card"><table id="stt"></table></div>`;
   h+=`<div class="ttl">Save</div><div class="card"><p>The game saves in this browser every 10 seconds. Copy a save code to move it to another browser.</p>
    <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start"><button class="btn ghost" id="exp">Show save code</button><button class="btn ghost" id="imp">Load a save code</button><button class="btn ghost" id="wipe" style="background:linear-gradient(#f07a62,#e0503f);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #8e2318">Start over</button></div><div id="sbox"></div></div>`;
@@ -3688,6 +3690,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.et){const e=ETREE.find(x=>x.id===t.dataset.et),l=E(e.id),c=etCost(e,l);if(l<e.max&&S.emb.gte(c)){S.emb=S.emb.sub(c);S.et[e.id]=l+1;sfx('buy');dirty=true}return}
  if(t.id==='etReset'){let back=0;ETREE.forEach(e=>{for(let l=0;l<E(e.id);l++)back+=etCost(e,l)});S.emb=S.emb.add(back);S.et={};dirty=true;toast(`Refunded ${back} Embers`);return}
  if(t.id==='rekBtn'){const e=runEmb();if(!e.gt(0))return;modal(`<h2>Rekindle?</h2><p>You will get <b>${fmt(e)} Embers</b> and restart from stage ${rekStart()}. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay.</p>`,[['Not yet','ghost',null],['Rekindle','',()=>rekindle()]]);return}
+ if(t.dataset.golk){treeTab=t.dataset.golk;open=true;tab='tree';dirty=true;buildTabs();return}
  if(t.dataset.set){const k=t.dataset.set;S.set[k]=!S.set[k];t.setAttribute('aria-checked',S.set[k]);if(k==='snd'&&S.set.snd)audioInit();return}
  if(t.id==='exp'){$('#sbox').innerHTML=`<textarea id="code" readonly></textarea><button class="btn ghost" id="copy" style="margin-top:6px">Copy</button>`;$('#code').value=exportCode();return}
  if(t.id==='copy'){navigator.clipboard.writeText($('#code').value).then(()=>toast('Copied'),()=>{$('#code').select();toast('Select and copy the code')});return}
@@ -3773,7 +3776,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v65.1 2026-12-13';
+const GAME_V='v65.2 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
