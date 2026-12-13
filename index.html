@@ -630,18 +630,46 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 .crt{width:72px;height:72px;flex:none;margin-right:10px;animation:crb 2.4s ease-in-out infinite}.crt svg{width:100%;height:100%}
 @keyframes crb{50%{transform:translateY(-4px) rotate(-3deg)}}
 .crate .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
-.pond{overflow:hidden}.pwater{height:90px;margin:-10px -12px 10px;background:linear-gradient(#5fb0d9,#2a6a9a);position:relative;overflow:hidden}
-.pwater:before{content:'';position:absolute;left:-10%;right:-10%;top:10px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 30px,transparent 30px 70px);animation:wv 4s linear infinite}
-@keyframes wv{to{transform:translateX(70px)}}
-.ripple{position:absolute;left:50%;top:55%;width:40px;height:12px;margin-left:-20px;border:2px solid rgba(255,255,255,.5);border-radius:50%;animation:rp 2s ease-out infinite}
-@keyframes rp{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
-.bob{position:absolute;left:50%;top:45%;width:16px;height:22px;margin-left:-8px;border-radius:50% 50% 45% 45%;background:linear-gradient(#ff5a4a 50%,#fff 50%);border:2px solid #3a2414;animation:bb 1.6s ease-in-out infinite}
-.bob.bite{animation:bt .25s ease-in-out infinite}
-@keyframes bb{50%{transform:translateY(3px)}}@keyframes bt{50%{transform:translateY(8px) rotate(10deg)}}
-.baits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.bait{border:3px solid var(--wood0);border-radius:12px;background:#fbf1da;padding:7px 4px;display:flex;flex-direction:column;gap:2px;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.3);font-family:'Nunito',sans-serif;color:var(--ink)}
-.bait b{font:500 15px 'Fredoka',sans-serif}.bait small{font-size:11px;color:var(--inkm);text-align:center}.bait span{font:500 12px 'Fredoka',sans-serif;color:#b0451f}
-#reelB.go{animation:cpop .6s infinite}
+.pd-wrap{overflow:hidden;padding-top:0}.pd-sc{display:block;width:calc(100% + 24px);height:130px;margin:0 -12px 6px}
+.pd-wv{animation:pdwv 4s linear infinite}@keyframes pdwv{to{transform:translateX(40px)}}
+.pd-sw{animation:pdsw 14s linear infinite}.pd-sw.b{animation-duration:19s;animation-delay:-7s}@keyframes pdsw{from{transform:translateX(380px)}to{transform:translateX(-40px)}}
+.pd-bob{animation:pdbb 1.8s ease-in-out infinite}.pd-bob.bite{animation:pdbt .3s ease-in-out infinite}
+@keyframes pdbb{50%{transform:translateY(2px)}}@keyframes pdbt{50%{transform:translateY(5px) rotate(12deg)}}
+.pd-ex{animation:pdex .7s ease-in-out infinite}@keyframes pdex{50%{transform:translateY(-3px)}}
+.pd-rip{animation:pdrp 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pdrp{from{transform:scale(.5);opacity:1}to{transform:scale(2.4);opacity:0}}
+.pd-hd{align-items:center;margin-bottom:6px}
+.pd-rods{display:flex;flex-direction:column;gap:6px}
+.pd-rod{display:flex;align-items:center;gap:8px;border:3px solid var(--wood0);border-radius:12px;background:#fbf1da;padding:6px 8px;color:var(--ink);font-family:'Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25);width:100%;text-align:left}
+.pd-rod>b{font:500 14px 'Fredoka',sans-serif;flex:none;width:44px}
+.pd-rod.lk{opacity:.6}.pd-rod.lk small{font-size:12.5px;color:var(--inkm)}
+.pd-rod.bite{background:linear-gradient(#ffe58a,#ffbf3a);animation:cpop .8s infinite}.pd-rod.bite span{font:500 15px 'Fredoka',sans-serif;color:#5a2a08}
+.pd-bt{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;min-width:0}
+.pd-b{border:2px solid var(--wood0);border-radius:10px;background:#fff7e6;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink);font-family:'Nunito',sans-serif;min-width:0}
+.pd-b b{font:500 13.5px 'Fredoka',sans-serif}.pd-b small{font-size:10.5px;color:var(--inkm);white-space:nowrap}
+.pd-b span{font:500 12px 'Fredoka',sans-serif;color:#b0451f;display:flex;align-items:center;gap:2px}.pd-b span .ico{width:13px;height:13px}
+.pd-btns{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.pd-b.fly{background:#fff1c9}.pd-b.star{background:#efe6ff}.pd-b:disabled{opacity:.45}
+.pd-w{flex:1;min-width:0}.pd-w small{font-size:12px;color:var(--inkm)}
+.pd-pb{height:10px;border-radius:6px;background:#e3d3b2;overflow:hidden;border:1.5px solid var(--wood0);margin-bottom:3px}.pd-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fa3d6,#7fd0f0)}
+.pd-all{display:flex;gap:6px;margin-top:8px}.pd-all .btn{flex:1}
+.pd-log{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.pd-fc{display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--wood0);border-radius:10px;background:#efe3c8;padding:5px 3px;opacity:.7;text-align:center}
+.pd-fc.got{background:#fff7e6;opacity:1;box-shadow:inset 0 -3px 0 var(--r)}
+.pd-fc .pd-fish{width:54px;height:34px}.pd-fc b{font:500 12.5px 'Fredoka',sans-serif;color:var(--ink)}.pd-fc small{font-size:10.5px;color:var(--inkm)}
+.pd-sub{margin-top:8px}
+#pdx{position:fixed;inset:0;z-index:12;background:rgba(6,14,24,.78);display:flex;align-items:center;justify-content:center;padding:16px;touch-action:none;user-select:none}
+.pd-card{width:min(340px,100%);background:linear-gradient(#24415c,#132a40);border:3px solid #0a1826;border-radius:18px;padding:16px;text-align:center;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+.pd-card small{font:500 13px 'Fredoka',sans-serif;color:#a9d6ef}.pd-card h2{margin:2px 0 6px;color:#fff}
+.pd-sil .pd-fish{width:110px;height:70px;animation:pdsh .18s ease-in-out infinite}@keyframes pdsh{50%{transform:translate(3px,-2px) rotate(-4deg)}}
+.pd-bar{position:relative;height:30px;border-radius:15px;background:#0b1b2a;border:3px solid #050d16;margin:12px 4px 8px;overflow:hidden}
+.pd-z{position:absolute;top:0;bottom:0;background:#3fae5a}.pd-p{position:absolute;top:0;bottom:0;background:#ffd24a;box-shadow:0 0 10px #ffd24a}
+.pd-n{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 6px #fff}
+.pd-h{font-size:13px;color:#cfe6f5;margin:0}
+.pd-res{background:linear-gradient(#2a3f58,#16263a);box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px var(--r)}
+.pd-big .pd-fish{width:150px;height:94px;animation:hpop .5s ease-out}
+.pd-q{display:inline-block;padding:2px 10px;border-radius:10px;background:#3fae5a;color:#fff!important}.pd-q.q4{background:#e0a526;color:#3a2414!important}.pd-q.q1{background:#8a5a5a}
+.pd-rar{color:var(--r);font-weight:800}.pd-tag{font:500 11px 'Fredoka',sans-serif;font-style:normal;background:#ff6a3d;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px}
+.pd-pay{color:#ffe7a8;font-weight:700}
 .wtf{width:100%;font-size:12.5px;border-collapse:collapse;table-layout:fixed}.wtf td{white-space:normal!important;overflow-wrap:anywhere}.wtf td:first-child{width:28%}.wtf td:nth-child(2){width:24%}.wtf td{padding:4px 3px;border-bottom:1px solid rgba(0,0,0,.08);color:var(--inkm)}.wtf tr.got td:first-child{color:var(--ink);font-weight:700}.wtf tr:not(.got) td:first-child{color:#a8946f}
 .tfc{font-size:12.5px;color:#2f7a4a;font-weight:700;margin-top:3px}.tfc svg{width:14px;height:14px;vertical-align:-2px}
 .tn.hasc:after{content:'';position:absolute;right:6px;top:2px;width:16px;height:16px;border-radius:50%;background:#4fc48a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='4' cy='6' r='1.6' fill='%23fff'/%3E%3Ccircle cx='12' cy='6' r='1.6' fill='%23fff'/%3E%3Ccircle cx='8' cy='4' r='1.6' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat;border:2px solid #1d120b}
@@ -1927,10 +1955,75 @@ function expMigrate(){for(const k of['moss','cave','peak','ruin']){const e=S.exp
 
 /* ---------- finding companions ---------- */
 const CRW=[40,28,18,9,4,1];
-const BAIT=[{id:'worm',n:'Worm',sub:'Gold',t:20,cc:.06,w:[50,30,15,5,0,0]},{id:'fly',n:'Glowfly',sub:'Forge Shards',t:120,cc:.35,w:[25,30,25,13,6,1]},{id:'star',n:'Starfly',sub:'Starglass',t:300,cc:1,w:[5,15,30,25,17,8]}];
-const baitCost=b=>b.id==='worm'?{gold:GOLD(Math.max(1,S.best)).mul(goldMul()).mul(25)}:b.id==='fly'?{fs:3}:{gems:120};
-const POND_U=200;const qL=()=>QUESTS0.filter(q=>q.id!=='fish'||S.best>=POND_U);
-const pondReady=()=>S.pond&&Date.now()>=S.pond.end;
+// Pond 2.0: up to 3 rods, free worms, species to log, a timing reel for double rewards, and "Reel all" for idle play
+const BAIT=[{id:'worm',n:'Worm',t:120,cc:.02,w:[50,30,15,5,0,0],fw:[58,28,10,3,.9,.1]},{id:'fly',n:'Glowfly',t:300,cc:.25,w:[25,30,25,13,6,1],fw:[15,30,30,17,6.5,1.5]},{id:'star',n:'Starfly',t:300,cc:1,w:[5,15,30,25,17,8],fw:[0,10,30,32,20,8]}];
+const BI={};BAIT.forEach(b=>BI[b.id]=b);
+const baitCost=b=>b.id==='worm'?{}:b.id==='fly'?{fs:3}:{gems:120};
+const baitOk=b=>{const c=baitCost(b);return!(c.fs&&S.fs<c.fs||c.gems&&S.gems<c.gems)};
+const baitTxt=b=>{const c=baitCost(b);return c.fs?c.fs+' Forge Shards':c.gems?c.gems+' Starglass':'Free'};
+const baitIco=b=>{const c=baitCost(b);return c.fs?FSI+c.fs:c.gems?GEMI+c.gems:'Free'};
+const POND_U=200,RODU=[200,400,800];const qL=()=>QUESTS0.filter(q=>q.id!=='fish'||S.best>=POND_U);
+const rods=()=>{if(!Array.isArray(S.rods))S.rods=[];while(S.rods.length<3)S.rods.push(null);return S.rods};
+const rodOpen=k=>S.best>=RODU[k];
+const rodReady=k=>{const r=rods()[k];return!!r&&Date.now()>=r.end};
+const pondReady=()=>[0,1,2].filter(rodReady).length;
+const FISH=[
+ {id:'minnow',n:'Mudminnow',r:0,c:'#a08c66',f:'#6f5d3e',kg:[.05,.3]},
+ {id:'perch',n:'Reedperch',r:0,c:'#8fbf5e',f:'#4e7d33',kg:[.2,1.2],p:'stripe'},
+ {id:'carp',n:'Copper Carp',r:1,c:'#d9893a',f:'#8a4a14',kg:[1,6]},
+ {id:'glass',n:'Glassfin',r:1,c:'#bfe9f5',f:'#5aa7c0',kg:[.3,2],p:'glass'},
+ {id:'trout',n:'Lantern Trout',r:2,c:'#ffb347',f:'#c96a12',kg:[1,8],p:'glow'},
+ {id:'pike',n:'Moss Pike',r:2,c:'#6f9a52',f:'#3e5f2a',kg:[3,18],sh:'long',p:'spot'},
+ {id:'eel',n:'Static Eel',r:3,c:'#f5df4a',f:'#8a7a10',kg:[2,15],sh:'eel'},
+ {id:'puff',n:'Bramble Puffer',r:3,c:'#d27aa8',f:'#8a3a66',kg:[.5,4],sh:'round'},
+ {id:'moon',n:'Moonscale',r:4,c:'#cdd6ff',f:'#7a86d0',kg:[4,25],p:'glow'},
+ {id:'sturg',n:'Ember Sturgeon',r:4,c:'#d4553a',f:'#7a2414',kg:[20,120],sh:'long',p:'spot'},
+ {id:'mon',n:'Gilded Monarch',r:5,c:'#ffd84a',f:'#b07a10',kg:[10,60],p:'glow'},
+ {id:'whisk',n:'Elder Whiskerfin',r:5,c:'#6a7a9a',f:'#2a3450',kg:[60,400],sh:'cat'}];
+const FI={};FISH.forEach(f=>FI[f.id]=f);
+const FKILL=[10,20,40,80,160,320],FFS=[0,0,1,3,8,20],FGEM=[0,0,0,4,12,40];
+const kgTxt=kg=>kg<1?Math.round(kg*1000)+' g':kg<10?kg.toFixed(1)+' kg':Math.round(kg)+' kg';
+function fishSvg(f,sil){const o='stroke="#3a2414" stroke-width="1.6" stroke-linejoin="round"',c=sil?'#1d2a3a':f.c,fn=sil?'#0f1824':f.f,ey=sil?'':'<circle cx="15" cy="18" r="2.6" fill="#fff" stroke="#3a2414" stroke-width="1"/><circle cx="14.4" cy="18" r="1.3" fill="#1a0f08"/>';
+ let b;
+ if(f.sh==='eel')b=`<path d="M6 20C14 9 22 31 32 20S50 10 60 20" fill="none" stroke="#3a2414" stroke-width="11" stroke-linecap="round"/><path d="M6 20C14 9 22 31 32 20S50 10 60 20" fill="none" stroke="${c}" stroke-width="7.6" stroke-linecap="round"/><path d="M20 14C26 10 32 13 36 15" fill="none" stroke="${fn}" stroke-width="2"/>${sil?'':'<circle cx="9" cy="18" r="1.8" fill="#1a0f08"/>'}`;
+ else if(f.sh==='round')b=`<path d="M44 20L58 11L55 20L58 29z" fill="${fn}" ${o}/>${sil?'':[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*6.283;return`<path d="M${(28+13*Math.cos(a)).toFixed(1)} ${(20+13*Math.sin(a)).toFixed(1)}L${(28+18*Math.cos(a)).toFixed(1)} ${(20+18*Math.sin(a)).toFixed(1)}" stroke="#3a2414" stroke-width="1.6"/>`}).join('')}<circle cx="28" cy="20" r="14" fill="${c}" ${o}/>${sil?'':'<circle cx="21" cy="17" r="2.6" fill="#fff" stroke="#3a2414" stroke-width="1"/><circle cx="20.4" cy="17" r="1.3" fill="#1a0f08"/>'}`;
+ else{const sy=f.sh==='long'?.78:1,tr=`transform="translate(0 ${(20*(1-sy)).toFixed(1)}) scale(1 ${sy})"`;
+  b=`<g ${tr}><path d="M50 20L62 9L59 20L62 31z" fill="${fn}" ${o}/><path d="M22 9Q31 0 40 9z" fill="${fn}" ${o}/><path d="M6 20C12 7 40 5 51 20C40 35 12 33 6 20z" fill="${c}" ${o} ${f.p==='glass'&&!sil?'fill-opacity=".7"':''}/>`
+  +(sil?'':f.p==='stripe'?'<path d="M22 11V29M30 10V30M38 12V28" stroke="'+fn+'" stroke-width="2.4" stroke-opacity=".55"/>':f.p==='spot'?`<circle cx="26" cy="15" r="2.2" fill="${fn}"/><circle cx="34" cy="23" r="2.6" fill="${fn}"/><circle cx="41" cy="16" r="1.8" fill="${fn}"/><circle cx="24" cy="25" r="1.6" fill="${fn}"/>`:f.p==='glass'?'<path d="M16 20H46M24 14V26M32 13V27M40 15V25" stroke="#5aa7c0" stroke-width="1.2" stroke-opacity=".8"/>':f.p==='glow'?'<circle cx="31" cy="20" r="6" fill="#fff" fill-opacity=".45"/>':'')
+  +`<path d="M24 22Q30 28 34 23" fill="${fn}" fill-opacity=".6"/>`+(f.sh==='cat'&&!sil?'<path d="M8 22Q2 26 1 33M9 21Q3 21 0 25" fill="none" stroke="#3a2414" stroke-width="1.3"/>':'')+ey+'</g>'}
+ return`<svg class="pd-fish" viewBox="0 0 64 40">${f.p==='glow'&&!sil?`<circle cx="32" cy="20" r="19" fill="${f.c}" fill-opacity=".25"/>`:''}${b}</svg>`}
+function fishRoll(b){const tw=b.fw.reduce((a,x)=>a+x,0);let r=Math.random()*tw,k=0;while(k<5&&r>=b.fw[k]){r-=b.fw[k];k++}const L=FISH.filter(f=>f.r===k),f=L[Math.floor(Math.random()*L.length)];return{f,kg:f.kg[0]*Math.pow(f.kg[1]/f.kg[0],Math.pow(Math.random(),1.6))}}
+function fishPay(f,q){const g=GOLD(Math.max(1,S.stage)).mul(goldMul()).mul(FKILL[f.r]*q),fs=Math.round(FFS[f.r]*q),gm=Math.round(FGEM[f.r]*q);S.gold=S.gold.add(g);S.fs+=fs;S.gems+=gm;return{g,fs,gm}}
+function fishLog(f,kg){const L=S.fl||(S.fl={}),e=L[f.id],kgr=Math.round(kg*1000)/1000;L[f.id]={n:(e?e.n:0)+1,kg:Math.max(kgr,e?e.kg:0)};return{nw:!e,rec:!!e&&kgr>e.kg}}
+const payTxt=p=>[`+${fmt(p.g)} Gold`,p.fs?`+${p.fs} Forge Shards`:'',p.gm?`+${p.gm} Starglass`:''].filter(Boolean).join(' · ');
+// a water companion on the line; repeats give shards, and bad luck is capped like eggs
+function pondComp(b){const pool=COMPS.filter(c=>SRC[c.id]==='pond').map(c=>c.id),id=pityPick('pond',pool,()=>pickFrom(pool,b.w));if(findComp(id))return{id,nw:1};cx(id).sh+=5;return{id,nw:0}}
+function castRod(k,bid,quiet){const b=BI[bid],R=rods();if(!b||!rodOpen(k)||R[k]||S.best<POND_U)return false;
+ if(!baitOk(b)){if(!quiet)toast(`Not enough ${baitTxt(b).replace(/^\d+ /,'')}`);return false}const c=baitCost(b);if(c.fs)S.fs-=c.fs;if(c.gems)S.gems-=c.gems;
+ const du=b.t*1000*Math.max(.4,1-hs('pond'));R[k]={b:bid,end:Date.now()+du,dur:du};if(!quiet)sfx('skill');dirty=true;return true}
+function castAll(bid){let n=0;for(let k=0;k<3;k++)if(castRod(k,bid,1))n++;if(n){sfx('skill');toast(`Cast ${n} ${BI[bid].n.toLowerCase()}${n>1?'s':''}`);save()}else toast('No free rod')}
+function reelAll(){const R=rods();let g=D0,fs=0,gm=0,n=0;const nf=[],comp=[];
+ for(let k=0;k<3;k++){if(!rodReady(k))continue;const b=BI[R[k].b]||BAIT[0];R[k]=null;n++;S.st.fish=(S.st.fish||0)+1;
+  if(Math.random()<b.cc)comp.push(pondComp(b));else{const {f,kg}=fishRoll(b),p=fishPay(f,1);g=g.add(p.g);fs+=p.fs;gm+=p.gm;if(fishLog(f,kg).nw)nf.push(f.n)}
+  castRod(k,b.id,1)}
+ if(!n)return;sfx('buy');dirty=true;save();
+ const cs=comp.filter(c=>!c.nw).map(c=>`${COMPS[CI[c.id]].n} +5 shards`);
+ toast(`Reeled in ${n}: ${payTxt({g,fs,gm})}${nf.length?` · New fish: ${nf.join(', ')}`:''}${cs.length?' · '+cs.join(', '):''}`);
+ const nc=comp.find(c=>c.nw);if(nc)newCompModal(nc.id,'Caught at the Pond!')}
+let pdG=null,pdRe='';
+function reelRod(k){if(!rodReady(k)||pdG)return;const R=rods(),b=BI[R[k].b]||BAIT[0];R[k]=null;S.st.fish=(S.st.fish||0)+1;dirty=true;
+ if(Math.random()<b.cc){const c=pondComp(b);save();if(c.nw){newCompModal(c.id,`Caught at the Pond with a ${b.n}!`);return}const i=CI[c.id];sfx('flare');modal(`<div class="hnew"><div class="por big" style="--e:${RAR[CR[i]].c}">${portrait(c.id).replace(/^<div class="por[^"]*"[^>]*>|<\/div>$/g,'')}</div><h2>${esc(COMPS[i].n)} again!</h2><p>+5 shards</p></div>`,[['Nice','',null]]);return}
+ const {f,kg}=fishRoll(b),zw=.34-.035*f.r,pw=.1-.01*f.r,c=zw/2+Math.random()*(1-zw);
+ pdG={k,b:b.id,f,kg,zw,pw,c,sp:.85+.17*f.r,t0:performance.now(),x:0,done:0};
+ const o=document.createElement('div');o.id='pdx';o.innerHTML=`<div class="pd-card"><small>Something is on the line!</small><h2>Reel it in!</h2><div class="pd-sil">${fishSvg(f,1)}</div><div class="pd-bar"><i class="pd-z" style="left:${((c-zw/2)*100).toFixed(1)}%;width:${(zw*100).toFixed(1)}%"></i><i class="pd-p" style="left:${((c-pw/2)*100).toFixed(1)}%;width:${(pw*100).toFixed(1)}%"></i><b class="pd-n"></b></div><p class="pd-h">Tap when the needle is in the gold</p></div>`;
+ document.body.appendChild(o);o.addEventListener('pointerdown',pdTap);sfx('skill');requestAnimationFrame(pdAnim)}
+function pdAnim(){const G=pdG;if(!G||G.done)return;const ph=((performance.now()-G.t0)/1000*G.sp)%2;G.x=ph<1?ph:2-ph;const n=document.querySelector('#pdx .pd-n');if(n)n.style.left=(G.x*100).toFixed(2)+'%';requestAnimationFrame(pdAnim)}
+function pdTap(e){const G=pdG,o=$('#pdx');if(!G||!o)return;e.preventDefault();e.stopPropagation();
+ if(G.done){const t=e.target.closest('button');if(!t||performance.now()-G.dt<400)return;o.remove();pdG=null;if(t.dataset.pdre)castRod(G.k,G.b);dirty=true;save();return}
+ G.done=1;G.dt=performance.now();const d=Math.abs(G.x-G.c),q=d<=G.pw/2?2:d<=G.zw/2?1:.5,kg=G.kg*(q===2?1.25:1),p=fishPay(G.f,q),L=fishLog(G.f,kg),f=G.f,b=BI[G.b];
+ sfx(q===2?'flare':'buy');buzz(q===2?50:20);dirty=true;save();
+ o.innerHTML=`<div class="pd-card pd-res" style="--r:${RAR[f.r].c}"><small class="pd-q q${q*2}">${q===2?'Perfect catch! ×2':q===1?'Good catch':'Sloppy catch, half reward'}</small><div class="pd-big">${fishSvg(f)}</div><h2>${f.n}</h2><p><span class="pd-rar">${RAR[f.r].n}</span> <b>${kgTxt(kg)}</b>${L.nw?' <em class="pd-tag">NEW</em>':L.rec?' <em class="pd-tag">RECORD</em>':''}</p><p class="pd-pay">${payTxt(p)}</p><div class="pd-btns">${baitOk(b)&&rodOpen(G.k)?`<button class="btn grn" data-pdre="1">Cast another ${b.n.toLowerCase()}${b.id==='worm'?'':` (${baitTxt(b)})`}</button>`:''}<button class="btn ghost" data-pdok="1">Done</button></div></div>`}
+function pondFix(){const R=rods();if(S.pond){if(!R[0]){const b=BI[S.pond.b]||BAIT[0];R[0]={b:b.id,end:S.pond.end,dur:b.t*1000}}S.pond=null}for(let k=0;k<3;k++)if(R[k]&&!BI[R[k].b])R[k].b='worm';if(!S.fl||typeof S.fl!=='object')S.fl={}}
 function pickFrom(pool,w){const ws=pool.map(id=>w[CR[CI[id]]]||0),tw=ws.reduce((a,b)=>a+b,0);if(!tw)return pool[0];let r=Math.random()*tw,k=0;while(r>ws[k]){r-=ws[k];k++}return pool[k]}
 function findComp(id,how){if(S.own[id])return false;S.own[id]=1;if(!(S.cl[CI[id]]>0))S.cl[CI[id]]=1;const f=S.form.filter(x=>S.own[x]);if(f.length<slots()&&!f.includes(id)){S.form=f.concat(id)}S.st.found=(S.st.found||0)+1;dirty=true;return true}
 function newCompModal(id,how){const c=COMPS[CI[id]];sfx('flare');buzz(40);modal(`<div class="hnew"><div class="por big" style="--e:${RAR[CR[CI[id]]].c}">${portrait(id).replace(/^<div class="por[^"]*"[^>]*>|<\/div>$/g,'')}</div><h2>${esc(c.n)} joins you!</h2><p class="sub">${RAR[CR[CI[id]]].n} · ${esc(c.t)}</p><p>${how}</p><p class="sub">Hire and level them with Gold in the Team list.</p></div>`,[['Great','',null]])}
@@ -1959,16 +2052,6 @@ function hatch(k,pay,quiet){const N=nests(),n=N[k];if(!n)return;if(nestLeft(k)>0
  showPulls({title:`${EGI[n.t].n} hatched!`,sub:()=>'',cost:0,count:1,noAgain:1,again:()=>{}},[{r:CR[i],front:`${portrait(id)}${sh?`<span class="gs n">+${sh}</span>`:''}`,nw,label:COMPS[i].n.split(' ').pop(),name:nw?`${COMPS[i].n} joins you!`:`${COMPS[i].n} +${sh} shards`}])}
 const nestReady=()=>nests().filter((n,k)=>n&&nestLeft(k)<=0).length;
 function buyCrates(n){const c=n===1?500:4500;if(S.gems<c){toast('Not enough Starglass');return}S.gems-=c;S.crates+=n;sfx('buy');toast(`+${n} Kin Crate${n>1?'s':''}`);dirty=true}
-function castBait(bid){const b=BAIT.find(x=>x.id===bid);if(S.pond||S.best<POND_U)return;const c=baitCost(b);
- if(c.gold&&S.gold.lt(c.gold)||c.fs&&S.fs<c.fs||c.gems&&S.gems<c.gems){toast(`Not enough ${b.sub}`);return}
- if(c.gold)S.gold=S.gold.sub(c.gold);if(c.fs)S.fs-=c.fs;if(c.gems)S.gems-=c.gems;S.pond={b:bid,end:Date.now()+b.t*1000*Math.max(.4,1-hs('pond'))};sfx('skill');toast(`Cast a ${b.n}. Something will bite in ${b.t<60?b.t+' s':b.t/60+' min'}.`);dirty=true;save()}
-function reel(){if(!pondReady())return;const b=BAIT.find(x=>x.id===S.pond.b);S.pond=null;S.st.fish=(S.st.fish||0)+1;
- const pool=COMPS.filter(c=>SRC[c.id]==='pond').map(c=>c.id);
- if(Math.random()<b.cc){const id=pickFrom(pool,b.w);if(findComp(id)){newCompModal(id,`Caught at the Pond with a ${b.n}!`);return}cx(id).sh+=5;sfx('flare');modal(`<div class="hnew"><div class="por big" style="--e:${RAR[CR[CI[id]]].c}">${portrait(id).replace(/^<div class="por[^"]*"[^>]*>|<\/div>$/g,'')}</div><h2>${esc(COMPS[CI[id]].n)} again!</h2><p>+5 shards</p></div>`,[['Nice','',null]]);dirty=true;return}
- const own=pool.filter(id=>S.own[id]);
- if(own.length&&Math.random()<.4){const id=own[Math.floor(Math.random()*own.length)];cx(id).sh+=2;toast(`Reeled in a shimmer: +2 ${COMPS[CI[id]].n} shards`)}
- else{const g=GOLD(Math.max(1,S.best)).mul(goldMul()).mul(60);S.gold=S.gold.add(g);toast(`Reeled in a sunken purse: +${fmt(g)} Gold`)}
- sfx('buy');dirty=true}
 function kSummon(count){const cost=count===11?500:1500;if(S.gems<cost){toast('Not enough Starglass');return}
  const pool=COMPS.map((c,i)=>i).filter(i=>unlockedC(i));if(!pool.length)return;S.gems-=cost;
  const w=pool.map(i=>1/(1+i*.45)),tw=w.reduce((a,b)=>a+b),out=[];
@@ -1980,7 +2063,7 @@ let cView='team',cDet=null,teamEd=false,teamSnap=null;
 let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:null};
 
 /* ---------- state ---------- */
-function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,
+function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,rods:[null,null,null],fl:{},
  tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
  st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},lg:null,kv2:1,pity:{},tp:null,tpi:0,tpb:-1,login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
  mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it in the Shop, or to crack eggs early.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{},unl:{},ss:null,looks:[],look:''}}
@@ -2074,7 +2157,7 @@ function kinFx(AF=activeForm()){const k=AF.join(',')+'|'+(AF[0]?cx(AF[0]).st+'/'
  for(const s of SYN)if(s.ids.every(id=>AF.includes(id))){f.syns.push(s.id);if(s.k==='timer')f.timer+=synV(s);else f[s.k]*=synV(s)}
  kinC={k,v:f};return f}
 // pity: a new companion is guaranteed after this many hatches (or crates) in a row without one
-const PITY={wild:8,glow:5,star:3,crate:10};
+const PITY={wild:8,glow:5,star:3,crate:10,pond:4};
 function pityPick(t,pool,pick){const P=S.pity||(S.pity={}),un=pool.filter(id=>!S.own[id]);
  if(un.length&&(P[t]||0)>=PITY[t]-1){P[t]=0;return un[Math.floor(Math.random()*un.length)]}
  const id=pick();P[t]=S.own[id]?(P[t]||0)+1:0;return id}
@@ -2747,6 +2830,7 @@ const LGP=[
  {id:'comp',n:'Companions',ic:()=>ICO.comp,have:()=>COMPS.filter(c=>S.own[c.id]).length,all:()=>COMPS.length,xp:()=>COMPS.filter(c=>S.own[c.id]).length*20+starTot()*8},
  {id:'heir',n:'Heirlooms',ic:()=>EMBI,have:hFound,all:()=>HEIR.length,xp:()=>hFound()*10},
  {id:'gear',n:'Gear',ic:()=>ICO.gear,have:gotCount,all:()=>GEAR_N,xp:()=>gotCount()*4+SETS.filter(x=>setDone(x.id)).length*20},
+ {id:'fish',n:'Fish log',ic:()=>fishSvg(FI.trout),have:()=>FISH.filter(f=>(S.fl||{})[f.id]).length,all:()=>FISH.length,xp:()=>FISH.filter(f=>(S.fl||{})[f.id]).length*15},
  {id:'scarf',n:'Season scarves',ic:()=>scarfSvg('frost'),have:()=>(S.looks||[]).filter(x=>SSI[x]).length,all:()=>SSTH.length,xp:()=>(S.looks||[]).length*40}
 ];
 const pgDone=p=>p.have()>=p.all();
@@ -2762,7 +2846,7 @@ const lgFi=L=>{let i=0;LGF.forEach((f,k)=>{if(L>=f.lv)i=k});return i};
 const TITLES=[
  {id:'wick',n:'Wickling',lv:0},{id:'lamp',n:'Lamplighter',lv:3},{id:'cand',n:'Candlewright',lv:6},{id:'scout',n:'Ember Scout',lv:10},{id:'keep',n:'Flamekeeper',lv:15},
  {id:'storm',n:'Stormwalker',lv:20},{id:'lord',n:'Lanternlord',lv:27},{id:'star',n:'Starwarden',lv:35},{id:'dusk',n:'Duskbinder',lv:45},{id:'sage',n:'Hearthsage',lv:55},{id:'eter',n:'Eternal Flame',lv:70},
- {id:'beast',n:'Beastfriend',pg:'comp',r:'Fill the Companions page'},{id:'heirk',n:'Heirloom Keeper',pg:'heir',r:'Fill the Heirlooms page'},{id:'smith',n:'Master Smith',pg:'gear',r:'Fill the Gear page'},{id:'seas',n:'Seasoned',pg:'scarf',r:'Collect all 4 season scarves'},
+ {id:'beast',n:'Beastfriend',pg:'comp',r:'Fill the Companions page'},{id:'heirk',n:'Heirloom Keeper',pg:'heir',r:'Fill the Heirlooms page'},{id:'smith',n:'Master Smith',pg:'gear',r:'Fill the Gear page'},{id:'seas',n:'Seasoned',pg:'scarf',r:'Collect all 4 season scarves'},{id:'pondm',n:'Pond Master',pg:'fish',r:'Fill the Fish log'},
  {id:'hands',n:'Thousand Hands',ok:()=>(S.st.taps||0)>=1e6,r:'Tap 1M times'},{id:'bossb',n:'Bossbreaker',ok:()=>(S.st.bosses||0)>=1e4,r:'Beat 10K bosses'},{id:'phx',n:'Phoenix',ok:()=>(S.rek||0)>=100,r:'Rekindle 100 times'},{id:'angl',n:'Angler',ok:()=>(S.st.fish||0)>=100,r:'Catch 100 fish'}
 ];
 const TI={};TITLES.forEach(t=>TI[t.id]=t);
@@ -2807,7 +2891,7 @@ const UNL=[
  {id:'rek',u:25,n:'Rekindle',tab:'rek',ic:()=>ICO.rek,d:'Rekindle restarts your run a little further back and pays Embers. Embers buy Heirlooms: permanent boosts that make every run go further.',h:['Push as far as you can, then Rekindle when progress slows.','Discover Heirlooms with Embers, then level them up.','Heirlooms, companions, gear and skill points are kept.']},
  {id:'order',u:35,ok:()=>!!S.nf,n:'Orders',tab:'ord',ic:()=>hbI('ordBtn'),d:'Join an Order of Wardens: chat, climb together and fight the weekly Nightfall boss.',h:['Sign in to create or join an Order.','No Order yet? Nightfall also has a solo version.']},
  {id:'tree',u:50,ok:()=>ptsTotal()>0,n:'Skill trees',tab:'tree',ic:()=>ICO.tree,d:'You earned your first skill point! You get one every 50 stages, and they stay through Rekindle.',h:['5 trees: taps, spells, companions, Gold and Wayfinder.','Wayfinder can automate upgrades and the AUTO spell button.','Resetting your points is free.']},
- {id:'pond',u:POND_U,n:'The Pond',tab:'comp',cv:'find',ic:()=>ICO.comp,d:'Go fishing at the Pond for water companions, Forge Shards and Starglass.',h:['Pick a bait, wait, then reel in your catch.']},
+ {id:'pond',u:POND_U,n:'The Pond',tab:'comp',cv:'find',ic:()=>ICO.comp,d:'Go fishing at the Pond! Worms are free. Every fish pays Gold, rare ones pay Forge Shards and Starglass, and sometimes a water companion bites.',h:['Cast, go play, and come back: bites wait for you.','Tap Reel! and stop the needle in the gold for a Perfect catch with double rewards.','Reel all catches everything at once and casts again. More rods unlock at stage 400 and 800.']},
  {id:'style',u:STY_U,n:'Warden styles',tab:'warden',ic:()=>ICO.warden,d:'Pick one big specialty for your Warden: taps, spells, companions or Gold.',h:['One free change every Rekindle.']},
  ...SKILLS.slice(1).map(k=>({id:'sk-'+k.id,u:k.u,n:'New spell: '+k.n,ic:()=>SKI[k.id],d:()=>k.d(skPow())+' Tap it in the spell row.'}))
 ].sort((a,b)=>a.u-b.u);
@@ -2961,15 +3045,27 @@ function renderPanel0(){
    reg('xt-'+c,el=>{const m=e.end-Date.now();if(m<=0){setText(el,'Back!');if(!e._d){e._d=1;dirty=true}return}const hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;setText(el,hh?`${hh} h ${mm} min`:`${mm}:${String(ss).padStart(2,'0')}`)})}
  }else if(tab==='comp'&&cView==='find'){
   if(S.best<POND_U)h+=`<div class="card locked"><h3>The Pond</h3><p>Reach stage ${POND_U} to go fishing for water companions.</p></div>`;
-  else{h+=`<div class="pond card"><div class="pwater"><div class="ripple"></div>${S.pond?`<div class="bob ${pondReady()?'bite':''}"></div>`:''}<span class="pfish"></span></div><h3>The Pond</h3>${hw('The Pond',`Cast bait and wait for a bite. Some companions only live in the water. Better bait, better odds.`)}`;
-   if(S.pond){h+=`<div class="row" style="margin-top:8px"><b id="pondT"></b><button class="btn" id="reelB" data-noh>Reel in!</button></div>`}
-   else h+=`<div class="baits">${BAIT.map(b=>{const c=baitCost(b);return`<button class="bait" data-bait="${b.id}"><b>${b.n}</b><small>${b.t<60?b.t+' s':b.t/60+' min'} · ${Math.round(b.cc*100)}% companion</small><span>${c.gold?fmt(c.gold)+' Gold':c.fs?c.fs+' Forge Shards':c.gems+' Starglass'}</span></button>`}).join('')}</div>`;
-   h+=`</div>`}
+  else{const R=rods(),nr=pondReady(),ne=[0,1,2].filter(k=>rodOpen(k)&&!R[k]).length,BX=[150,222,294];
+   h+=`<div class="card pd-wrap"><svg class="pd-sc" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2050"/><stop offset="1" stop-color="#e0835e"/></linearGradient><linearGradient id="pdW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86ad"/><stop offset="1" stop-color="#0f3352"/></linearGradient></defs>
+    <rect width="360" height="70" fill="url(#pdS)"/><circle cx="300" cy="56" r="15" fill="#ffd27a"/><path d="M0 60Q50 40 110 57T230 52T360 58V70H0z" fill="#3b2c55"/><path d="M0 66Q70 54 150 64T360 63V70H0z" fill="#2a2140"/>
+    <rect y="68" width="360" height="62" fill="url(#pdW)"/><path d="M286 74h28M291 79h18M296 84h8" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <g class="pd-wv"><path d="M-40 82q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/><path d="M-40 104q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/></g>
+    <g transform="translate(0 112)"><g class="pd-sw a"><path d="M0 0c6-5 18-5 24 0c-6 5-18 5-24 0zM24 0l7-5v10z" fill="#0b2236" opacity=".55"/></g></g><g transform="translate(0 94)"><g class="pd-sw b"><path d="M0 0c5-4 14-4 19 0c-5 4-14 4-19 0zM19 0l6-4v8z" fill="#0b2236" opacity=".45"/></g></g>
+    <rect x="0" y="76" width="78" height="9" rx="2" fill="#8a5428" stroke="#3a2414" stroke-width="1.5"/><rect x="10" y="84" width="6" height="30" fill="#5e3818"/><rect x="58" y="84" width="6" height="30" fill="#5e3818"/>
+    ${[0,1,2].map(k=>{if(!rodOpen(k))return'';const r=R[k],x0=18+20*k,tx=92+24*k,ty=26+6*k,bx=BX[k],rd=rodReady(k);return`<path d="M${x0} 78L${tx} ${ty}" stroke="#3a2414" stroke-width="4" stroke-linecap="round"/><path d="M${x0} 78L${tx} ${ty}" stroke="#c98a4a" stroke-width="2.2" stroke-linecap="round"/>${r?`<path d="M${tx} ${ty}Q${(tx+bx)/2} ${ty+30} ${bx} 88" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/><g transform="translate(${bx} 88)"><g class="pd-bob ${rd?'bite':''}"><path d="M-5 0a5 5 0 0 1 10 0z" fill="#ff5a4a" stroke="#3a2414" stroke-width="1.3"/><path d="M-5 0a5 5 0 0 0 10 0z" fill="#fff" stroke="#3a2414" stroke-width="1.3"/></g>${rd?`<g class="pd-ex"><circle cx="0" cy="-18" r="8" fill="#ffcf4a" stroke="#3a2414" stroke-width="1.5"/><text x="0" y="-13.5" text-anchor="middle" font-size="13" font-weight="700" fill="#3a2414">!</text></g><ellipse class="pd-rip" cx="0" cy="2" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.2"/>`:''}</g>`:''}<text x="${tx}" y="${ty-5}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" opacity=".75">${k+1}</text>`}).join('')}
+   </svg><div class="row pd-hd"><h3>The Pond</h3>${hw('The Pond',`Up to 3 rods fish at once (rod 2 at stage ${RODU[1]}, rod 3 at stage ${RODU[2]}). Worms are free. Glowflies and Starflies cost a little but bring rarer fish and water companions more often. A Starfly always brings a companion. Casts keep waiting while you're away. When a fish bites, tap Reel! and stop the needle in the green for a normal catch, or in the gold for a Perfect catch: double rewards and a bigger fish. Reel all catches everything at a normal catch and casts the same bait again. Every fish pays Gold. Rarer fish also pay Forge Shards and Starglass. Your Fish log keeps your best catch of each species, and a full log gives a Ledger page (×2 all damage).`)}</div>
+   <div class="pd-rods">${[0,1,2].map(k=>{const r=R[k];if(!rodOpen(k))return`<div class="pd-rod lk"><b>Rod ${k+1}</b><small>Unlocks at stage ${RODU[k]}</small></div>`;
+    if(!r)return`<div class="pd-rod"><b>Rod ${k+1}</b><div class="pd-bt">${BAIT.map(b=>`<button class="pd-b ${b.id}" data-pdc="${k}:${b.id}" ${baitOk(b)?'':'disabled'}><b>${b.n}</b><span>${baitIco(b)}</span><small>${b.t/60} min</small></button>`).join('')}</div></div>`;
+    if(rodReady(k))return`<button class="pd-rod bite" data-pdr="${k}"><b>Rod ${k+1}</b><span>Bite! Tap to reel</span></button>`;
+    return`<div class="pd-rod"><b>Rod ${k+1}</b><div class="pd-w"><div class="pd-pb"><i id="pdb${k}"></i></div><small>${BI[r.b].n} · <span id="pdt${k}"></span></small></div></div>`}).join('')}</div>
+   ${nr||ne?`<div class="pd-all">${nr?`<button class="btn grn" id="pdAll">Reel all (${nr})</button>`:''}${ne?`<button class="btn" data-pdca="worm">Cast worms (${ne})</button>`:''}</div>`:''}</div>`;
+   const FL=S.fl||{},fg=FISH.filter(f=>FL[f.id]).length;
+   h+=`<div class="ttl">Fish log <span style="font-size:14px;color:#f3e2c0">${fg}/${FISH.length} caught</span></div><div class="card"><div class="pd-log">${FISH.map(f=>{const e=FL[f.id];return`<div class="pd-fc ${e?'got':''}" style="--r:${RAR[f.r].c}">${fishSvg(f,!e)}<b>${e?f.n:'???'}</b>${e?`<small>${fmt(e.n)} caught</small><small>Best ${kgTxt(e.kg)}</small>`:`<small>${RAR[f.r].n}</small>`}</div>`}).join('')}</div><p class="sub pd-sub">Catch every species to fill the Fish page in your Ledger: Pond Master title and ×2 all damage.</p></div>`}
   {const got=COMPS.filter((c,i)=>unlockedC(i)).length;h+=`<div class="ttl">Collection <span style="font-size:14px;color:#f3e2c0">${got}/${COMPS.length} found</span></div>`;
    for(let r=0;r<6;r++){const L=COMPS.map((c,i)=>i).filter(i=>CR[i]===r);h+=`<div class="card coll" style="--r:${RAR[r].c}"><h3><i class="rdot"></i>${RAR[r].n}</h3><div class="cgrid">${L.map(i=>{const c=COMPS[i],o=unlockedC(i);return`<button class="colc ${o?'got':''}" ${o?`data-cd="${c.id}"`:`data-csrc="${c.id}"`}>${o?portrait(c.id):'<span class="qm">?</span>'}<b>${o?esc(c.n.split(' ').pop()):'???'}</b><small>${esc(SRC[c.id]==='crate'?'Egg':SRC[c.id]==='pond'?'Pond':SRC[c.id]==='start'?'Starter':'Legend')}</small></button>`}).join('')}</div></div>`}}
   P.innerHTML=h;
-  reg('pondT',el=>{if(!S.pond)return;const l=Math.max(0,Math.ceil((S.pond.end-Date.now())/1000));setText(el,l>0?`Waiting for a bite... ${l>=60?Math.floor(l/60)+' min '+(l%60)+' s':l+' s'}`:'Something is biting!')});
-  reg('reelB',el=>{el.disabled=!pondReady();el.classList.toggle('go',!!pondReady());const b=document.querySelector('.bob');if(b)b.classList.toggle('bite',!!pondReady())});
+  for(let k=0;k<3;k++){reg('pdb'+k,el=>{const r=rods()[k];if(r)el.style.width=pct(clamp(1-(r.end-Date.now())/r.dur,0,1))});
+   reg('pdt'+k,el=>{const r=rods()[k];if(!r)return;const l=Math.ceil((r.end-Date.now())/1000);if(l<=0){const q=k+':'+r.end;if(pdRe!==q){pdRe=q;dirty=true}return}setText(el,l>=60?`${Math.floor(l/60)} min ${l%60} s`:`${l} s`)})}
  }else if(tab==='comp'&&cView==='eggs'){
   h+=`<div class="card">${hw('Eggs',`Eggs are rare. Bosses drop them now and then (Wild 0.4%, Glowing 0.08%, Starlit 0.01%; Scout leaders and the Golden Hoard raise this). The first 10 islands you clear each give a Wild Egg, then every 10th island gives a Glowing Egg and every 50th a Starlit Egg. Eggs also come from the free chest, the Season track and sometimes expeditions. Put an egg in a nest to hatch it: Wild 10 min, Glowing 1 h, Starlit 4 h. A new companion joins you, and one you already have gives shards instead. Bad luck is capped: after a few repeats in a row, the next hatch of that egg is always someone new.`)}<div class="kn-pity">${['wild','glow','star'].map(t=>{const n=pityLeft(t);return`<span><span class="egg">${eggSvg(EGI[t])}</span><b>${EGI[t].n}</b><small>${n?`New companion within ${n} hatch${n>1?'es':''}`:'Everyone found'}</small></span>`}).join('')}</div></div>`;
   h+=`<div class="nests">${nests().map((n,k)=>{if(S.best<NESTU[k])return`<div class="nest lock"><span class="qm">🔒</span><small>Stage ${NESTU[k]}</small></div>`;if(!n)return`<div class="nest"><span class="straw"></span><small>Empty nest</small></div>`;const e=EGI[n.t],rd=nestLeft(k)<=0;
@@ -3256,13 +3352,14 @@ function renderPanel0(){
     if(p.id==='comp')h+=COMPS.map(c=>{const got=!!S.own[c.id],st=got?cx(c.id).st:0;return`<div class="lg-c ${got?'':'no'}">${portrait(c.id)}${st?`<span class="lg-st">${'★'.repeat(st)}</span>`:''}<small>${got?esc(c.n.split(' ').pop()):'???'}</small></div>`}).join('');
     if(p.id==='heir')h+=HEIR.map(x=>S.h[x.id]!=null||S.hb[x.id]!=null?`<div class="lg-h" title="${esc(x.n)}">${hIco(x)}</div>`:`<div class="lg-h no"><i>?</i></div>`).join('');
     if(p.id==='gear')h+=SETS.map(st=>`<div class="lg-s ${setDone(st.id)?'on':''}" style="--r:${RAR[st.r].c}"><b>${esc(st.n)}</b><span>${setCnt(st.id)}/${SL.length}</span></div>`).join('')+UNIQ.map(U=>{const got=!!S.eqc['u_'+U.id];return`<div class="lg-s ${got?'on':''}" style="--r:${RAR[6].c}"><b>${got?esc(U.n):'Unique ???'}</b><span>${got?'✓':'0/1'}</span></div>`}).join('');
+    if(p.id==='fish')h+=FISH.map(f=>{const e=(S.fl||{})[f.id];return`<div class="lg-c ${e?'':'no'}">${fishSvg(f,!e)}<small>${e?f.n:'???'}</small></div>`}).join('');
     if(p.id==='scarf')h+=SSTH.map(x=>{const got=(S.looks||[]).includes(x.id);return`<div class="lg-c ${got?'':'no'}">${szWarden(x.sc)}<small>${got?x.n:'???'}</small></div>`}).join('');
     h+=`</div></div>`}
   }else{
    h+=`<div class="lg-sec">Titles</div><div class="lg-tl">${TITLES.map(x=>{const ok=tOk(x),on=t&&t.id===x.id;return`<button class="lg-t ${ok?'':'lk'} ${on?'on':''}" data-lgt="${x.id}" ${ok?'':'disabled'}><b>${x.n}</b><small>${on?'Shown':ok?'Tap to show':tReq(x)}</small></button>`}).join('')}</div>`;
    h+=`<div class="lg-sec">Frames</div><div class="lg-fr">${LGF.map((f,i)=>`<div class="lg-fx ${L>=f.lv?'':'lk'}"><div class="lg-ring f${i}">${WPOR}</div><b>${f.n}</b><small>${f.lv?'Level '+f.lv:'Start'}</small></div>`).join('')}</div>`;
    h+=`<p class="sub" style="margin-top:10px">Your title, frame and Ledger level show on the leaderboard and in your Order.</p>`}
-  h+=`<div class="sz-foot">${hw('Wick Ledger','Deeds never reset, not even when you Rekindle. Each Deed tier gives Ledger XP and Starglass, and most Deeds go on forever. Finding companions, companion stars, heirlooms, gear and season scarves also gives Ledger XP. Every Ledger level gives ×1.04 all damage and +2% Gold for good. Each full collection page gives ×2 all damage and a title. Titles and frames show on the leaderboard and in your Order.')}</div></div>`;
+  h+=`<div class="sz-foot">${hw('Wick Ledger','Deeds never reset, not even when you Rekindle. Each Deed tier gives Ledger XP and Starglass, and most Deeds go on forever. Finding companions, companion stars, heirlooms, gear, fish species and season scarves also gives Ledger XP. Every Ledger level gives ×1.04 all damage and +2% Gold for good. Each full collection page gives ×2 all damage and a title. Titles and frames show on the leaderboard and in your Order.')}</div></div>`;
   P.innerHTML=h;
  }
  if(tab==='lb'){
@@ -3355,8 +3452,10 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.hatch){hatch(+t.dataset.hatch,false);return}
  if(t.dataset.csrc){const c=COMPS[CI[t.dataset.csrc]];modal(`<h2>??? · ${RAR[CR[CI[c.id]]].n}</h2><p>Where to find it: <b>${srcTxt(c.id)}</b>.</p>`,[['OK','',null]]);return}
  
- if(t.id==='reelB'){reel();return}
- if(t.dataset.bait){castBait(t.dataset.bait);return}
+ if(t.dataset.pdc){const [k,b]=t.dataset.pdc.split(':');if(castRod(+k,b))save();return}
+ if(t.dataset.pdca){castAll(t.dataset.pdca);return}
+ if(t.dataset.pdr){reelRod(+t.dataset.pdr);return}
+ if(t.id==='pdAll'){reelAll();return}
  if(t.dataset.rv){rView=t.dataset.rv;dirty=true;return}
  if(t.dataset.hm){S.set.hb=t.dataset.hm;dirty=true;return}
  if(t.dataset.hf){S.hfav[t.dataset.hf]?delete S.hfav[t.dataset.hf]:S.hfav[t.dataset.hf]=1;t.classList.toggle('on');return}
@@ -3477,7 +3576,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v61.5 2026-12-13';
+const GAME_V='v62 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3523,7 +3622,7 @@ function tick(){
  gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
  {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
- const cnt={gear:'!',warden:'!',comp:String(nestReady()+(pondReady()?1:0)),tree:String(ptsFree()),rek:'!'};
+ const cnt={gear:'!',warden:'!',comp:String(nestReady()+pondReady()),tree:String(ptsFree()),rek:'!'};
  for(const k in dots){const d=document.getElementById('dot-'+k);if(d){d.hidden=!dots[k]||(open&&tab===k);setText(d,cnt[k])}}
  for(const f of UP)f();
 }
@@ -3531,7 +3630,7 @@ function tick(){
 /* ---------- save / load ---------- */
 function save(){if(ATT)return;CLD.d=1;S.last=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function exportCode(){save();return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();skFix();if(S.rb==null&&S.rek>0)S.rb=S.best;gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
+function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();skFix();pondFix();if(S.rb==null&&S.rek>0)S.rb=S.best;gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
   // shortcut: past 3000 levels the tail is summed as last price ×11 (1/(1-1/1.1)), well under 1% off; only hit by runaway saves
   const top=Math.min(L,3000);for(let l=1;l<top;l++)back=back.add(Decimal.pow(1.1,l).mul(Math.pow(l+1,1.5)).mul(b).ceil());if(L>3000)back=back.add(Decimal.pow(1.1,L-1).mul(Math.pow(L,1.5)).mul(b).mul(11));n+=L-1;S.h[id]=1}
   S.emb=D(S.emb).add(back.floor());S.hsp={};S.hv3=1;if(n)setTimeout(()=>toast(`Heirloom prices changed: ${fmt(n)} levels refunded as ${fmt(back)} Embers. Spend them on Heirlooms in Rekindle.`),2000)}
