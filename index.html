@@ -55,6 +55,9 @@ button:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 .sk::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(20,10,5,.72) var(--c),transparent 0)}
 .sk b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);font:500 12px 'Fredoka',sans-serif;white-space:nowrap;color:#fff;background:var(--wood0);border-radius:6px;padding:0 6px;z-index:1}
 .sk.on{border-color:#ffcf4a;box-shadow:0 0 0 3px rgba(255,207,74,.45),0 4px 0 rgba(0,0,0,.5)}
+.sk.pw{border-color:var(--pc);animation:skpw 1s ease-in-out infinite}
+@keyframes skpw{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 55%,transparent),0 0 10px var(--pc),0 4px 0 rgba(0,0,0,.5)}50%{box-shadow:0 0 0 4px var(--pc),0 0 22px var(--pc),0 4px 0 rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){.sk.pw{animation:none;box-shadow:0 0 0 4px var(--pc),0 0 16px var(--pc)}}
 #toasts{position:absolute;left:50%;top:74px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92%,420px)}
 .toast{background:var(--parch);color:var(--ink);border:3px solid var(--wood0);border-radius:8px;padding:7px 16px;font:500 16px 'Fredoka',sans-serif;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.4);animation:tin .25s ease-out}
 @keyframes tin{from{opacity:0;transform:translateY(-8px) scale(.95)}}
@@ -248,11 +251,22 @@ nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
 
 /* skill tree map */
-.tbr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px}
+.tbr{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px}
 .tbr button{border:3px solid var(--wood0);border-radius:12px;background:linear-gradient(var(--tc),color-mix(in srgb,var(--tc) 60%,#000));color:#fff;font:500 14px 'Fredoka',sans-serif;text-shadow:var(--ol);padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.45);opacity:.72;position:relative}
 .tbr button svg{width:24px;height:24px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
 .tbr button.on{opacity:1;transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 0 0 2px #fff4d6,0 5px 0 rgba(0,0,0,.45)}
-.tbr small{font:700 11px 'Nunito',sans-serif;opacity:.95}
+.tbr small{font:700 10.5px 'Nunito',sans-serif;opacity:.95;white-space:nowrap}
+.tbr button{font-size:12.5px;padding:6px 1px 5px;min-width:0}.tbr .tsk{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#1d120b;border:1.5px solid #fff4d6;display:grid;place-items:center}.tbr .tsk svg{width:12px;height:12px;filter:none}
+@media(max-width:390px){.tbr button{font-size:11px}.tbr small{font-size:9.5px}.tbr button>svg{width:20px;height:20px}}
+.tmap.c4 .tn{width:24%}.tmap.c4 .tc{width:50px;height:50px}.tmap.c4 .tc svg{width:28px;height:28px}.tmap.c4 .tn.cap .tc{width:60px;height:60px}.tmap.c4 .tnm{font-size:11.5px}
+.tspc{position:absolute;top:96px;bottom:4px;transform:translateX(-50%);border-radius:30px;background:linear-gradient(color-mix(in srgb,var(--sc) 30%,transparent),color-mix(in srgb,var(--sc) 12%,transparent));border:2px dashed color-mix(in srgb,var(--sc) 55%,transparent);pointer-events:none}
+.tspc b{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px 'Fredoka',sans-serif;color:var(--sc);text-shadow:var(--ol)}
+.tc .tbd{position:absolute;top:-5px;right:-7px;width:22px;height:22px;border-radius:50%;background:#1d120b;border:2px solid var(--sc);display:grid;place-items:center}.tc .tbd svg{width:14px;height:14px;filter:none}
+.tc .tact{position:absolute;bottom:-4px;left:-7px;width:20px;height:20px;border-radius:50%;background:#2a1208;border:2px solid #ffb547;display:grid;place-items:center;box-shadow:0 0 8px #ff9b3d}.tc .tact svg{width:12px;height:12px;filter:none}
+.tdet .tact2{font-size:12.5px;color:#b0451f;margin:2px 0 0;display:flex;align-items:center;gap:4px}.tdet .tact2 svg{width:14px;height:14px}
+.spnew{border-color:#ff7a3d;box-shadow:inset 0 0 0 2px #fbf1da,0 0 0 2px #ff7a3d,0 3px 0 rgba(0,0,0,.35)}.spnew .who{display:flex;gap:10px;align-items:flex-start}.spnew p{font-size:13px;margin:2px 0 6px}.spnew p svg{width:14px;height:14px;vertical-align:-2px}.spnew .ski svg{width:34px;height:34px}.spnew .btn{width:100%;min-height:36px}
+.bbar{display:flex;height:9px;border-radius:6px;overflow:hidden;background:#d8c6a2;margin-top:4px;border:1.5px solid var(--wood0)}.bbar i{display:block;height:100%}
+.spb{font-size:12.5px;margin:4px 0 0;color:var(--inkm);line-height:1.35}.spb b{font-family:'Fredoka',sans-serif;font-weight:500;color:color-mix(in srgb,var(--pc) 40%,#3a2414)}.spb .pd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:4px;border:1px solid #3a2414}
 .tmap{position:relative;border:3px solid var(--wood0);border-radius:14px;margin-bottom:10px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--tc) 38%,transparent),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 26px),linear-gradient(#3b2617,#24170e);box-shadow:inset 0 0 30px rgba(0,0,0,.6),0 3px 0 rgba(0,0,0,.4);overflow:hidden}
 .tmap .thead{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 0;position:relative;z-index:2}
 .tmap .thead b{font:600 17px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}
@@ -1230,7 +1244,8 @@ const L132=Math.log10(1.32),L145=Math.log10(1.45),L15=Math.log10(15);
 const HP0=s=>Decimal.pow10(L15+(s<=60?(s-1)*L132:59*L132+(s-60)*L145));
 // v60 frontier: past the record you had when this run began (S.rb, set at Rekindle), enemies grow FRX times faster per stage.
 // Climbing back up is fast with overkill; the time goes into pushing new ground. Gold is unchanged (base HP).
-const FRX=1.25,FRL=Math.log10(1.45)*FRX;
+// sim knob (setFRX); with spells counted the pace barely moves with it, within-run climbing time dominates
+let FRX=1.25,FRL=Math.log10(1.45)*FRX;const setFRX=v=>{FRX=v;FRL=Math.log10(1.45)*v};// setter: pacing sim knob
 const frN=s=>{const rb=typeof S!=='undefined'&&S&&S.rb;return rb&&s>rb?s-rb:0};
 const HP=s=>{const f=frN(s);return f?HP0(s).mul(Decimal.pow10(f*FRL)):HP0(s)};
 const GOLD=s=>HP0(s).mul(0.022).add(0.4);
@@ -1301,76 +1316,100 @@ const KIND=[
 const BOSSN=['Grimwick','Murkmaw','Old Sootjaw','Vesper','Hollowcrown','Nightmother','Cindereater','The Blot','Duskfang','Lord Umber'];
 const BOSST=['the Hungry','the Smothering','the Long Night','the Wick-Eater','the Unlit','of the Deep Murk'];
 
+// v64 Spell Paths: each damage path owns one damage source and the spell that powers it.
+// Columns: raw power, the spell (sp: badge, act: only while the spell is active), a twist; the t5 capstone transforms the spell.
 const TREES=[
- {id:'f',n:'Flame',sub:'Tapping and glints',col:'#ff7a3d',ic:'flame',nodes:[
+ {id:'f',n:'Flame',sub:'Taps, glints and Ember Rain',col:'#ff7a3d',ic:'flame',sp:'rain',nodes:[
   {id:'fRoot',t:1,c:1,max:25,k:1,ic:'sword',n:'Kindled Strike',d:r=>`+${20*r}% tap damage`},
   {id:'fCrit',t:2,c:0,req:'fRoot',max:10,k:1,ic:'crit',n:'Keen Eye',d:r=>`${3+2*r}% chance for a normal tap to crit`},
-  {id:'fGlint',t:2,c:1,req:'fRoot',max:10,k:1,ic:'spark',n:'Long Glint',d:r=>`Glints last ${10*r}% longer and come ${5*r}% more often`},
-  {id:'fHands',t:2,c:2,req:'fRoot',max:10,k:1,ic:'flame',n:'Ember Hands',d:r=>`Taps also deal ${r}% of team damage per second`},
-  {id:'fSear',t:3,c:0,req:'fCrit',max:15,k:2,ic:'spark',n:'Searing Crit',d:r=>`+${40*r}% glint damage`},
-  {id:'fTwin',t:3,c:1,req:'fGlint',max:1,k:4,ic:'spark2',n:'Twin Glint',d:()=>'Up to 2 glints at a time'},
-  {id:'fHeat',t:3,c:2,req:'fHands',max:10,k:2,ic:'flame',n:'Overheat',d:r=>`Each tap adds +1% tap damage for 3 s, up to +${5*r}%`},
-  {id:'fMolten',t:4,c:0,req:'fSear',max:10,k:3,ic:'sword',n:'Molten Edge',d:r=>`Normal crits deal ×${(3+.5*r).toFixed(1)}`},
-  {id:'fTrail',t:4,c:1,req:'fTwin',max:10,k:3,ic:'spark',n:'Cinder Trail',d:r=>`${5*r}% chance a tapped glint pops right back`},
-  {id:'fHot',t:4,c:2,req:'fHeat',max:5,k:3,ic:'flame',n:'Hot Hands',d:r=>`${r} free tap${r>1?'s':''} per second, always`},
-  {id:'fWild',t:5,c:1,req:'fTrail',max:5,k:6,ic:'flame',n:'Wildfire',d:r=>`Every 10th glint spreads fire worth ${10+5*r} glint hits`}]},
- {id:'l',n:'Lantern',sub:'Skills and Flare',col:'#e8b93a',ic:'flare',nodes:[
-  {id:'lRoot',t:1,c:1,max:20,k:1,ic:'clock',n:'Quick Wick',d:r=>`−${2*r}% skill cooldowns`},
-  {id:'lWell',t:1,c:0,req:'lRoot',max:20,k:.5,ic:'drop',n:'Oil Well',d:r=>`+${10*r}% max Oil`},
-  {id:'lDrip',t:1,c:2,req:'lRoot',max:20,k:.5,ic:'drop',n:'Steady Drip',d:r=>`+${10*r}% Oil refill speed`},
-  {id:'lPow',t:2,c:0,req:'lRoot',max:15,k:1,ic:'sun',n:'Deep Reserve',d:r=>`+${15*r}% skill power`},
-  {id:'lCharge',t:2,c:1,req:'lRoot',max:15,k:1,ic:'flare',n:'Flare Charge',d:r=>`+${10*r}% Flare meter gain`},
-  {id:'lBurn',t:2,c:2,req:'lRoot',max:10,k:1,ic:'hour',n:'Long Burn',d:r=>`Skills last ${10*r}% longer`},
-  {id:'lAuto',t:3,c:0,req:'lPow',max:1,k:3,ic:'gear',n:'Clockwork Wick',d:()=>'Unlocks AUTO: skills cast themselves'},
-  {id:'lBlind',t:3,c:1,req:'lCharge',max:15,k:2,ic:'flare',n:'Blinding Flare',d:r=>`+${40*r}% Flare damage`},
-  {id:'lSun',t:3,c:2,req:'lBurn',max:10,k:2,ic:'sun',n:'Sun Lance',d:r=>`+${50*r}% Sunburst damage`},
-  {id:'lEcho',t:4,c:0,req:'lAuto',max:5,k:3,ic:'clock',n:'Echo',d:r=>`A Flare cuts skill cooldowns by ${20*r}%`},
-  {id:'lAfter',t:4,c:1,req:'lBlind',max:5,k:3,ic:'sun',n:'Afterglow',d:r=>`After a Flare, all damage ×2 for ${2*r} s`},
-  {id:'lKeep',t:4,c:2,req:'lSun',max:5,k:3,ic:'flare',n:'Ember Reserve',d:r=>`A Flare keeps ${6*r}% of its meter`},
-  {id:'lMulti',t:5,c:1,req:'lAfter',max:3,k:8,ic:'flare',n:'Flare Volley',d:r=>`Flare fires ${r} extra bolt${r>1?'s':''} at 60% power`}]},
- {id:'k',n:'Kindred',sub:'Companions',col:'#4fc48a',ic:'paw',nodes:[
+  {id:'fRain',t:2,c:1,req:'fRoot',max:10,k:1,ic:'sk:rain',sp:'rain',n:'Downpour',d:r=>`Ember Rain lasts +${r} s`},
+  {id:'fGlint',t:2,c:2,req:'fRoot',max:10,k:1,ic:'spark',n:'Long Glint',d:r=>`Glints last ${10*r}% longer and come ${5*r}% more often`},
+  {id:'fMolten',t:3,c:0,req:'fCrit',max:10,k:2,ic:'sword',n:'Molten Edge',d:r=>`Normal crits deal ×${(3+.5*r).toFixed(1)}`},
+  {id:'fDance',t:3,c:1,req:'fRain',max:15,k:2,ic:'sk:rain',sp:'rain',act:1,n:'Rain Dance',d:r=>r},
+  {id:'fTwin',t:3,c:2,req:'fGlint',max:1,k:4,ic:'spark2',n:'Twin Glint',d:()=>'Up to 2 glints at a time'},
+  {id:'fHot',t:4,c:0,req:'fMolten',max:5,k:3,ic:'flame',n:'Hot Hands',d:r=>`${r} free tap${r>1?'s':''} per second, always`},
+  {id:'fScorch',t:4,c:1,req:'fDance',max:1,k:3,ic:'sk:rain',sp:'rain',n:'Scorching Drops',d:()=>'Ember Rain drops fill the Flare like taps, and every 5th drop pops a glint'},
+  {id:'fSpark',t:4,c:2,req:'fTwin',max:15,k:3,ic:'sk:frenzy',sp:'frenzy',pw:1,n:'Spark Chain',d:r=>r},
+  {id:'fStorm',t:5,c:1,req:'fScorch',max:5,k:6,ic:'sk:rain',sp:'rain',act:1,n:'Firestorm',d:r=>`During Ember Rain, every 10th tap or drop calls a meteor worth ${30+10*r} drops`}]},
+ {id:'k',n:'Kindred',sub:'Companions and Wick Storm',col:'#4fc48a',ic:'paw',sp:'storm',nodes:[
   {id:'kRoot',t:1,c:1,max:25,k:1,ic:'paw',n:'Fellowship',d:r=>`+${20*r}% companion damage`},
-  {id:'kThrift',t:2,c:0,req:'kRoot',max:10,k:1,ic:'coin',n:'Thrift',d:r=>`−${3*r}% companion level costs`},
-  {id:'kBond',t:2,c:1,req:'kRoot',max:10,k:1,ic:'link',n:'Pack Bonds',d:r=>`Role pair bonuses +${10*r}% stronger`},
-  {id:'kLore',t:2,c:2,req:'kRoot',max:10,k:1,ic:'shield',n:'Leader Lore',d:r=>`Leader skill +${10*r}%`},
-  {id:'kStr',t:3,c:0,req:'kThrift',max:20,k:2,ic:'paw',n:'Kin Strength',d:r=>`+${30*r}% companion damage`},
-  {id:'kPack',t:3,c:1,req:'kBond',max:10,k:2,ic:'paw',n:'Pack Tactics',d:r=>`+${4*r}% team damage per companion in formation`},
-  {id:'kBreak',t:3,c:2,req:'kLore',max:5,k:2,ic:'shield',n:'Synergy Lore',d:r=>`Named synergies +${Math.round(20*r)}% stronger`},
-  {id:'kGold',t:4,c:0,req:'kStr',max:10,k:3,ic:'coin',n:'Kin of Gold',d:r=>`+${10*r}% Gold`},
-  {id:'kHunt',t:4,c:1,req:'kPack',max:10,k:3,ic:'crit',n:'Boss Hunt',d:r=>`+${15*r}% damage to bosses`},
-  {id:'kCounter',t:4,c:2,req:'kBreak',max:5,k:3,ic:'shield',n:"Captain's Call",d:r=>`Leader skill +${20*r}% more`},
-  {id:'kSix',t:5,c:1,req:'kHunt',max:1,k:12,ic:'star6',n:'Sixth Light',d:()=>'A sixth formation slot'}]},
- {id:'g',n:'Fortune',sub:'Gold and idle',col:'#d9a520',ic:'coin',nodes:[
-  {id:'gRoot',t:1,c:1,max:25,k:1,ic:'coin',n:'Gilded Lantern',d:r=>`+${20*r}% Gold`},
-  {id:'gIdle',t:2,c:0,req:'gRoot',max:10,k:1,ic:'hour',n:'Patient Flame',d:r=>`+${20*r}% offline Gold`},
-  {id:'gFuse',t:2,c:1,req:'gRoot',max:5,k:1,ic:'clock',n:'Long Fuse',d:r=>`+${2*r} s boss timer`},
+  {id:'kStr',t:2,c:0,req:'kRoot',max:20,k:1,ic:'paw',n:'Kin Strength',d:r=>`+${30*r}% companion damage`},
+  {id:'kCloud',t:2,c:1,req:'kRoot',max:10,k:1,ic:'sk:storm',sp:'storm',n:'Gathering Clouds',d:r=>`Wick Storm lasts +${r} s`},
+  {id:'kBond',t:2,c:2,req:'kRoot',max:10,k:1,ic:'link',n:'Pack Bonds',d:r=>`Role pairs and named synergies +${10*r}% stronger`},
+  {id:'kPack',t:3,c:0,req:'kStr',max:10,k:2,ic:'paw',n:'Pack Tactics',d:r=>`+${4*r}% team damage per companion in formation`},
+  {id:'kCall',t:3,c:1,req:'kCloud',max:15,k:2,ic:'sk:storm',sp:'storm',act:1,n:'Storm Call',d:r=>r},
+  {id:'kLore',t:3,c:2,req:'kBond',max:15,k:2,ic:'shield',n:'Leader Lore',d:r=>`Leader skill +${10*r}%`},
+  {id:'kHunt',t:4,c:0,req:'kPack',max:10,k:3,ic:'crit',n:'Boss Hunt',d:r=>`+${15*r}% damage to bosses`},
+  {id:'kStatic',t:4,c:1,req:'kCall',max:1,k:3,ic:'sk:storm',sp:'storm',act:1,n:'Static Charge',d:()=>'Each companion special during Wick Storm fills 3% of the Flare'},
+  {id:'kSix',t:4,c:2,req:'kLore',max:1,k:3,ic:'star6',n:'Sixth Light',d:()=>'A sixth formation slot'},
+  {id:'kEye',t:5,c:1,req:'kStatic',max:1,k:8,ic:'sk:storm',sp:'storm',act:1,n:'Eye of the Storm',d:()=>'During Wick Storm, companion specials recharge twice as fast and the Leader skill is twice as strong'}]},
+ {id:'l',n:'Lantern',sub:'Spells, Sunburst, Oil and Flare',col:'#e8b93a',ic:'flare',sp:'sun',cols:4,nodes:[
+  {id:'lRoot',t:1,c:1.5,max:20,k:1,ic:'clock',n:'Quick Wick',d:r=>`−${2*r}% spell cooldowns`},
+  {id:'lAuto',t:2,c:0,req:'lRoot',max:1,k:3,ic:'gear',n:'Clockwork Wick',d:()=>'Unlocks AUTO: spells cast themselves'},
+  {id:'lSun',t:2,c:1,req:'lRoot',max:10,k:1,ic:'sk:sun',sp:'sun',n:'Sun Lance',d:r=>r},
+  {id:'lWell',t:2,c:2,req:'lRoot',max:20,k:1,ic:'drop',n:'Deep Well',d:r=>`+${10*r}% max Oil and Oil refill speed`},
+  {id:'lCharge',t:2,c:3,req:'lRoot',max:15,k:1,ic:'flare',n:'Flare Charge',d:r=>`+${10*r}% Flare meter gain`},
+  {id:'lPow',t:3,c:0,req:'lAuto',max:15,k:2,ic:'sun',n:'Deep Reserve',d:r=>r},
+  {id:'lPierce',t:3,c:1,req:'lSun',max:10,k:2,ic:'sk:sun',sp:'sun',n:'Solar Pierce',d:r=>`Sunburst always takes at least ${(1+.5*r).toFixed(1)}% of a boss's max HP`},
+  {id:'lSecond',t:3,c:2,req:'lWell',max:10,k:2,ic:'drop',n:'Second Wick',d:r=>`${2*r}% chance a spell costs no Oil`},
+  {id:'lBlind',t:3,c:3,req:'lCharge',max:15,k:2,ic:'flare',n:'Blinding Flare',d:r=>r},
+  {id:'lBurn',t:4,c:0,req:'lPow',max:10,k:3,ic:'hour',n:'Long Burn',d:r=>`Spells last ${10*r}% longer`},
+  {id:'lSpot',t:4,c:1,req:'lPierce',max:15,k:3,ic:'sk:sun',sp:'sun',act:1,n:'Sunspot',d:r=>r},
+  {id:'lFlow',t:4,c:2,req:'lSecond',max:1,k:3,ic:'drop',n:'Overflow',d:()=>'Kills while any spell is active refund 0.5% of your max Oil'},
+  {id:'lAfter',t:4,c:3,req:'lBlind',max:5,k:3,ic:'sun',n:'Afterglow',d:r=>`After a Flare, all damage ×2 for ${2*r} s`},
+  {id:'lTwin',t:5,c:1,req:'lSpot',max:1,k:8,ic:'sk:sun',sp:'sun',n:'Twin Suns',d:()=>'Sunburst fires a second time 2 s later at 50% power'},
+  {id:'lMulti',t:5,c:3,req:'lAfter',max:3,k:8,ic:'flare',n:'Flare Volley',d:r=>`Flare fires ${r} extra bolt${r>1?'s':''} at 60% power`}]},
+ {id:'g',n:'Fortune',sub:'Gold and Golden Hour',col:'#d9a520',ic:'coin',sp:'gold',cols:4,nodes:[
+  {id:'gRoot',t:1,c:1.5,max:25,k:1,ic:'coin',n:'Gilded Lantern',d:r=>`+${20*r}% Gold`},
+  {id:'gMidas',t:2,c:0,req:'gRoot',max:20,k:1,ic:'coin',n:'Midas Touch',d:r=>`+${25*r}% Gold`},
+  {id:'gLong',t:2,c:1,req:'gRoot',max:10,k:1,ic:'sk:gold',sp:'gold',n:'Long Hour',d:r=>`Golden Hour lasts +${2*r} s`},
   {id:'gMoth',t:2,c:2,req:'gRoot',max:10,k:1,ic:'moth',n:'Moth Lure',d:r=>`Golden moths come ${10*r}% more often`},
-  {id:'gHours',t:3,c:0,req:'gIdle',max:8,k:2,ic:'hour',n:'Night Watch',d:r=>`Offline time limit +${r} h`},
-  {id:'gChest',t:3,c:1,req:'gFuse',max:10,k:2,ic:'chest',n:'Treasure Gloom',d:r=>`${r}% of enemies carry a chest worth ×10 Gold`},
+  {id:'gIdle',t:2,c:3,req:'gRoot',max:10,k:1,ic:'hour',n:'Patient Flame',d:r=>`+${20*r}% offline Gold`},
+  {id:'kGold',t:3,c:0,req:'gMidas',max:10,k:2,ic:'coin',n:'Kin of Gold',d:r=>`+${10*r}% Gold`},
+  {id:'gShower',t:3,c:1,req:'gLong',max:10,k:2,ic:'sk:gold',sp:'gold',act:1,n:'Coin Shower',d:r=>`During Golden Hour, every kill drops a coin pile worth ${(2+r).toFixed(1)} kills of Gold`},
   {id:'gMothR',t:3,c:2,req:'gMoth',max:10,k:2,ic:'moth',n:'Gilded Moth',d:r=>`+${30*r}% golden moth rewards`},
-  {id:'gSkip',t:4,c:0,req:'gHours',max:10,k:3,ic:'up',n:'Swift Hunt',d:r=>`${r}% chance a kill counts twice`},
-  {id:'gMidas',t:4,c:1,req:'gChest',max:20,k:3,ic:'coin',n:'Midas Touch',d:r=>`+${25*r}% Gold`},
-  {id:'gBounty',t:4,c:2,req:'gMothR',max:10,k:3,ic:'chest',n:'Boss Bounty',d:r=>`Bosses drop +${50*r}% Gold`},
-  {id:'gAge',t:5,c:1,req:'gMidas',max:5,k:6,ic:'coin',n:'Golden Age',d:r=>`All Gold ×${fmt(Math.pow(1.5,r))}`}]},
- {id:'w',n:'Wayfinder',sub:'Quality of life',col:'#4f9fd9',ic:'up',tsp:{1:0,2:1,3:3,4:6,5:10},nodes:[
+  {id:'gHours',t:3,c:3,req:'gIdle',max:8,k:2,ic:'hour',n:'Night Watch',d:r=>`Offline time limit +${r} h`},
+  {id:'gBounty',t:4,c:0,req:'kGold',max:10,k:3,ic:'chest',n:'Boss Bounty',d:r=>`Bosses drop +${50*r}% Gold`},
+  {id:'gGild',t:4,c:1,req:'gShower',max:10,k:3,ic:'sk:gold',sp:'gold',act:1,n:'Gilded Strike',d:r=>`During Golden Hour, all damage ×(1 + ${(r/10).toFixed(2)} × the digits of your Gold multiplier)`},
+  {id:'gChest',t:4,c:2,req:'gMothR',max:10,k:3,ic:'chest',n:'Treasure Gloom',d:r=>`${r}% of enemies carry a chest worth ×10 Gold`},
+  {id:'gAgeM',t:5,c:1.5,req:'gGild',max:1,k:8,ic:'sk:gold',sp:'gold',n:'Midas Age',d:()=>'Golden Hour cools down twice as fast and its Gold bonus is doubled'}]},
+ {id:'h',n:'Hunter',sub:'Bosses, Stillness and skipping',col:'#e0525a',ic:'crit',sp:'still',cols:4,nodes:[
+  {id:'hRoot',t:1,c:1.5,max:25,k:1,ic:'crit',n:"Hunter's Mark",d:r=>r},
+  {id:'gFuse',t:2,c:0,req:'hRoot',max:5,k:1,ic:'clock',n:'Long Fuse',d:r=>`+${2*r} s boss timer`},
+  {id:'hHeld',t:2,c:1,req:'hRoot',max:10,k:1,ic:'sk:still',sp:'still',n:'Held Breath',d:r=>`Stillness lasts +${r} s`},
+  {id:'wSkip',t:2,c:2,req:'hRoot',max:25,k:1,ic:'up',n:'Monster Skip',d:r=>`${r}% chance a kill counts as 3 kills`},
+  {id:'hMom',t:2,c:3,req:'hRoot',max:15,k:1,ic:'flame',act:1,n:'Momentum',d:r=>r},
+  {id:'hWeak',t:3,c:0,req:'gFuse',max:15,k:2,ic:'crit',n:'Weak Spot',d:r=>r},
+  {id:'hExec',t:3,c:1,req:'hHeld',max:10,k:2,ic:'sk:still',sp:'still',act:1,n:'Executioner',d:r=>`During Stillness, a boss below ${(2+r).toFixed(0)}% HP dies at once`},
+  {id:'gSkip',t:3,c:2,req:'wSkip',max:10,k:2,ic:'up',n:'Swift Hunt',d:r=>`${r}% chance a kill counts twice`},
+  {id:'hStamp',t:3,c:3,req:'hMom',max:1,k:4,ic:'up',n:'Stampede',d:()=>'Rampage can skip 1 more stage (up to 5)'},
+  {id:'hTrophy',t:4,c:0,req:'hWeak',max:10,k:3,ic:'shield',n:'Trophy',d:r=>`Each boss beaten on the first try: all damage ×1.02 for this run, up to ${Math.round(10*r)} times`},
+  {id:'hCold',t:4,c:1,req:'hExec',max:15,k:3,ic:'sk:still',sp:'still',act:1,n:'Cold Focus',d:r=>r},
+  {id:'wLeap',t:4,c:2,req:'gSkip',max:10,k:3,ic:'up',n:'Leap',d:r=>`Beat a boss on the first try: ${r}% chance to skip the next stage`},
+  {id:'hApex',t:5,c:1.5,req:'hCold',max:1,k:8,ic:'sk:still',sp:'still',act:1,n:'Apex Hunter',d:()=>'Stillness casts itself when a boss appears, and Executioner also works on normal enemies'}]},
+ {id:'w',n:'Wayfinder',sub:'Automation',col:'#4f9fd9',ic:'up',tsp:{1:0,2:1,3:3,4:6,5:10},nodes:[
   {id:'wRoot',t:1,c:1,max:25,k:.5,ic:'up',n:'Quick Steps',d:r=>`Stages need ${r}% fewer kills`},
   {id:'wUpg',t:2,c:0,req:'wRoot',max:1,k:.5,ic:'sword',n:'Apprentice',d:()=>'Auto-upgrade: Warden levels buy themselves'},
   {id:'wFlare',t:2,c:1,req:'wRoot',max:1,k:.5,ic:'flare',n:'Steady Flame',d:()=>'Auto-Flare: fires the Flare as soon as the meter is full'},
   {id:'wLoot',t:2,c:2,req:'wRoot',max:1,k:.5,ic:'chest',n:'Magpie',d:()=>'Loot on the ground picks itself up after 8 s'},
   {id:'wComp',t:3,c:0,req:'wUpg',max:1,k:1,ic:'paw',n:'Quartermaster',d:()=>'Auto-upgrade: companion levels buy themselves'},
-  {id:'wSkip',t:3,c:1,req:'wFlare',max:25,k:.5,ic:'up',n:'Monster Skip',d:r=>`${r}% chance a kill counts as 3 kills`},
+  {id:'wRally',t:3,c:1,req:'wFlare',max:1,k:1.5,ic:'shield',n:'Rally',d:()=>'A failed boss is retried after 3 kills instead of 10'},
   {id:'wEgg',t:3,c:2,req:'wLoot',max:1,k:1,ic:'star6',n:'Hatchkeeper',d:()=>'Eggs go into free nests and hatch by themselves'},
   {id:'wSpell',t:4,c:0,req:'wComp',max:1,k:1.5,ic:'sun',n:'Spellwright',d:()=>'Auto-upgrade: spell levels buy themselves'},
-  {id:'wLeap',t:4,c:1,req:'wSkip',max:10,k:1.5,ic:'up',n:'Leap',d:r=>`Beat a boss on the first try: ${r}% chance to skip the next stage`},
-  {id:'wRally',t:4,c:2,req:'wEgg',max:1,k:1.5,ic:'shield',n:'Rally',d:()=>'A failed boss is retried after 3 kills instead of 10'},
-  {id:'wPath',t:5,c:1,req:'wLeap',max:1,k:3,ic:'star6',n:'Pathfinder',d:()=>'Stages need half as many kills'}]},
+  {id:'wPath',t:5,c:1,req:'wRally',max:1,k:3,ic:'star6',n:'Pathfinder',d:()=>'Stages need half as many kills'}]},
 ];
-const MECH=['lWell','lDrip','wRoot','wUpg','wFlare','wLoot','wComp','wSkip','wEgg','wSpell','wLeap','wRally','wPath','fTwin','lAuto','kSix','lMulti','fHot','kBreak','lKeep','lEcho','gSkip','gChest','fTrail','lRoot','kThrift','gHours','gFuse'];
-const EXN={"fRoot": [0.2, "Tap damage"], "fSear": [0.4, "Glint damage"], "lPow": [0.15, "Skill power"], "lBlind": [0.4, "Flare damage"], "lSun": [0.5, "Sunburst damage"], "kRoot": [0.2, "Companion damage"], "kStr": [0.3, "Companion damage"], "kGold": [0.1, "Gold"], "kHunt": [0.15, "Damage to bosses"], "gRoot": [0.2, "Gold"], "gIdle": [0.2, "Offline Gold"], "gMothR": [0.3, "Golden moth rewards"], "gMidas": [0.25, "Gold"], "gBounty": [0.5, "Boss Gold"]};
+const MECH=['lWell','wRoot','wUpg','wFlare','wLoot','wComp','wSkip','wEgg','wSpell','wLeap','wRally','wPath','fTwin','lAuto','kSix','lMulti','fHot','gSkip','gChest','lRoot','gHours','gFuse','fRain','kCloud','gLong','hHeld','lPierce','lSecond','fStorm','gShower','gGild','hExec','hTrophy'];
+// "act" EXN nodes only work while their spell (or effect) runs, so they get a bigger step than the always-on ones
+const EXN={fRoot:[.2,'Tap damage'],fDance:[.3,'Tap damage during Ember Rain'],fSpark:[.4,'Glint damage (glints strike twice during Glint Frenzy)'],
+ lPow:[.15,'Spell power'],lBlind:[.4,'Flare damage'],lSun:[.5,'Sunburst damage'],lSpot:[.3,'All damage for 5 s after a Sunburst'],
+ kRoot:[.2,'Companion damage'],kStr:[.3,'Companion damage'],kCall:[.3,'Companion damage during Wick Storm'],kGold:[.1,'Gold'],kHunt:[.15,'Damage to bosses'],
+ gRoot:[.2,'Gold'],gIdle:[.2,'Offline Gold'],gMothR:[.3,'Golden moth rewards'],gMidas:[.25,'Gold'],gBounty:[.5,'Boss Gold'],
+ hRoot:[.15,'Damage to bosses'],hWeak:[.3,'Damage to bosses below half HP'],hCold:[.4,'All damage during Stillness'],hMom:[.3,'All damage for 10 s after a Rampage']};
 // v6 trees: many cheap levels, each level costs 2x the last; multiplier nodes compound per level.
 const TBASE={1:1,2:1,3:2,4:3,5:4};
 // [max levels, effect per level] for mechanic nodes; capped effects keep a sane total
-const NMX={lWell:[30,1],lDrip:[30,1],lRoot:[20,1],wRoot:[25,1],wSkip:[25,1],wLeap:[20,.5],fHot:[5,1],lMulti:[3,1],kBreak:[10,.5],lKeep:[10,.5],lEcho:[20,.25],gSkip:[20,.5],gChest:[20,.5],fTrail:[20,.5],kThrift:[20,.5],gHours:[16,.5],gFuse:[20,.25]};
+const NMX={lWell:[30,1],lRoot:[20,1],wRoot:[25,1],wSkip:[25,1],wLeap:[20,.5],fHot:[5,1],lMulti:[3,1],gSkip:[20,.5],gChest:[20,.5],gHours:[16,.5],gFuse:[20,.25],
+ fRain:[10,1],kCloud:[10,1],gLong:[10,1],hHeld:[10,1],lPierce:[10,1],lSecond:[15,1],fStorm:[10,1],gShower:[10,1],gGild:[10,1],hExec:[10,1],hTrophy:[10,1]};
 const NODE={};TREES.forEach(t=>t.nodes.forEach(n=>{n.tree=t.id;NODE[n.id]=n;n.om=n.max;if(n.om<=1){n.max=1;n.x=1}else if(n.id in EXN)n.max=30;else if(MECH.includes(n.id))[n.max,n.x]=NMX[n.id];else{n.max=30;n.x=n.om/10}}));
 for(const id in EXN)if(NODE[id]){const N=NODE[id],[k,lab]=EXN[id];N.x=42.5;N.d=r=>`${lab} ${xm(Math.pow(1+k*N.x,Math.round(r/N.x)))}`}
 const RES_T=[6,16,30,50];
@@ -1378,9 +1417,20 @@ const RES={f:[{n:'Spark',d:'Taps ×1.5'},{n:'Rhythm',d:'Every 20th tap hits as h
  l:[{n:'Glimmer',d:'Flare charges 25% faster'},{n:'Spellspark',d:'Casting a skill adds 8% Flare'},{n:'Radiance',d:'Skill power ×1.5'},{n:'Sunfall',d:'Firing a Flare resets Sunburst'}],
  k:[{n:'Kinship',d:'Companions ×1.5'},{n:'Quickening',d:'Companion specials charge 25% faster'},{n:'Harmony',d:'Role pairs and synergies give 50% more'},{n:'Stampede',d:'Companions ×3'}],
  g:[{n:'Glitter',d:'Gold ×1.5'},{n:'Lucky Find',d:'Bosses have a 10% chance to drop 5 Starglass'},{n:'Dreamer',d:'Offline Gold +50%'},{n:'Golden Era',d:'Gold ×3'}],
+ h:[{n:'Scent',d:'Damage to bosses ×1.5'},{n:'Stalker',d:'Boss timer +3 s'},{n:'Bloodlust',d:'Monster Skip chance +5%'},{n:'Apex',d:'Damage to bosses ×3'}],
  w:[{n:'Wayfarer',d:'Offline Gold ×1.5'},{n:'Shortcut',d:'Monster Skip chance +5%'},{n:'Nestwarmer',d:'Eggs hatch 20% faster'},{n:'Far Sight',d:'Gold ×1.5'}]};
 const res=(t,i)=>spentIn(t)>=RES_T[i];
-const BUILDS={w:'Pathfinder',l:'Lamplighter',k:'Beastcaller',g:'Goldwarden',fl:'Sunblade',fk:'Wildfire Warden',fg:'Ember Duelist',kl:'Shepherd of Lights',gl:'Gilded Sage',gk:'Treasure Tamer'};
+const BUILDS={w:'Pathfinder',l:'Lamplighter',k:'Beastcaller',g:'Goldwarden',h:'Huntmaster',fl:'Sunblade',fk:'Wildfire Warden',fg:'Ember Duelist',kl:'Shepherd of Lights',gl:'Gilded Sage',gk:'Treasure Tamer',fh:'Blade Stalker',hk:'Pack Hunter',gh:'Bounty Hunter',hl:'Spellstalker',hw:'Trailblazer'};
+// playstyle label once one path holds more than half the points
+const PSTY={f:'Tap build',k:'Companion build',l:'Spell build',g:'Gold build',h:'Hunter build',w:'Automation build'};
+const SPP={rain:'f',frenzy:'f',storm:'k',sun:'l',gold:'g',still:'h'};
+const SPC={sun:'#ffcf4a',rain:'#ff8a3d',gold:'#ffd84a',storm:'#9fb8ff',frenzy:'#fff3c4',still:'#bfe3ff'};
+const nIco=ic=>ic.startsWith('sk:')?SKI[ic.slice(3)]:NIC[ic];
+const actTxt=n=>n.id==='lSpot'?'Sunspot burns (5 s after a Sunburst)':n.id==='hMom'?'Momentum runs (10 s after a Rampage)':`${SKD(n.sp).n} is active`;
+function buildStyle(){const a=TREES.map(t=>[t.id,spentIn(t.id)]),tot=a.reduce((x,y)=>x+y[1],0);const top=a.sort((x,y)=>y[1]-x[1])[0];return tot>=4&&top[1]>tot/2?PSTY[top[0]]:''}
+// spell card: which path nodes feed this spell, with their current bonus
+function spPowered(s){const tr=TREES.find(t=>t.id===SPP[s.id]),L=S.tree.l[S.tree.a],ns=tr.nodes.filter(n=>n.sp===s.id&&L[n.id]);
+ return `<p class="spb" style="--pc:${tr.col}"><span class="pd"></span>${ns.length?`Powered by ${ns.map(n=>`<b>${n.n} Lv ${L[n.id]}</b> (${esc(n.d(L[n.id]*n.x))})`).join(', ')}`:`Powered by the <b>${tr.n}</b> path in Skills. No ${s.n} skills learned yet.`}</p>`}
 function buildName(){const a=TREES.map(t=>[t.id,spentIn(t.id)]).sort((x,y)=>y[1]-x[1]);if(!a[0][1])return'No build yet';if(a[1][1]>=.6*a[0][1]&&a[1][1]>=3)return BUILDS[[a[0][0],a[1][0]].sort().join('')]||'Wanderer';return BUILDS[a[0][0]]}
 const topTier=t=>{let o=1;for(let k=2;k<=5;k++)if(spentIn(t)>=TP(t)[k])o=k;return o};
 const TSP={1:0,2:4,3:10,4:20,5:36},TST={1:0,2:0,3:0,4:0,5:0};
@@ -1525,7 +1575,9 @@ const hTgt=()=>{const b=Math.max(50,S.best||1);return Math.floor(b*(1+hPush(b)))
 const hSlope=h=>{let m=Math.log(1+hW(h));if(EXPH.has(h.id))m+=Math.log(1+h.v*HEXK)*(S.att&&S.att[h.id]?2:1);return m};
 const hG=h=>Math.max(Math.log(1.1),nExp(S.best||1)/12*hSlope(h));
 // Warden + companion levels a Gold budget buys, cheapest first (bulk to a shared price cap, then one by one). Changes S.wl/S.cl/S.gold: callers save and restore them.
-function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,mx:1e15}];COMPS.forEach((c,i)=>{if(S.own[c.id])a.push({c:L=>compCost(i,L),g:()=>S.cl[i],s:L=>S.cl[i]=L,mx:capOf(i)})});return a.filter(x=>x.g()<x.mx)};
+// players who level spells get them counted by the heirloom brake; a player who never does is not braked for power they don't have
+const spBuyer=()=>(S.st.slMax||0)>=25;
+function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,mx:1e15}];COMPS.forEach((c,i)=>{if(S.own[c.id])a.push({c:L=>compCost(i,L),g:()=>S.cl[i],s:L=>S.cl[i]=L,mx:capOf(i)})});if(SPAVG&&spBuyer())for(const sk of SKILLS)if(S.best>=sk.u)a.push({c:L=>skCost(sk,L),g:()=>skL(sk),s:L=>S.sl[sk.id]=L,mx:SKMAX});return a.filter(x=>x.g()<x.mx)};
  for(let ps=0;ps<3;ps++){const xs=it();if(!xs.length||S.gold.lte(0))break;const lb=S.gold.ln();
   const info=xs.map(x=>{const L=x.g(),c0=x.c(L);return{x,L,l0:c0.ln(),g:Math.max(.02,x.c(L+1).ln()-c0.ln())}});const mn=Math.min(...info.map(i=>i.l0));if(lb-mn<Math.log(2000))break;
   const plan=X=>{let t=0;const o=info.map(i=>{if(i.l0>X)return 0;const n=Math.min(Math.floor((X-i.l0)/i.g)+1,i.x.mx-i.L);t+=Math.exp(i.l0+(n-1)*i.g-lb)/(1-Math.exp(-i.g));return n});return{t,o}};
@@ -1535,13 +1587,14 @@ function simBuy(){const it=()=>{const a=[{c:L=>wCost(L),g:()=>S.wl,s:L=>S.wl=L,m
 // slack = powers of ten your damage (Gold budget of 600 kills at hTgt(), 4 taps/s) is above what hTgt() needs: the boss inside its timer, a normal enemy in about 2 s. >0 = heirlooms already carry you past the target.
 let hSlk={k:'',v:-99};
 function hSlack(){let n=0;for(const id in S.h)n+=S.h[id];let sk=0;for(const id in S.cx||{})sk+=S.cx[id].st||0;
- const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length,activeForm().join(','),S.lg?S.lg.lv+'/'+S.lg.pg:0].join('|');if(k===hSlk.k)return hSlk.v;
- const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold,rb:S.rb};let v=-99;
- try{S.rb=0;/* heirlooms are priced against base HP; New ground slows only the in-run push */S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
-  const hp=HP(T),pB=tapDmg(true).mul(4).add(dps(EL[(T*7+3)%4],true)),needB=hp.mul(7*1.27/bossTime());
-  let sN=0;for(const e of EL)sN+=tapDmg(false).mul(4).add(dps(e,false)).max(1e-300).log10();
+ const k=[n,S.best,sk,Object.keys(S.own).length,ptsTotal()-ptsFree(),S.style,S.tree.a,Object.keys(S.att).length,activeForm().join(','),S.lg?S.lg.lv+'/'+S.lg.pg:0,JSON.stringify(S.tree.l[S.tree.a]),spBuyer()].join('|');if(k===hSlk.k)return hSlk.v;
+ const T=hTgt(),keep={stage:S.stage,wl:S.wl,cl:S.cl.slice(),gold:S.gold,rb:S.rb,sl:S.sl};let v=-99;
+ // v64: spells count too, at their average uptime (SPAVG), with spell levels bought from the same Gold budget
+ const sa=SPAVG;try{SPAVG=1;S.rb=0;/* heirlooms are priced against base HP; New ground slows only the in-run push */S.stage=T;S.wl=1;S.cl=S.cl.map(x=>x>0?1:0);S.sl={};S.gold=GOLD(T).mul(goldMul()).mul(600);simBuy();
+  const hp=HP(T),pB=tapDmg(true).mul(4).add(dps(EL[(T*7+3)%4],true)).add(spellDps(true)),needB=hp.mul(7*1.27/bossTime());
+  let sN=0;const sp=spellDps(false);for(const e of EL)sN+=tapDmg(false).mul(4).add(dps(e,false)).add(sp).max(1e-300).log10();
   v=Math.min(pB.max(1e-300).log10()-needB.log10(),sN/EL.length-hp.mul(1.135/2).log10())}
- finally{Object.assign(S,keep)}
+ finally{SPAVG=sa;Object.assign(S,keep)}
  hSlk={k,v};return v}
 const hCost=(h,L)=>{const ex=Math.max(0,hSlack()+(L-hL(h.id))*hSlope(h)*.4343);return Decimal.pow(Math.E,hG(h)*L).mul(Math.pow(L+1,1.5)).mul(Decimal.max((1+h.p)*8,hBase(h).mul(.005))).mul(Decimal.pow(10,8*ex)).ceil()};
 const hFound=()=>Object.keys(S.h).length+Object.keys(S.hb).length;
@@ -1981,6 +2034,7 @@ function specials(dt){if(!en||respawn>0)return;const f=activeForm().filter(id=>S
   rings.push({x:q.x,y:q.y,r:8*K,life:.6,c:col});rings.push({x:P.x,y:P.y,r:14*K,life:.8,c:col});
   if(!RM)for(let k=0;k<14;k++)parts.push({x:P.x+rnd(-P.r,P.r)*.5,y:P.y+rnd(-P.r,P.r)*.5,vx:rnd(-260,260),vy:rnd(-300,60),life:rnd(.5,.9),c:col});
   if(id==='marrow'||id==='nox')shake=Math.max(shake,.2);
+  if(B.storm>0&&R('kStatic'))S.flare=Math.min(1,S.flare+.03);
   addFloat(P.x,P.y-P.r-34,sp.n+' '+fmt(d),col,20);tone(300,900,.18,'triangle',.04);
   if(id==='volta'){const d3=d.div(3);hit(d3,'skill');setTimeout(()=>hit(d3,'skill'),180);setTimeout(()=>hit(d3,'skill'),360)}else hit(d,'skill')})}
 /* expeditions: companions farm a boss stage you have beaten */
@@ -2118,21 +2172,34 @@ let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:
 
 /* ---------- state ---------- */
 function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,rods:[null,null,null],fl:{},
- tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
+ tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1,v9:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
  st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},lg:null,kv2:1,pity:{},tp:null,tpi:0,tpb:-1,login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
  mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it in the Shop, or to crack eggs early.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{},unl:{},ss:null,looks:[],look:''}}
 let S=fresh();let ATT=true;try{if(sessionStorage.getItem('ws-go'))ATT=false}catch(e){}if(location.hash==='#play')ATT=false;const CLD={d:0,u:null,name:''};const LB={k:'all',all:null,week:null,err:'',at:0};let sb=null,ttMode='in',ttBusy=0,ATTI=[];
-const B={fury:0,after:0,gh:0,rain:0,storm:0,frenzy:0,still:0,oh:0,ohT:0,rainAcc:0,hotAcc:0};
+const B={fury:0,after:0,gh:0,rain:0,storm:0,frenzy:0,still:0,spot:0,mom:0,twin:0,rainAcc:0,hotAcc:0};
 const SK={sun:0,rain:0,gold:0,storm:0,frenzy:0,still:0};
 // v61: fewer, bigger spell levels (person: spell upgrades way too cheap). Power per stage of progress is unchanged:
 // ×1.4 per level at ~9× the price per level (6 stages of Gold growth), base 300 kills of Gold (was ×1.15, 2.5 stages, 30 kills).
 const SKMAX=9999,SKG=1.4,SKK=6,SKB=300;
 const skL=s=>S.sl[s.id]||1;
 const oilCost=s=>Math.round(s.o*(1+.1*(skL(s)-1)));
-const oilMax=()=>(50+.6*S.best)*(1+.1*R('lWell'));
-const oilRegen=()=>(.1+.0024*S.best)*(1+.1*R('lDrip'))*(sty('ward')?2:1)*kinFx().oil;
+// v64: max Oil 1.2 per best stage (was 0.6): spell levels come at about 1 per 6 stages, so Stillness at +10% Oil per level outgrew the whole bar late
+const oilMax=()=>(50+1.2*S.best)*(1+.1*R('lWell'));
+const oilRegen=()=>(.1+.0024*S.best)*(1+.1*R('lWell'))*(sty('ward')?2:1)*kinFx().oil;
 const SKD=id=>SKILLS.find(x=>x.id===id);
 const spw=s=>skPow().mul(Decimal.pow(SKG,skL(s)-1));
+// v64 Spell Paths: spell-active bonuses. Normally they apply while their timer runs. In SPAVG mode (heirloom brake, pacing sim)
+// they count at their average (1-u)+u·M, where u is the share of time the spell runs with steady casting, limited by Oil.
+let SPAVG=0;
+const SPB={sun:'spot',rain:'rain',gold:'gh',storm:'storm',frenzy:'frenzy',still:'still',mom:'mom'};
+const castF=()=>R('lAuto')?1:.5;// without AUTO, assume about half the casts by hand
+function oilF(){let need=0;for(const s of SKILLS)if(S.best>=s.u)need+=oilCost(s)/cdOf(s);need*=1-.02*R('lSecond');return need>0?Math.min(1,oilRegen()*(R('lFlow')?1.5:1)/need):1}
+function upt(id){if(id==='mom')return 0;const s=SKD(id);if(!s||S.best<s.u)return 0;return Math.min(1,(id==='sun'?5:durOf(s))/cdOf(s))*oilF()*castF()}
+const spA=(id,f)=>{if(!SPAVG)return B[SPB[id]]>0?f():1;const u=upt(id);if(u<=0)return 1;const M=f();return typeof M==='number'?1-u+u*M:D(M).mul(u).add(1-u)};
+// average extra damage per second from Ember Rain drops (in taps) and Sunburst casts, for SPAVG measurements
+function spTaps(){const u=upt('rain');if(u<=0)return D0;const r=Math.min(40,hm('chal').mul(10*gm('rainD')).toNumber());return spw(SKD('rain')).mul(u*(r+(R('fStorm')?(r+4)/10*(30+10*R('fStorm')):0)))}
+function sunAvg(boss){const s=SKD('sun');if(S.best<s.u)return D0;return dps(null,boss).mul(15).add(tapDmg(boss).mul(20)).mul(spw(s)).mul(RX('lSun')*gm('sunD')*(R('lTwin')?1.5:1)*oilF()*castF()/cdOf(s))}
+const spellDps=boss=>tapDmg(boss).mul(spTaps()).add(sunAvg(boss));
 const skCost=(s,L)=>GOLD(s.u+SKK*(L-1)).mul(SKB*Math.max(.6,1-hs('costS')));
 // old-scale levels (v60 and before, or a save from an older open tab) are far above what the new prices allow: convert them, same power
 function skFix(){for(const s of SKILLS){const L=S.sl[s.id];if(L>1&&L>(S.maxStage-s.u+120)/SKK+3)S.sl[s.id]=1+Math.round((L-1)*2.5/6)}}
@@ -2164,9 +2231,12 @@ const activeForm=()=>(bossTeam()?S.tp[S.tpb]:S.form).slice(0,slots()).filter(id=
 
 /* ---------- derived ---------- */
 const nfMul=()=>S.nf?Math.pow(1.1,S.nf.ol||0)*(1+.05*(S.nf.ward||0)):1;
-const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*lgDmg()*kinFx().all*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1));
-const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(B.storm>0?spw(SKD('storm')).mul(hm('jar')).add(1):1).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*(1+.04*R('kPack')*activeForm().length)*kinFx().comp);
-const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt')*kinFx().boss);
+const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*lgDmg()*kinFx().all*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1)*spA('sun',()=>RX('lSpot'))*spA('still',()=>RX('hCold'))*spA('mom',()=>RX('hMom'))*trophyM()*spA('gold',()=>R('gGild')?1+R('gGild')/10*Math.max(0,goldMul().log10()):1));
+const trophyM=()=>R('hTrophy')?Math.pow(1.02,Math.min(SPAVG?1e9:S.troph||0,Math.round(10*R('hTrophy')))):1;
+const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(spA('storm',()=>spw(SKD('storm')).mul(hm('jar')).add(1).mul(RX('kCall')))).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*(1+.04*R('kPack')*activeForm().length)*kinFx().comp);
+const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt')*RX('hRoot')*weakM()*(res('h',0)?1.5:1)*(res('h',3)?3:1)*kinFx().boss);
+// Weak Spot: bosses below half HP; measurements count it for half the fight
+const weakM=()=>{if(!R('hWeak'))return 1;const M=RX('hWeak');return SPAVG?.5+.5*M:en&&en.boss&&en.hp.lt(en.max.mul(.5))?M:1};
 // boss heirlooms give half their bonus (the square root) against other enemies too, so bosses and normal enemies can't drift far apart
 const normMul=()=>hm('hunt').mul(hx('norm')).mul(gm('huntD')).mul(hm('gaunt').mul(hm('skull')).mul(hx('boss')).sqrt());
 const tgtMul=boss=>boss?bossMul():normMul();
@@ -2191,7 +2261,7 @@ const SYN=[
  {id:'hoard',n:'Golden Hoard',ids:['aurum','glim'],k:'egg',v:1.5},
  {id:'deep',n:'Deep Tide',ids:['tide','murk','koi'],k:'all',v:1.4}];
 const KN_TXT={comp:'companion damage',boss:'boss damage',skill:'spell power',gold:'Gold',tap:'tap damage',all:'all damage',egg:'egg drops'};
-const synSm=()=>(1+.2*R('kBreak'))*(res('k',2)?1.5:1),synV=s=>s.k==='timer'?s.v*synSm():1+(s.v-1)*synSm(),pairV=r=>ROLES[r].pv*(1+.1*R('kBond'))*(res('k',2)?1.5:1);
+const synSm=()=>(1+.1*R('kBond'))*(res('k',2)?1.5:1),synV=s=>s.k==='timer'?s.v*synSm():1+(s.v-1)*synSm(),pairV=r=>ROLES[r].pv*(1+.1*R('kBond'))*(res('k',2)?1.5:1);
 const synTxt=s=>s.k==='timer'?`+${+synV(s).toFixed(1)} s boss timer`:`×${+synV(s).toFixed(2)} ${KN_TXT[s.k]}`;
 const LEG={sol:{d:'Reach stage 1,000',ok:()=>S.best>=1000},ash:{d:'Rekindle 25 times',ok:()=>(S.rek||0)>=25},lumen:{d:'Reach Ledger level 25',ok:()=>!!S.lg&&(S.lg.lv||0)>=25},aurum:{d:'Find 15 other companions',ok:()=>Object.keys(S.own).length>=15}};
 const RSEQ=['grd','kin','mys','sct','str'];
@@ -2200,9 +2270,9 @@ const AWK=600;
 const awM=i=>cx(COMPS[i].id).aw?3:1;
 const RLH={kin:'sala',grd:'pearl',mys:'horn',sct:'veil'};
 const rlh=i=>{const k=RLH[ROLE[COMPS[i].id]];return k?hm(k):D(1)};
-const ldPow=id=>{const X=cx(id),i=CI[id];return 1+(1+.25*CR[i])*(1+.2*X.st)*(X.aw?1.5:1)*(1+.1*R('kLore')+.2*R('kCounter'))*(1+hv('scale'))};
+const ldPow=id=>{const X=cx(id),i=CI[id];return 1+(1+.25*CR[i])*(1+.2*X.st)*(X.aw?1.5:1)*(1+.1*R('kLore'))*(B.storm>0&&R('kEye')?2:1)*(1+hv('scale'))};
 let kinC={k:'',v:null};
-function kinFx(AF=activeForm()){const k=AF.join(',')+'|'+(AF[0]?cx(AF[0]).st+'/'+(cx(AF[0]).aw|0):'')+'|'+R('kLore')+R('kCounter')+R('kBond')+R('kBreak')+'|'+hv('scale')+(res('k',2)?'h':'');if(kinC.k===k)return kinC.v;
+function kinFx(AF=activeForm()){const k=AF.join(',')+'|'+(AF[0]?cx(AF[0]).st+'/'+(cx(AF[0]).aw|0):'')+'|'+R('kLore')+'/'+R('kBond')+(B.storm>0&&R('kEye')?'E':'')+'|'+hv('scale')+(res('k',2)?'h':'');if(kinC.k===k)return kinC.v;
  const f={comp:1,boss:1,skill:1,gold:1,tap:1,all:1,timer:0,egg:1,oil:1,flare:1,cnt:{},pairs:[],syns:[],lead:null,full:false};
  for(const id of AF){const r=ROLE[id];f.cnt[r]=(f.cnt[r]||0)+1}
  if(AF[0]){const r=ROLE[AF[0]],L=ldPow(AF[0]);f.lead={id:AF[0],r,L};f[ROLES[r].k]*=L;if(r==='grd')f.timer+=2;if(r==='mys')f.oil*=1.5;if(r==='sct')f.egg*=2;if(r==='kin')f.flare*=1.5}
@@ -2231,16 +2301,16 @@ function gearKin(){const first=!S.kv2;S.kv2=1;
 const cDps=i=>ms(S.cl[i]).mul(COMPS[i].b*S.cl[i]*starMul(i)*bondMul(i));
 function dps(ee,boss){let s=D0;for(const id of activeForm()){const i=CI[id];s=s.add(cDps(i).mul(rlh(i)).mul(ssMul(i)*awM(i)))}return s.mul(compMul()).mul(glob()).mul(tgtMul(boss))}
 const dpsN=()=>dps(null,false);
-const tapBase=()=>wTap(S.wl).mul(hm('crown')).mul(hm('cloak')).mul(hm('knuck')).mul(hx('tap')).mul(B.still>0?spw(SKD('still')).mul(hm('bowl')).add(1):1).mul(glob()).mul((1+.08*trk('tap'))*(res('f',0)?1.5:1)*(res('f',3)?3:1)*(1+(.04+hv('tome'))*mRank())*styM('t')*kinFx().tap*RX('fRoot')*gMul('w')*(1+.01*B.oh));
+const tapBase=()=>wTap(S.wl).mul(hm('crown')).mul(hm('cloak')).mul(hm('knuck')).mul(hx('tap')).mul(spA('still',()=>spw(SKD('still')).mul(hm('bowl')).add(1))).mul(glob()).mul((1+.08*trk('tap'))*(res('f',0)?1.5:1)*(res('f',3)?3:1)*(1+(.04+hv('tome'))*mRank())*styM('t')*kinFx().tap*RX('fRoot')*gMul('w')*spA('rain',()=>RX('fDance')));
 const tapDmg=boss=>tapBase().add(dpsN().mul(.05+.01*R('fHands'))).mul(tgtMul(boss));
 const critCh=()=>.03+gs('critC')/100+.01*trk('crit')+hv('whet')+.02*R('fCrit')+.01*Math.floor(mRank()/10);
-const glintMul=()=>hm('prism').mul(hx('glint')).mul(B.frenzy>0?spw(SKD('frenzy')).mul(.5).add(1):1).mul(4*(1+.15*trk('glint'))*(res('f',2)?2:1)*RX('fSear')*gX('w',0));
+const glintMul=()=>hm('prism').mul(hx('glint')).mul(spA('frenzy',()=>spw(SKD('frenzy')).mul(.5).add(1))).mul(4*(1+.15*trk('glint'))*(res('f',2)?2:1)*RX('fSpark')*gX('w',0));
 const skPow=()=>hm('sunst').mul(hx('skill')).mul((sty('ward')?10:1)*(1+.1*trk('skill'))*RX('lPow')*(res('l',2)?1.5:1)*gX('c',1)*kinFx().skill);
-const goldMul=()=>hm('lamp').mul(hm('root')).mul(hx('gold')).mul(B.gh>0?spw(SKD('gold')).sqrt().mul(2).mul(hm('dial')):1).mul((1+.15*trk('gold'))*(res('g',0)?1.5:1)*(res('g',3)?3:1)*gX('w',1)*RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold')*Math.pow(1.5,R('gAge'))*styM('g')*lgGold()*kinFx().gold);
-const bossTime=()=>30+kinFx().timer+2*trk('timer')+2*R('gFuse')+hv('glass');
-const cdOf=s=>s.cd*(1-gs('cdR')/100)*(1-hv('taper'))*(1-.05*Math.min(10,Math.floor((skL(s)-1)/4)))*(sty('ward')?.7:1)*(1-.02*R('lRoot'))*Math.max(.5,1-.03*trk('cd'));
-const durOf=s=>s.dur*gm('durS')*hm('lwick')*(sty('ward')?1.5:1)*(1+.1*R('lBurn'));
-const compCost=(i,L)=>Decimal.pow(1.095,Math.max(0,L-100)).mul(COMPS[i].c*(1+Math.min(1,Math.max(0,L-1)/100))*Math.pow(1.08,Math.min(L,100))*(1-.03*R('kThrift'))*(1-hv('purse')));
+const goldMul=()=>hm('lamp').mul(hm('root')).mul(hx('gold')).mul(spA('gold',()=>spw(SKD('gold')).sqrt().mul(R('gAgeM')?4:2).mul(hm('dial')))).mul((1+.15*trk('gold'))*(res('g',0)?1.5:1)*(res('g',3)?3:1)*gX('w',1)*RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold')*styM('g')*lgGold()*kinFx().gold);
+const bossTime=()=>30+kinFx().timer+2*trk('timer')+2*R('gFuse')+hv('glass')+(res('h',1)?3:0);
+const cdOf=s=>s.cd*(1-gs('cdR')/100)*(1-hv('taper'))*(1-.05*Math.min(10,Math.floor((skL(s)-1)/4)))*(sty('ward')?.7:1)*(1-.02*R('lRoot'))*Math.max(.5,1-.03*trk('cd'))*(s.id==='gold'&&R('gAgeM')?.5:1);
+const durOf=s=>(s.dur+({rain:R('fRain'),storm:R('kCloud'),gold:2*R('gLong'),still:R('hHeld')}[s.id]||0))*gm('durS')*hm('lwick')*(sty('ward')?1.5:1)*(1+.1*R('lBurn'));
+const compCost=(i,L)=>Decimal.pow(1.095,Math.max(0,L-100)).mul(COMPS[i].c*(1+Math.min(1,Math.max(0,L-1)/100))*Math.pow(1.08,Math.min(L,100))*(1-hv('purse')));
 const offMul=()=>gm('goldO')*RX('gIdle')*(res('g',2)?1.5:1)*(1+.25*hv('quilt'))*(1+hs('offl'))*(res('w',0)?1.5:1);
 const nextBossEl=()=>EL[(S.stage*7+3)%4];
 
@@ -2259,7 +2329,7 @@ const wardX=()=>W*(W<560?.3:.22);
 const lantern=()=>({x:wardX()+44*K,y:gY()-150*K});
 
 let en=null,respawn=0,T=0;
-const parts=[],floats=[],rings=[];let glints=[],glintT=1,moth=null,mothT=rnd(40,70),wildCount=0,lanternPulse=0,shake=0;
+const parts=[],floats=[],rings=[];let glints=[],glintT=1,moth=null,mothT=rnd(40,70),scorchN=0,stormN=0,lanternPulse=0,shake=0;
 function spawn(){
  const boss=S.wave>=10&&!S.farm;
  const el=boss?nextBossEl():EL[Math.floor(Math.random()*4)];
@@ -2278,7 +2348,7 @@ function enPos(){const r=Math.min((en&&en.boss?92:62)*K*(en&&en.k.wide?1.12:1),H
 const OVK=1,RCAP=4,RSTEP=2*Math.log10(1.45);
 let rampR=null;
 // a boss killed mostly by one hit r times its HP skips ahead: +1 stage per ×2.1 (two stages of HP growth), at most RCAP
-const rampK=r=>r==null?0:Math.max(0,Math.min(RCAP,Math.floor(r/RSTEP+1e-9)));
+const rampK=r=>r==null?0:Math.max(0,Math.min(RCAP+(R('hStamp')?1:0),Math.floor(r/RSTEP+1e-9)));
 function overkill(rem,q){const kn=KN(S.stage);let n=0;
  while(S.wk+n<kn&&n<200){const h=HP(S.stage).mul(1+.27*Math.min(1,(S.wk+n)/kn));if(rem.lt(h.mul(OVK)))break;rem=rem.sub(h);n++}
  if(!n)return;const g=GOLD(S.stage).mul(goldMul()).mul(n);S.gold=S.gold.add(g);S.st.kills+=n;bondGain(n);S.st.ovk=(S.st.ovk||0)+n;
@@ -2286,16 +2356,18 @@ function overkill(rem,q){const kn=KN(S.stage);let n=0;
  addFloat(q.x,q.y-q.r-40,`Overkill ×${n+1}`,'#ffb547',n>=10?24:20);addFloat(q.x+q.r*.9,q.y-q.r*.2-26,'+'+fmt(g),'#ffd36b',17);
  if(!RM)for(let i=0;i<Math.min(16,4+n);i++)puffs.push({x:q.x+rnd(-q.r,q.r)*.8,y:q.y+rnd(-q.r,q.r)*.6,r:rnd(.2,.4)*q.r,life:rnd(.4,.7),c:'#ffb547'})}
 function rampage(k,p){let g=D0,kl=0;for(let j=0;j<k;j++){const st=S.stage+j,kn=KN(st);g=g.add(GOLD(st).mul(kn+BOSS_GOLD*RX('gBounty')*gm('goldB')));kl+=kn}
- g=g.mul(goldMul());S.gold=S.gold.add(g);S.stage+=k;S.st.kills+=kl;S.st.bosses+=k;S.st.ramp=(S.st.ramp||0)+k;bondGain(kl);
+ g=g.mul(goldMul());S.gold=S.gold.add(g);S.stage+=k;S.st.kills+=kl;if(R('hMom'))B.mom=10;S.st.bosses+=k;S.st.ramp=(S.st.ramp||0)+k;bondGain(kl);
  addFloat(p.x,p.y-p.r-70,`RAMPAGE! +${k} stage${k>1?'s':''}`,'#ff7a3d',26);addFloat(p.x+p.r*.9,p.y-p.r*.2-40,'+'+fmt(g),'#ffd36b',18);shake=.45;buzz(40);
  if(!RM)for(let i=0;i<10;i++)rings.push({x:p.x,y:p.y,r:10+i*6,life:.5+i*.05,c:i%2?'#ff7a3d':'#ffd36b'});
- if(!S.rampT){S.rampT=1;setTimeout(()=>toast('Rampage! Crushing a boss in one hit skips you ahead, up to 4 stages'),400)}}
+ if(!S.rampT){S.rampT=1;setTimeout(()=>toast(`Rampage! Crushing a boss in one hit skips you ahead, up to ${RCAP+(R('hStamp')?1:0)} stages`),400)}}
 // burst: for companion damage (tiny per-frame ticks) the team's damage over a quarter second, about one tap's spacing.
 // It counts as the hit size for Rampage and also carries over the respawn gap, so idle teams overkill too.
 function hit(d,kind,burst){
  if(!en||respawn>0)return;
  if(en.boss)rampR=en.hp.gte(en.max.mul(.5))?D(burst||d).div(en.max).log10():null;
  en.hp=en.hp.sub(d);if(kind!=='dps'){en.flash=.1;en.sq=.12;en.kb=1}
+ // Executioner: during Stillness a boss (any enemy with Apex Hunter) below the line dies at once
+ if(B.still>0&&R('hExec')&&(en.boss||R('hApex'))&&en.hp.gt(0)&&en.hp.lt(en.max.mul((2+R('hExec'))/100))){const q=enPos();addFloat(q.x,q.y-q.r-50,'Executed!','#ff8a8f',22);rings.push({x:q.x,y:q.y,r:12,life:.7,c:'#e0525a'});en.hp=D0}
  if(en.hp.lte(0)){setText($('#eHp'),'0 HP');$('#eBar').style.width='0%';const ov=en.hp.neg(),nb=!en.boss&&!S.farm,q=enPos();kill();if(nb&&S.wave<10)overkill(burst?ov.add(burst):ov,q)}
 }
 function addFloat(x,y,t,c,s){if(ATT&&(y<H*.5||floats.length>6))return;if(floats.length>40)floats.shift();floats.push({x,y,t,c,s:s||16,life:1})}
@@ -2304,6 +2376,9 @@ function kill(){
  let g=GOLD(S.stage).mul(goldMul()).mul((en.boss?BOSS_GOLD*RX('gBounty')*gm('goldB'):1)*(en.chest?10:1));
  if(Math.random()<hv('twin')+gs('dblG')/100){g=g.mul(2)}
  S.gold=S.gold.add(g);S.st.kills++;bondGain(en.boss?5:1);if(en.boss)ssXP(4,1);
+ if(R('lFlow')&&SKILLS.some(x=>B[SPB[x.id]]>0&&x.id!=='sun'))S.oil=Math.min(oilMax(),(S.oil||0)+.005*oilMax());
+ if(B.gh>0&&R('gShower')){const cg=GOLD(S.stage).mul(goldMul()).mul(2+R('gShower'));S.gold=S.gold.add(cg);addFloat(p.x-p.r*.6,p.y-p.r*.5,'Coins +'+fmt(cg),'#ffe38a',15)}
+ if(en.boss&&!S.fails&&R('hTrophy'))S.troph=(S.troph||0)+1;
  addFloat(p.x+p.r*.9,p.y-p.r*.2,'+'+fmt(g),'#ffd36b',en.boss||en.chest?22:15);
  const L=lantern();
  if(!RM){for(let i=0;i<(en.boss?10:5);i++)puffs.push({x:p.x+rnd(-p.r,p.r)*.6,y:p.y+rnd(-p.r,p.r)*.5,r:rnd(.25,.45)*p.r,life:rnd(.5,.8),c:i%2?'#221838':mix('#221838',ELC[en.el],.4)});const gt=goldTarget();for(let i=0;i<(en.boss?10:4);i++)parts.push({coin:1,x:p.x+rnd(-10,10),y:p.y,vx:rnd(-140,140),vy:rnd(-300,-160),life:1.35,tx:gt.x,ty:gt.y})}
@@ -2321,7 +2396,7 @@ function kill(){
  }else if(S.farm){
   S.farmKills++;if(S.set.autoBoss&&S.farmKills>=(R('wRally')?3:10)){S.farm=false;S.farmKills=0;S.wave=10}
  }else{
-  S.wk=(S.wk||0)+((Math.random()<.01*R('gSkip')+gs('skipC')/100)?2:1)+((Math.random()<(R('wSkip')+(res('w',1)?5:0))/100)?2:0);if(S.wk>=KN(S.stage)){S.wk=KN(S.stage);S.wave=10}
+  S.wk=(S.wk||0)+((Math.random()<.01*R('gSkip')+gs('skipC')/100)?2:1)+((Math.random()<(R('wSkip')+(res('w',1)?5:0)+(res('h',2)?5:0))/100)?2:0);if(S.wk>=KN(S.stage)){S.wk=KN(S.stage);S.wave=10}
  }
  en=null;respawn=.22;
 }
@@ -2336,22 +2411,30 @@ function onBest(ob){
 }
 function bossFail(){S.farm=true;S.fails++;S.farmKills=0;S.wave=10;toast('The boss escaped. Level up, then try again.');en=null;respawn=.3}
 
+// tap numbers take the colour of the path whose spell bonus is running, so the build shows in battle
+const pathTint=()=>B.still>0&&R('hCold')?'#ffb0b4':B.rain>0&&R('fDance')?'#ffc49a':B.spot>0&&R('lSpot')?'#fff0a8':B.gh>0&&R('gGild')?'#ffe38a':B.mom>0&&R('hMom')?'#ffb0b4':'';
+// a spell glows in its path colour while path nodes are adding to it
+const spPow=id=>TREES.find(t=>t.id===SPP[id]).nodes.some(n=>n.sp===id&&(n.act||n.pw)&&R(n.id));
 function tapAt(x,y,auto,mul){
  if(!en||respawn>0)return;
  const p=enPos();let glint=-1;
  if(!auto){for(let i=0;i<glints.length;i++){const g=glints[i];if(Math.hypot(x-(p.x+g.x*p.r),y-(p.y+g.y*p.r))<Math.max(30,40*K)){glint=i;break}}}
- if(!auto){S.st.taps++;combo=comboT>0?combo+1:1;comboT=.9;if(combo>(S.st.bestCombo||0))S.st.bestCombo=combo;comboUI();if(R('fHeat')){B.oh=Math.min(5*R('fHeat'),B.oh+1);B.ohT=3}}
+ if(!auto){S.st.taps++;combo=comboT>0?combo+1:1;comboT=.9;if(combo>(S.st.bestCombo||0))S.st.bestCombo=combo;comboUI()}
+ // Scorching Drops: rain drops fill the Flare like taps and every 5th one pops a glint
+ if(auto==='rain'&&R('fScorch')){addFlare(.008);if(glints.length&&++scorchN%5===0)glint=0}
+ // Firestorm: during Ember Rain every 10th tap or drop calls a meteor
+ if(B.rain>0&&R('fStorm')&&(!auto||auto==='rain')&&++stormN%10===0){const md=tapDmg(en.boss).mul(spw(SKD('rain'))).mul(30+10*R('fStorm'));rings.push({x:p.x,y:p.y,r:12,life:.9,c:'#ff7a3d'});if(!RM)for(let i=0;i<10;i++)parts.push({x:p.x+rnd(-p.r,p.r)*.4,y:p.y-p.r*1.6,vx:rnd(-60,60),vy:rnd(200,420),life:.6,c:i%2?'#ff7a3d':'#ffd36b'});addFloat(p.x,p.y-p.r-40,'Meteor '+fmt(md),'#ff9b5e',22);hit(md,'tap');if(!en)return}
  let d=tapDmg(en.boss).mul(auto?1:comboMul()).mul(mul||1),txt,col='#fff',sz=15;
  if(!auto&&glint<0&&res('f',1)&&S.st.taps%20===0){d=d.mul(glintMul());col='#ffe08a';sz=21}
  if(glint>=0){
   const g=glints.splice(glint,1)[0];d=d.mul(glintMul());S.st.glints++;col='#ffe08a';sz=22;
   addFlare(.05);sfx('crit');buzz(8);
   for(let i=0;i<8&&!RM;i++)parts.push({x:p.x+g.x*p.r,y:p.y+g.y*p.r,vx:rnd(-200,200),vy:rnd(-200,200),life:.5,c:'#fff3c4'});
-  if(Math.random()<.05*R('fTrail'))addGlint();
-  if(R('fWild')&&++wildCount%10===0){const wd=tapDmg(en.boss).mul(glintMul()).mul(10+5*R('fWild'));rings.push({x:p.x,y:p.y,r:10,life:1,c:'#ff7a3d'});addFloat(p.x,p.y-p.r-40,'Wildfire '+fmt(wd),'#ff9b5e',24);hit(d,'tap');if(en)hit(wd,'tap');return}
+  if(B.frenzy>0&&R('fSpark')){d=d.mul(2);col='#fff3c4'}
  }else if(Math.random()<critCh()){d=d.mul(hm('fang')).mul(hx('crit')).mul((3+.5*R('fMolten'))*gm('critD'));col='#ffb547';sz=18}
  if(!auto)addFlare(.008);
  if(!auto&&S.best<150&&d.gte(en.max)){sz+=7;col=col==='#fff'?'#ffe9a3':col;rings.push({x:p.x,y:p.y,r:p.r*.6,life:.45,c:col})}
+ if(col==='#fff'){const pc=pathTint();if(pc)col=pc}
  if(!auto||Math.random()<.3)addFloat(p.x+rnd(-p.r*.9,p.r*.9),p.y-rnd(-p.r*.3,p.r*.8),fmt(d),col,sz);
  if(!auto){lanternPulse=1;sfx('hit')}
  hit(d,'tap');
@@ -2363,13 +2446,12 @@ function comboUI(){const el=$('#combo');if(!el)return;if(combo<5){el.hidden=true
 function addFlare(a){S.flare=Math.min(1,S.flare+a*(1+.1*R('lCharge'))*gX('c',0)*(sty('fist')?1.5:1)*hm('bellow')*(res('l',0)?1.25:1)*(1+.1*trk('flare'))*kinFx().flare)}
 function fireFlare(){if(!UL('flare'))return;
  if(S.flare<1)return;
- S.flare=Math.min(.9,.06*R('lKeep')+hv('plume')+gs('keepF')/100);S.st.flares++;
+ S.flare=Math.min(.9,hv('plume')+gs('keepF')/100);S.st.flares++;
  let d=tapDmg(false).mul(25).add(dpsN().mul(6)).mul(hm('flint')).mul(hx('flare')).mul(RX('lBlind')*(1+.6*R('lMulti'))*gm('flareD'));
  for(let i=0;i<R('lMulti');i++)rings.push({x:lantern().x,y:lantern().y,r:20,life:1.3+.3*i,c:'#ffb547'});
  rings.push({x:lantern().x,y:lantern().y,r:20,life:1,c:'#ffe08a'});shake=.3;sfx('flare');
  if(R('lAfter'))B.after=2*R('lAfter');
  if(res('l',3))SK.sun=0;
- if(R('lEcho'))for(const k in SK)SK[k]*=Math.max(0,1-.2*R('lEcho'));
  let n=0;
  while(d.gt(0)&&n<12){
   if(!en){if(S.wave>=10&&!S.farm&&n>0)break;spawn();respawn=0}
@@ -2380,11 +2462,15 @@ function fireFlare(){if(!UL('flare'))return;
   if(en.hp.lte(en.max.mul(1e-9))){en.hp=D0;kill();respawn=.22}else break;
  }
 }
+function sunburst(k){if(!en||respawn>0)return;const p=spw(SKD('sun'));let d=dps(en.el,en.boss).mul(15).add(tapDmg(en.boss).mul(20)).mul(p).mul(RX('lSun')*gm('sunD')*k);
+ // Solar Pierce: a floor of the boss's max HP, so Sunburst still bites on a wall
+ if(en.boss&&R('lPierce'))d=Decimal.max(d,en.max.mul((1+.5*R('lPierce'))/100));
+ const q=enPos();rings.push({x:q.x,y:q.y,r:10,life:.8,c:'#fff1b0'});addFloat(q.x,q.y-q.r-30,(k<1?'Twin Sun ':'Sunburst ')+fmt(d),'#fff1b0',22);hit(d,'skill')}
 function castSkill(id){
  const s=SKILLS.find(x=>x.id===id);if(S.best<s.u||SK[id]>0)return;
- if(!ATT){const oc=oilCost(s);if(S.oil<oc){if(!castSkill.q)toast(`Not enough Oil for ${s.n} (${oc})`);return}if(id==='sun'&&!en)return;S.oil-=oc}
+ if(!ATT){const oc=oilCost(s);if(S.oil<oc){if(!castSkill.q)toast(`Not enough Oil for ${s.n} (${oc})`);return}if(id==='sun'&&!en)return;if(Math.random()<.02*R('lSecond')){const q=lantern();addFloat(q.x,q.y-40,'Second Wick: free!','#ffe08a',16)}else S.oil-=oc}
  const p=spw(s);if(res('l',1))S.flare=Math.min(1,S.flare+.08);
- if(id==='sun'){if(!en)return;const d=dps(en.el,en.boss).mul(15).add(tapDmg(en.boss).mul(20)).mul(p).mul(RX('lSun')*gm('sunD'));const q=enPos();rings.push({x:q.x,y:q.y,r:10,life:.8,c:'#fff1b0'});addFloat(q.x,q.y-q.r-30,'Sunburst '+fmt(d),'#fff1b0',22);hit(d,'skill')}
+ if(id==='sun'){if(!en)return;sunburst(1);if(R('lSpot'))B.spot=5;if(R('lTwin'))B.twin=2}
  if(id==='rain')B.rain=durOf(s);
  if(id==='gold')B.gh=durOf(s);
  if(id==='storm')B.storm=durOf(s);
@@ -2397,18 +2483,19 @@ function castSkill(id){
 let dirty=true,saveT=0,advT=0;
 function update(dt){
  T+=dt;S.run+=dt;S.st.time+=dt;
- for(const k of['fury','after','gh','rain','storm','frenzy','still'])if(B[k]>0)B[k]=Math.max(0,B[k]-dt);
- if(B.ohT>0){B.ohT-=dt;if(B.ohT<=0)B.oh=0}
+ for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom'])if(B[k]>0)B[k]=Math.max(0,B[k]-dt);
+ if(B.twin>0){B.twin-=dt;if(B.twin<=0){B.twin=0;sunburst(.5)}}
  for(const k in SK)if(SK[k]>0)SK[k]=Math.max(0,SK[k]-dt);
  {const m=oilMax();if(S.oil==null||!isFinite(S.oil))S.oil=m;S.oil=Math.min(m,S.oil+oilRegen()*dt)}
  if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;comboUI()}}
+ if(R('hApex')&&en&&en.boss&&respawn<=0&&B.still<=0&&SK.still<=0&&S.best>=SKD('still').u){castSkill.q=1;castSkill('still');castSkill.q=0}
  if(R('lAuto')&&S.set.autoSk&&en){castSkill.q=1;for(const s of SKILLS)if(S.best>=s.u&&SK[s.id]<=0)castSkill(s.id);castSkill.q=0}
- specials(dt*(sty('kin')?1.5:1)*hm('collar')*(res('k',1)?1.25:1)*gm('specC'));
+ specials(dt*(sty('kin')?1.5:1)*hm('collar')*(res('k',1)?1.25:1)*gm('specC')*(B.storm>0&&R('kEye')?2:1));
  if(respawn>0){respawn-=dt;if(respawn<=0){respawn=0;spawn()}}
  if(!en&&respawn<=0)spawn();
  if(en){
   const d=dps(en.el,en.boss);if(d.gt(0))hit(d.mul(dt),'dps',d.mul(.25));
-  if(B.rain>0){B.rainAcc+=dt*Math.min(40,hm('chal').mul(10*gm('rainD')).toNumber());const rm=spw(SKD('rain'));while(B.rainAcc>=1){B.rainAcc--;tapAt(0,0,true,rm)}}
+  if(B.rain>0){B.rainAcc+=dt*Math.min(40,hm('chal').mul(10*gm('rainD')).toNumber());const rm=spw(SKD('rain'));while(B.rainAcc>=1&&en){B.rainAcc--;tapAt(0,0,'rain',rm)}}
   if(R('fHot')){B.hotAcc+=dt*R('fHot');while(B.hotAcc>=1){B.hotAcc--;tapAt(0,0,true)}}
   if(en&&en.boss&&respawn<=0){if(B.still<=0)bossLeft-=dt;if(bossLeft<=0)bossFail()}
   if(en){
@@ -3006,7 +3093,7 @@ $('#menuBtn').onclick=()=>{open=!(open&&tab==='more');tab='more';dirty=true;buil
 $('#autoBtn').onclick=()=>{if(!R('lAuto')){toast('Learn Clockwork Wick in the Lantern skill tree to unlock AUTO');return}S.set.autoSk=!S.set.autoSk};
 addEventListener('resize',()=>document.documentElement.style.setProperty('--navh',$('#tabs').offsetHeight+'px'));
 function buildSkills(){
- $('#skills').innerHTML=SKILLS.filter(s=>S.best>=s.u).map((s,i)=>`<button class="sk" data-sk="${s.id}" title="${s.n}: ${esc(s.d(skPow()))} Key ${i+1}" aria-label="${s.n}">${SKI[s.id]}<i class="t" id="skt-${s.id}"></i><i class="oc" id="sko-${s.id}"></i><b id="skc-${s.id}">${SKSH[s.id]}</b></button>`).join('');$('#skills').classList.toggle('many',SKILLS.filter(s=>S.best>=s.u).length>4);
+ $('#skills').innerHTML=SKILLS.filter(s=>S.best>=s.u).map((s,i)=>`<button class="sk" style="--pc:${TREES.find(t=>t.id===SPP[s.id]).col}" data-sk="${s.id}" title="${s.n}: ${esc(s.d(skPow()))} Key ${i+1}" aria-label="${s.n}">${SKI[s.id]}<i class="t" id="skt-${s.id}"></i><i class="oc" id="sko-${s.id}"></i><b id="skc-${s.id}">${SKSH[s.id]}</b></button>`).join('');$('#skills').classList.toggle('many',SKILLS.filter(s=>S.best>=s.u).length>4);
 }
 $('#skills').onclick=e=>{const b=e.target.closest('[data-sk]');if(b)castSkill(b.dataset.sk)};
 const buyMode=()=>`<div class="seg" role="group" aria-label="Buy amount">${[1,10,25,'max'].map(m=>`<button data-mode="${m}" class="${S.set.buy==m?'on':''}">${m==='max'?'Max':'×'+m}</button>`).join('')}</div>`;
@@ -3036,8 +3123,8 @@ function renderPanel0(){
    <p style="font-size:13px;margin-top:6px"><b>Combo:</b> keep tapping without a pause to build a combo, worth up to <b>×${(1+comboCap()*(.005+hv('echo'))).toFixed(2)}</b> tap damage at ${comboCap()} taps. Best combo: <b id="mbc"></b>.</p></div>`}
   h+=S.best<STY_U?`<div class="card"><h3>Warden style</h3><p style="font-size:13px">Unlocks at stage ${STY_U} (best ${S.best}). Pick one big specialty that fits your build: Ember Fist (taps), Lantern Ward (skills), Wild Kin (companions) or Gilded Hand (Gold).</p></div>`
    :`<div class="card"><h3>Warden style</h3><p id="styD" style="font-size:13px">${STYLES.find(x=>x.id===S.style).d}</p><div class="styl">${STYLES.map(x=>`<button data-sty="${x.id}" class="${S.style===x.id?'on':''}" title="${x.d}">${x.n}</button>`).join('')}</div><p class="sub" style="margin:6px 0 0">${S.styF?'Your next change is free. You get a free change after every Rekindle.':`Changing costs ${STY_COST} Starglass until your next Rekindle.`}</p></div>`;
-  h+=`<div class="ttl">Skills</div>${hw('Skills',`Level skills with Gold. Every level multiplies the skill's power by ×1.4, so it grows fast: Lv 10 is ×21, Lv 20 is ×600, Lv 50 is ×14 million. Each level costs about 9× more than the last, so you earn roughly one level per 6 stages of progress. Every 4 levels: −5% cooldown (up to −50% at Lv 41). Levels reset on Rekindle. Keys 1–6 cast them.<br><br>Casting a skill costs Oil. Each skill level adds 10% to its Oil cost. Oil refills over time. Max Oil and refill speed grow with your best stage, and with Oil Well and Steady Drip in the Lantern skill tree.`)}`;
-  for(const s of SKILLS){const on=S.best>=s.u;h+=`<div class="card skc ${on?'':'locked'}"><div class="row"><div class="who"><span class="ski">${SKI[s.id]}</span><div><h3>${s.n} ${on?`<span class="lvt" id="skl-${s.id}"></span>`:''}</h3><p id="skd-${s.id}">${esc(s.d(spw(s)))}</p><div class="stats">${on?`<span class="st">${NIC.drop}<b id="sko2-${s.id}">${oilCost(s)} Oil</b></span><span class="st">${IC.clock}<b>${Math.round(cdOf(s))} s</b></span>${s.dur?`<span class="st">${IC.hour}<b>${Math.round(durOf(s))} s</b></span>`:''}`:`<span class="st">${IC.lock}<b>Stage ${s.u}</b></span>`}</div>${on?`<p class="nx" id="skn-${s.id}"></p>`:''}</div></div>${on?`<div class="skbb"><button class="buy" data-skl="${s.id}" id="skb-${s.id}"><span>Level up</span><small id="skc2-${s.id}"></small></button><button class="buy mx" data-noh data-sklm="${s.id}" id="skm-${s.id}"><span id="skmn-${s.id}">Max</span><small id="skmc-${s.id}"></small></button></div>`:''}</div></div>`}
+  h+=`<div class="ttl">Skills</div>${hw('Skills',`Level skills with Gold. Every level multiplies the skill's power by ×1.4, so it grows fast: Lv 10 is ×21, Lv 20 is ×600, Lv 50 is ×14 million. Each level costs about 9× more than the last, so you earn roughly one level per 6 stages of progress. Every 4 levels: −5% cooldown (up to −50% at Lv 41). Levels reset on Rekindle. Keys 1–6 cast them.<br><br>Casting a skill costs Oil. Each skill level adds 10% to its Oil cost. Oil refills over time. Max Oil and refill speed grow with your best stage, and with Deep Well in the Lantern path. Each spell is powered by one Spell Path in Skills (Ember Rain and Glint Frenzy by Flame, Wick Storm by Kindred, Sunburst by Lantern, Golden Hour by Fortune, Stillness by Hunter).`)}`;
+  for(const s of SKILLS){const on=S.best>=s.u;h+=`<div class="card skc ${on?'':'locked'}"><div class="row"><div class="who"><span class="ski">${SKI[s.id]}</span><div><h3>${s.n} ${on?`<span class="lvt" id="skl-${s.id}"></span>`:''}</h3><p id="skd-${s.id}">${esc(s.d(spw(s)))}</p>${on?spPowered(s):''}<div class="stats">${on?`<span class="st">${NIC.drop}<b id="sko2-${s.id}">${oilCost(s)} Oil</b></span><span class="st">${IC.clock}<b>${Math.round(cdOf(s))} s</b></span>${s.dur?`<span class="st">${IC.hour}<b>${Math.round(durOf(s))} s</b></span>`:''}`:`<span class="st">${IC.lock}<b>Stage ${s.u}</b></span>`}</div>${on?`<p class="nx" id="skn-${s.id}"></p>`:''}</div></div>${on?`<div class="skbb"><button class="buy" data-skl="${s.id}" id="skb-${s.id}"><span>Level up</span><small id="skc2-${s.id}"></small></button><button class="buy mx" data-noh data-sklm="${s.id}" id="skm-${s.id}"><span id="skmn-${s.id}">Max</span><small id="skmc-${s.id}"></small></button></div>`:''}</div></div>`}
   h+=`<details class="card help"><summary class="g">How to play</summary><ul><li>Tap the battle to attack.</li><li>Tap the sparkles on enemies for a ${xm(glintMul())} crit. They also charge Flare fastest.</li><li>Flare burns through several enemies at once.</li><li>After enough kills a boss with a timer appears. Later stages need more kills.</li><li>Catch the golden moth for a bonus.</li><li>Hold a level-up button to keep buying.</li><li>Keys: Space taps, F fires Flare, 1 to 3 cast skills.</li></ul></details>`;
   P.innerHTML=h;
   reg('mxp',el=>{const r=mRank();el.style.width=pct(r>=100?1:((S.st.taps||0)-mNeed(r))/(mNeed(r+1)-mNeed(r)))});
@@ -3159,21 +3246,26 @@ function renderPanel0(){
  }
  if(tab==='tree'){
   const tr=TREES.find(t=>t.id===treeTab),L=S.tree.l[S.tree.a];
-  h+=`<div class="card" style="padding:8px 10px"><div class="row"><div><h3 id="spH"></h3><p style="font-size:13px;margin:0">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p>${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Tier 1 skills cost 1 point per level. In higher tiers, the cost doubles every 5 levels. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<p class="bld">Build: <b id="bldN"></b></p></div><div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div>`;
-  h+=`<div class="tbr">${TREES.map(t=>`<button data-tt="${t.id}" class="${treeTab===t.id?'on':''}" style="--tc:${t.col}">${NIC[t.ic]}${t.n}<small id="tsp-${t.id}"></small></button>`).join('')}</div>`;
+  h+=`<div class="card" style="padding:8px 10px"><div class="row"><div><h3 id="spH"></h3><p style="font-size:13px;margin:0">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p>${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Tier 1 skills cost 1 point per level. In higher tiers, the cost doubles every 5 levels. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<p class="bld">Build: <b id="bldN"></b></p><div class="bbar" id="bbar"></div></div><div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div>`;
+  if(S.spNew)h+=`<div class="card spnew"><div class="who"><span class="ski">${SKI.rain}</span><div><h3>New: Spell Paths</h3><p>Each path now powers one spell: Flame with Ember Rain, Kindred with Wick Storm, Lantern with Sunburst and Oil, Fortune with Golden Hour, and the new <b>Hunter</b> path with Stillness and skipping. Nodes with a ${NIC.flame} only work while their spell is active. Every point was refunded, so build your path.</p></div></div><button class="btn" data-spnew>Got it</button></div>`;
+  h+=`<div class="tbr">${TREES.map(t=>`<button data-tt="${t.id}" class="${treeTab===t.id?'on':''}" style="--tc:${t.col}">${NIC[t.ic]}${t.sp?`<i class="tsk">${SKI[t.sp]}</i>`:''}${t.n}<small id="tsp-${t.id}"></small></button>`).join('')}</div>`;
   h+=`<div class="card resc" style="--tc:${tr.col}"><h3>${tr.n} Resonance <span class="sub">bonuses for points spent in this tree</span></h3><div class="resg">${RES[tr.id].map((r,i)=>`<div class="rs" id="rs-${i}"><b>${RES_T[i]}</b><div><span>${r.n}</span><small>${r.d}</small></div></div>`).join('')}</div></div>`;
   const rows=5,HH=RH*rows+6;
-  let ln='';for(const n of tr.nodes)if(n.req){const q=NODE[n.req];ln+=`<line id="tln-${n.id}" x1="${100+200*q.c}" y1="${(q.t-1)*RH+53}" x2="${100+200*n.c}" y2="${(n.t-1)*RH+53}"/>`}
-  h+=`<div class="tmap" style="--tc:${tr.col}"><div class="thead"><div><b>${tr.n}</b> <span>${tr.sub}</span></div><button class="btn ghost" data-reset="${tr.id}">Reset</button></div><div class="tbody" style="height:${HH}px">
+  const nc=tr.cols||3,NX=c=>(2*c+1)/(2*nc);
+  let ln='';for(const n of tr.nodes)if(n.req){const q=NODE[n.req];ln+=`<line id="tln-${n.id}" x1="${600*NX(q.c)}" y1="${(q.t-1)*RH+53}" x2="${600*NX(n.c)}" y2="${(n.t-1)*RH+53}"/>`}
+  h+=`<div class="tmap${nc===4?' c4':''}" style="--tc:${tr.col}"><div class="thead"><div><b>${tr.n}</b> <span>${tr.sub}</span></div><button class="btn ghost" data-reset="${tr.id}">Reset</button></div><div class="tbody" style="height:${HH}px">
    <svg class="tlines" viewBox="0 0 600 ${HH}" preserveAspectRatio="none" style="height:${HH}px">${ln}</svg>`;
+  // the spell column is drawn in the spell's colour
+  if(tr.sp){const sc=tr.nodes.find(n=>n.sp===tr.sp&&n.t===2);if(sc)h+=`<span class="tspc" style="--sc:${SPC[tr.sp]};left:${NX(sc.c)*100}%;width:${Math.round(84/nc)}%;bottom:${RH+6}px" title="${SKD(tr.sp).n} column"></span>`}
   for(let t=2;t<=5;t++)h+=`<span class="tgate" id="tg-${t}" style="top:${(t-1)*RH+2}px"></span>`;
-  const tt=topTier(tr.id);for(const n of tr.nodes){const hid=n.t>tt+1;h+=`<button class="tn${n.t===5?' cap':''}${hid?' myst':''}${TREEC[n.id]&&!hid?' hasc':''}" data-sel="${n.id}" id="tn-${n.id}" style="left:${(2*n.c+1)/6*100}%;top:${(n.t-1)*RH+(n.t===5?20:24)}px"><span class="tc">${hid?'<i class="qm">?</i>':NIC[n.ic]}</span><b class="tl" id="tnl-${n.id}"></b><span class="tnm">${hid?'???':n.n}</span></button>`}
+  const tt=topTier(tr.id);for(const n of tr.nodes){const hid=n.t>tt+1;h+=`<button class="tn${n.t===5?' cap':''}${hid?' myst':''}${TREEC[n.id]&&!hid?' hasc':''}" data-sel="${n.id}" id="tn-${n.id}" style="left:${NX(n.c)*100}%;top:${(n.t-1)*RH+(n.t===5?20:24)}px"><span class="tc" ${n.sp?`style="--sc:${SPC[n.sp]}"`:''}>${hid?'<i class="qm">?</i>':nIco(n.ic)}${n.sp&&!hid&&!n.ic.startsWith('sk:')?`<i class="tbd">${SKI[n.sp]}</i>`:''}${n.act&&!hid?`<i class="tact" title="Works while the spell is active">${NIC.flame}</i>`:''}</span><b class="tl" id="tnl-${n.id}"></b><span class="tnm">${hid?'???':n.n}</span></button>`}
   h+=`</div></div>`;
   const sn=NODE[treeSel[tr.id]]||tr.nodes[0],shid=sn.t>tt+1;
-  h+=`<div class="card tdet" style="--tc:${tr.col}"><div class="who"><span class="tc">${shid?'<i class="qm">?</i>':NIC[sn.ic]}</span><div style="flex:1;min-width:0"><h3>${shid?'Hidden skill':sn.n} <span class="sub" id="tdL"></span></h3><p id="tdNow"></p><p class="nx" id="tdNext"></p>${TREEC[sn.id]&&!shid?`<p class="tfc">${IC.paw} ${S.own[TREEC[sn.id]]?`Found ${COMPS[CI[TREEC[sn.id]]].n}`:'Learning this finds a new companion'}</p>`:''}</div><button class="buy sp" data-tn="${sn.id}" id="tdBuy"><span>Learn</span><small id="tdCost"></small></button></div></div>`;
+  h+=`<div class="card tdet" style="--tc:${tr.col}"><div class="who"><span class="tc">${shid?'<i class="qm">?</i>':nIco(sn.ic)}</span><div style="flex:1;min-width:0"><h3>${shid?'Hidden skill':sn.n} <span class="sub" id="tdL"></span></h3><p id="tdNow"></p><p class="nx" id="tdNext"></p>${(sn.sp||sn.act)&&!shid?`<p class="tact2">${sn.act?NIC.flame:SKI[sn.sp]}${sn.act?`Works while ${actTxt(sn)}`:`Upgrades ${SKD(sn.sp).n}`}</p>`:''}${TREEC[sn.id]&&!shid?`<p class="tfc">${IC.paw} ${S.own[TREEC[sn.id]]?`Found ${COMPS[CI[TREEC[sn.id]]].n}`:'Learning this finds a new companion'}</p>`:''}</div><button class="buy sp" data-tn="${sn.id}" id="tdBuy"><span>Learn</span><small id="tdCost"></small></button></div></div>`;
   P.innerHTML=h;
   reg('spH',el=>setText(el,`${ptsFree()} of ${ptsTotal()} points free`));
-  reg('bldN',el=>setText(el,buildName()));
+  reg('bldN',el=>setText(el,buildName()+(buildStyle()?' · '+buildStyle():'')));
+  reg('bbar',el=>{const tot=TREES.reduce((a,t)=>a+spentIn(t.id),0),v=TREES.map(t=>spentIn(t.id)).join();if(el._v===v)return;el._v=v;el.innerHTML=tot?TREES.map(t=>`<i style="width:${spentIn(t.id)/tot*100}%;background:${t.col}" title="${t.n} ${spentIn(t.id)}"></i>`).join(''):''});
   for(let i=0;i<4;i++)reg('rs-'+i,el=>{const on=res(tr.id,i);if(el._o!==on){el._o=on;el.classList.toggle('on',on);if(on&&el._seen)toast(`Resonance: ${RES[tr.id][i].n}!`);el._seen=true}});
   {const t0=tt;reg('spH',()=>{if(topTier(tr.id)!==t0)dirty=true})}
   TREES.forEach(t=>reg('tsp-'+t.id,el=>setText(el,spentIn(t.id)+' spent')));
@@ -3286,7 +3378,7 @@ function renderPanel0(){
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
  }
  if(tab==='rek'){
-  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${rekStart()}. You earn Embers to spend on Heirlooms. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay. Climbing back is quick: leftover damage carries into the next enemies, and a boss crushed in one hit skips you ahead up to 4 stages. Past the record you had when the run began (New ground), enemies get tougher a little faster with every stage.`)}
+  h+=`<div class="card adv" id="advc"><h3>Rekindle</h3>${hw('Rekindle',`Burn your lantern down and restart from stage ${rekStart()}. You earn Embers to spend on Heirlooms. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay. Climbing back is quick: leftover damage carries into the next enemies, and a boss crushed in one hit skips you ahead up to 4 stages (5 with Stampede). Past the record you had when the run began (New ground), enemies get tougher a little faster with every stage.`)}
    <div class="big" id="advE" style="margin-top:8px"></div><p id="advT"></p><div class="row" style="margin-top:10px"><span class="sub" id="advR"></span><button class="btn" id="rekBtn">Rekindle</button></div></div>`;
   const all=hFound()>=HEIR.length;
   h+=`<div class="seg gseg">${[['h','Heirlooms'],['a','Attune'],['b','Barrow']].map(([k,n])=>`<button data-rv="${k}" class="${rView===k?'on':''}">${n}${k==='b'&&Object.keys(S.hb).length?` (${Object.keys(S.hb).length})`:''}${k==='a'&&!all?' 🔒':''}</button>`).join('')}</div>`;
@@ -3496,6 +3588,7 @@ $('#panel').addEventListener('click',e=>{
  if(t.id==='tmOk'){const done=()=>{teamEd=false;teamSnap=null;dirty=true;save();toast('Team saved')};
   if(!activeForm().length){modal('<h2>Leave your team empty?</h2><p>Companions only fight while they are in your team. With an empty team you deal tap damage only.</p>',[['Keep editing','ghost',null],['Save anyway','danger',done]]);return}done();return}
  if(t.dataset.load){S.tree.a=+t.dataset.load;dirty=true;buildSkills();return}
+ if(t.dataset.spnew!=null){delete S.spNew;dirty=true;return}
  if(t.dataset.tt){treeTab=t.dataset.tt;dirty=true;return}
  if(t.dataset.reset){const L=S.tree.l[S.tree.a];TREES.find(x=>x.id===t.dataset.reset).nodes.forEach(n=>delete L[n.id]);dirty=true;return}
  if(t.dataset.login!==undefined){loginModal();return}
@@ -3629,10 +3722,10 @@ function rekindle(force){
  S.emb=S.emb.add(e);S.embTot=S.embTot.add(e);S.rek++;S.st.reks++;ssXP(40,1);{const g=Math.round(Math.min(500,embBase(S.maxStage).mul(2).toNumber()));S.gems+=g;setTimeout(()=>toast(`Rekindle bonus: +${g} Starglass`),600)}
  const st=rekStart(),g0=st>1?Decimal.max(GOLD(st).mul(60),runSpent().mul(REKG)):D0;
  Object.assign(S,{rb:S.best,styF:1,rs:st,sl:{},gold:g0,stage:st,wave:1,wk:0,maxStage:st,wl:1,cl:COMPS.map(c=>S.own[c.id]?1:0),farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0});
- for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','oh'])B[k]=0;
+ for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v63 2026-12-13';
+const GAME_V='v64 2026-12-13';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3671,11 +3764,11 @@ function tick(){
  const ab=$('#autoBtn');ab.classList.toggle('lock',!R('lAuto'));ab.classList.toggle('on',!!(R('lAuto')&&S.set.autoSk));
  $('#flareBtn').style.setProperty('--f',pct(S.flare));const fb=$('#flareBtn');fb.disabled=S.flare<1;fb.classList.toggle('ready',S.flare>=1);
  for(const s of SKILLS){const c=document.getElementById('skc-'+s.id);if(!c)continue;const cd=SK[s.id],act=s.id!=='sun'&&B[s.id==='gold'?'gh':s.id]>0;
-  setText(c,SKSH[s.id]);setText(document.getElementById('skt-'+s.id),act?Math.ceil(B[s.id==='gold'?'gh':s.id])+'s':cd>0?Math.ceil(cd)+'s':'');c.parentNode.style.setProperty('--c',(cd>0?cd/cdOf(s)*360:0)+'deg');c.parentNode.classList.toggle('on',act);const oc=oilCost(s);c.parentNode.classList.toggle('dry',!act&&cd<=0&&(S.oil||0)<oc);setText(document.getElementById('sko-'+s.id),String(oc))}
+  setText(c,SKSH[s.id]);setText(document.getElementById('skt-'+s.id),act?Math.ceil(B[s.id==='gold'?'gh':s.id])+'s':cd>0?Math.ceil(cd)+'s':'');c.parentNode.style.setProperty('--c',(cd>0?cd/cdOf(s)*360:0)+'deg');c.parentNode.classList.toggle('on',act);c.parentNode.classList.toggle('pw',(s.id==='sun'?B.spot>0||B.twin>0:act)&&spPow(s.id));const oc=oilCost(s);c.parentNode.classList.toggle('dry',!act&&cd<=0&&(S.oil||0)<oc);setText(document.getElementById('sko-'+s.id),String(oc))}
  // tab dots
  const dots={warden:S.gold.gte(wCost(S.wl))||SKILLS.some(sk=>S.best>=sk.u&&skL(sk)<SKMAX&&S.gold.gte(skCost(sk,skL(sk)))),comp:nestReady()>0||!!pondReady(),tree:ptsFree()>0,rek:advice().ok||(curPool()>=0&&S.emb.gte(discCost()))};
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;
- gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
+ gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{let m=0;for(const k in S.sl)if(S.sl[k]>m)m=S.sl[k];if(m>(S.st.slMax||0))S.st.slMax=m}{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
  {const qd=$('#qDot'),md=$('#mDot'),qr=qReady()+wReady()+(loginReady()?1:0);qd.hidden=!qr;setText(qd,String(qr));md.hidden=!S.mail.length;setText(md,String(S.mail.length))}
  const cnt={gear:'!',warden:'!',comp:String(nestReady()+pondReady()),tree:String(ptsFree()),rek:'!'};
@@ -3686,7 +3779,7 @@ function tick(){
 /* ---------- save / load ---------- */
 function save(){if(ATT)return;CLD.d=1;S.last=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 function exportCode(){save();return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();skFix();pondFix();if(S.rb==null&&S.rek>0)S.rb=S.best;gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v8){if(S.tree&&S.tree.l)setTimeout(()=>toast('Skill trees were rebuilt. All your points are back to spend.'),1500);S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
+function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);if(!o.unl){S.unl={};for(const x of UNL)if(S.best>=x.u&&x.id!=='season')S.unl[x.id]=2;if(S.best>1)S.fc=1;if(S.best>=UU.gear)S.fg=1}gearKin();skFix();pondFix();if(S.rb==null&&S.rek>0)S.rb=S.best;gateK=-1;unlQ=[];unlCur=null;unlCard=null;{const u=document.getElementById('unl');if(u)u.hidden=true}setTimeout(unlScan,900);S.gold=D(S.gold);S.emb=D(S.emb);S.embTot=D(S.embTot);S.peak=D(S.peak);if(S.cl)COMPS.forEach((c,i)=>{if(S.own&&S.own[c.id]&&!(S.cl[i]>0))S.cl[i]=1});if(!o.kv){if(S.wave>1&&S.wave<10)S.wk=(S.wave-1)*mpw(S.stage);if(S.wave<10)S.wave=1;S.kv=1}S.st=Object.assign(f.st,o.st||{});S.set=Object.assign(f.set,o.set||{});if(!S.tree||!S.tree.l||!S.tree.v9){if(S.tree&&S.tree.l){S.spNew=1;setTimeout(()=>toast('Skill trees are now Spell Paths! All your points are back to spend.'),1500)};S.tree=fresh().tree}while(S.cl.length<COMPS.length)S.cl.push(0);if(!o.gv2)gearMigrate(o);if(!o.gv3){let w=S.wax||0;for(const p of S.inv){for(let l=0;l<(p.lv||0);l++)w+=waxCost(p.r*4+2,l);p.lv=0}S.fs=(S.fs||0)+Math.floor(w/5);S.wax=0;S.gv3=1;gDirty=1;if(w>0)setTimeout(()=>toast(`Gear upgrades are gone: your Wax became ${fmt(Math.floor(w/5))} Forge Shards`),2200)}if(!S.fd)S.fd={d:'',n:0};gDirty=1;if(!S.sum||!S.sum.w)S.sum=fresh().sum;if(!S.q||!S.q.base)S.q=fresh().q;if(!Array.isArray(S.mail))S.mail=fresh().mail;if(!S.q2||!S.q2.base)S.q2=fresh().q2;if(!S.ach)S.ach={};if(!S.cx)S.cx={};if(!S.sl)S.sl={};if(!S.style||S.best<STY_U)S.style='none';if(S.styF==null)S.styF=1;if(!S.exp)S.exp={};expMigrate();if(S.crates>0){eggs().wild+=S.crates;S.crates=0}if(!S.login)S.login=fresh().login;if(!o.ownv){S.own={};COMPS.forEach(c=>{if(c.u&&S.best>=c.u)S.own[c.id]=1});S.own.pip=1;S.ownv=1;S.crates=S.crates||0;if(S.best>1)S.fc=1}if(!S.h)S.h={};if(!S.hb)S.hb={};if(!S.att)S.att={};if(!S.hfav)S.hfav={};if(!o.hv2){let back=0;for(const e of ETREE)for(let l=0;l<((o.et||{})[e.id]||0);l++)back+=etCost(e,l);S.emb=D(S.emb).add(back);S.et={};S.hv2=1;if(D(S.embTot).gt(0))setTimeout(()=>toast(`Rekindle was rebuilt: ${fmt(S.emb)} Embers ready to spend on Heirlooms`),1800)}if(!o.hv3){let back=D0,n=0;for(const id in S.h){const h=HI[id],L=S.h[id];if(!h||!(L>1))continue;const b=Decimal.max((1+h.p)*8,hBase(h).mul(.005));
   // shortcut: past 3000 levels the tail is summed as last price ×11 (1/(1-1/1.1)), well under 1% off; only hit by runaway saves
   const top=Math.min(L,3000);for(let l=1;l<top;l++)back=back.add(Decimal.pow(1.1,l).mul(Math.pow(l+1,1.5)).mul(b).ceil());if(L>3000)back=back.add(Decimal.pow(1.1,L-1).mul(Math.pow(L,1.5)).mul(b).mul(11));n+=L-1;S.h[id]=1}
   S.emb=D(S.emb).add(back.floor());S.hsp={};S.hv3=1;if(n)setTimeout(()=>toast(`Heirloom prices changed: ${fmt(n)} levels refunded as ${fmt(back)} Embers. Spend them on Heirlooms in Rekindle.`),2000)}
@@ -3694,7 +3787,7 @@ function load(o){setTimeout(restoreLoot,0);const f=fresh();S=Object.assign(f,o);
 function offline(sec){
  sec=Math.min(sec,(8+hv('quilt')+R('gHours'))*3600);if(sec<60)return;
  const d=dpsN();if(!d.gt(0))return;
- const kps=Math.min(d.div(HP(S.stage)).toNumber(),4);const gm=hm('lamp').mul(hm('root')).mul(hx('gold')).mul(RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold')*Math.pow(1.5,R('gAge')));
+ const kps=Math.min(d.div(HP(S.stage)).toNumber(),4);const gm=hm('lamp').mul(hm('root')).mul(hx('gold')).mul(RX('gRoot')*RX('gMidas')*(res('w',3)?1.5:1)*RX('kGold'));
  const g=GOLD(S.stage).mul(gm).mul(kps*sec*.5*offMul());if(g.lt(1))return;S.gold=S.gold.add(g);
  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);
  modal(`<h2>Welcome back</h2><p>Your companions kept the light burning for ${h?h+' h ':''}${m} min.</p><div class="big">+${fmt(g)} Gold</div>`,[['Collect','',null]]);
@@ -3863,9 +3956,10 @@ $('#title').addEventListener('submit',async e=>{e.preventDefault();if(ttBusy)ret
    else{if(!pw)throw new Error('Type your password.');const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;await enterOnline(data.user)}}
  }catch(er){ttMsg(niceErr(er))}ttBusy=0;const b2=$('#ttSub');if(b2)b2.disabled=false});
 if(!ATT){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}const w=()=>{if(sbGet())sbBoot();else if(document.getElementById('sbjs'))setTimeout(w,500)};w()}
+window.WEV=x=>eval(x);// test hook: read game internals (state is already open through WS.S)
 window.WLG={ORD,CLD,DEEDS,dReach,dTier,dReady,lgXP,lgLvOf,lgClaim,lgTick,lgInit,lgDmg,lgGold,LGP,lgReady};
 window.WSS={ssXP,ssTierOf,ssClaimable,ssClaim,ssQs,ssQp,ssTh,ssNum,LB,go:t=>{tab=t;open=true;dirty=true;buildTabs()},dirty:()=>{dirty=true},save};
-window.WT={rampK,kinFx,ROLE,ROLES,SYN,ldPow,pityLeft,pityPick,eggPool,eggPick,get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
+window.WT={rampK,kinFx,ROLE,ROLES,SYN,ldPow,pityLeft,pityPick,eggPool,eggPick,get CLD(){return CLD},dps,discCost,hFound,curPool,HEIR,hDmg,embersFor,rekStart,bossTime,hCost,HI:typeof HI!=="undefined"?HI:null,NODE,lvCost,NFB,nfImg,compCost,wCost,tapDmg,dpsN,HP,GOLD,goldMul,capOf,CR,rollG,mainVal,MV,MAINW,COMPS,CR,TK,RF,SPEC,CI,genPiece,eggPick,hatch,nestPut,EGGS,eggs,nests,set dirty(v){dirty=v},set cView(v){cView=v},dropLoot,collectLoot,get lootFx(){return lootFx},lootPos,genPiece,STAR_NEED,ptsFree,ptsTotal,nodeState,STYLES,addPiece,geq,pScore,offline,KN,RX,gm,bondGain,runEmb,rekindle,gDirty:()=>{gDirty=1},HFX,setFRX,skCost,SKILLS,skL,spellDps,upt,oilF,set SPAVG(v){SPAVG=v},get SPAVG(){return SPAVG},TREES,bossMul,normMul,nextBossEl,EL,hm,hx,hv,hs,compMul,glob,tapBase,hSlack,hTgt};window.WS={get S(){return S},load,offline,update,tapAt,fireFlare,castSkill,rekindle,enPos,get en(){return en},get glints(){return glints},dpsN,tapDmg,wB,cB,embersFor,advice,treeClick,ptsFree,buildSkills,
  buyW(){const b=bulk(wCost,S.wl,S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.wl+=b.n}},buyC(i){const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,'max');if(!b.short&&b.n){S.gold=S.gold.sub(b.cost);S.cl[i]+=b.n}}};
 }
 </script>

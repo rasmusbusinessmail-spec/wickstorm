@@ -2,6 +2,7 @@
 // Player profile is in P below. Everything not listed there comes straight from the game code.
 (()=>{
 const W=WT,S0=()=>WS.S,Dc=x=>new Decimal(x);
+W.SPAVG=1;if(window.PACE_OPTS&&PACE_OPTS.frx)W.setFRX(PACE_OPTS.frx);// v64: spells count at their average uptime (casting limited by Oil)
 const P=window.PACE_P=Object.assign({
  tps:4,            // taps per second while active
  hoursPerDay:2,    // active play per day; the rest is offline
@@ -19,11 +20,12 @@ function ownUpdate(){const s=S();let ch=false;W.COMPS.forEach((c,i)=>{const r=W.
 // team = the 6 companions with the most damage on their own right now (bond pairs ignored)
 function pickForm(){const s=S(),f0=s.form;const sc=W.COMPS.filter(c=>s.own[c.id]).map(c=>{s.form=[c.id];return[c.id,W.dps(null,false).toNumber()]});s.form=sc.sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0])}
 function starsUpdate(dtH){const s=S();const f=s.form.slice(0,5);for(const id of f){const c=s.cx[id]||(s.cx[id]={st:0,sh:0,bx:0});c.sh+=P.shardsPerHour*dtH/5;while(c.st<5&&c.sh>=W.STAR_NEED[c.st]){c.sh-=W.STAR_NEED[c.st];c.st++}}}
-const power=boss=>W.tapDmg(boss).mul(P.tps).add(W.dps(null,boss));
+const power=boss=>W.tapDmg(boss).mul(P.tps).add(W.dps(null,boss)).add(W.spellDps(boss));
 const objective=()=>{const d=power(true).add(power(false));return d.max(1e-300).log10()+0.45*W.goldMul().max(1e-300).log10()};
 // Gold buys: bulk-raise everything to a shared price cap (log-space binary search), then finish cheapest-first
-function goldItems(){const s=S(),it=[{c:L=>W.wCost(L),L:s.wl,set:L=>s.wl=L,max:1e12}];W.COMPS.forEach((c,i)=>{if(s.own[c.id])it.push({c:L=>W.compCost(i,L),L:s.cl[i],set:L=>s.cl[i]=L,max:W.capOf(i)})});return it.filter(x=>x.L<x.max)}
-function buyGold(){const s=S();
+function goldItems(){const s=S(),it=[{c:L=>W.wCost(L),L:s.wl,set:L=>s.wl=L,max:1e12}];W.COMPS.forEach((c,i)=>{if(s.own[c.id])it.push({c:L=>W.compCost(i,L),L:s.cl[i],set:L=>s.cl[i]=L,max:W.capOf(i)})});
+ if(P.spells!==0)for(const sk of W.SKILLS)if(s.best>=sk.u)it.push({c:L=>W.skCost(sk,L),L:W.skL(sk),set:L=>s.sl[sk.id]=L,max:9999});return it.filter(x=>x.L<x.max)}
+function buyGold(){const s=S();{let m=0;for(const k in s.sl)if(s.sl[k]>m)m=s.sl[k];if(m>(s.st.slMax||0))s.st.slMax=m}
  for(let pass=0;pass<3;pass++){const it=goldItems();if(!it.length||s.gold.lte(0))break;const lb=s.gold.ln();
   const info=it.map(x=>{const c0=x.c(x.L);return{x,l0:c0.ln(),g:Math.max(.02,x.c(x.L+1).ln()-c0.ln())}});const minL=Math.min(...info.map(i=>i.l0));
   if(lb-minL<Math.log(2000))break;
@@ -48,7 +50,7 @@ function bulkHeir(){const s=S(),ok=heirOK();const ids=Object.keys(s.h).filter(id
    const cl=W.hCost(i.x,i.L+n2-1),cf=W.hCost(i.x,i.L);const r=Math.exp(i.g);c=cl.mul(r).sub(cf).div(r-1);if(s.emb.gte(c)){s.emb=s.emb.sub(c);s.h[i.id]+=n2;s.hsp[i.id]=new Decimal(s.hsp[i.id]||0).add(c).toString();any=true}}});
  return any}
 function spendTree(){const s=S();for(let g=0;g<400;g++){if(W.ptsFree()<=0)break;const L=s.tree.l[s.tree.a];const base=objective();let best=null,bv=-1e9,cheap=null,cc=1e9;
-  for(const id in W.NODE){const n=W.NODE[id];const ns=W.nodeState(n);if(ns.lock||ns.full||!ns.can)continue;const c=W.lvCost(n,L[id]||0);
+  for(const id in W.NODE){const n=W.NODE[id];if(P.only&&!P.only.includes(n.tree))continue;const ns=W.nodeState(n);if(ns.lock||ns.full||!ns.can)continue;const c=W.lvCost(n,L[id]||0);
    L[id]=(L[id]||0)+1;W.gDirty();const v=(objective()-base)/c;L[id]--;if(!L[id])delete L[id];if(v>bv){bv=v;best=id}if(c<cc){cc=c;cheap=id}}
   const pick=bv>1e-6?best:cheap;if(!pick)break;L[pick]=(L[pick]||0)+1}W.gDirty()}
 function pickStyle(){const s=S();if(s.best<500)return;let best='none',bv=-1e9;for(const y of W.STYLES){s.style=y.id;const v=objective();if(v>bv){bv=v;best=y.id}}s.style=best}
@@ -62,14 +64,14 @@ function pass(sec){st.t+=sec;const s=S();starsUpdate(sec/3600);
 // ---------- one stage ----------
 // one stage with the real numbers: normal enemies have random elements (+27% HP by the end of the stage), the boss has the stage's element, 7x HP and the +27%
 function stageTry(){const s=S(),t=s.stage,hp=W.HP(t),kn=W.KN(t);
- const tapN=W.tapDmg(false),tapB=W.tapDmg(true),hpN=hp.mul(1.135),dN=W.dps(null,false);
+ const tapN=W.tapDmg(false),tapB=W.tapDmg(true),hpN=hp.mul(1.135),dN=W.dps(null,false),spN=W.spellDps(false);
  // Overkill 2.0: leftover damage flows into the next enemies 1:1, so a hit worth T enemies kills T of them (one respawn gap per hit)
  const T=tapN.div(hpN).toNumber(),Dd=dN.mul(.25).div(hpN).toNumber();
- let kps=1/(hpN.div(tapN.mul(P.tps).add(dN)).toNumber()+.22);
+ let kps=1/(hpN.div(tapN.mul(P.tps).add(dN).add(spN)).toNumber()+.22);
  if(T>=1)kps=Math.max(kps,Math.min(kn,Math.floor(T))/(.22+1/P.tps));
  if(Dd>=1)kps=Math.max(kps,Math.min(kn,Math.floor(Dd))/(.22+1/60));
  const gk=W.GOLD(t).mul(W.goldMul());const tN=kn/kps;
- const hb=hp.mul(7*1.27),dpB=W.dps(null,true),dB=tapB.mul(P.tps).add(dpB);let tB=hb.div(dB).toNumber();
+ const hb=hp.mul(7*1.27),dpB=W.dps(null,true),dB=tapB.mul(P.tps).add(dpB).add(W.spellDps(true));let tB=hb.div(dB).toNumber();
  const hit=Decimal.max(tapB,dpB.mul(.25)),rk=W.rampK?W.rampK(hit.div(hb).log10()):0;if(hit.gte(hb))tB=Math.min(tB,1/P.tps);
  return{kn,kps,gk,tN,tB,rk,ok:tB<=W.bossTime(),gb:gk.mul(6*W.RX('gBounty')*W.gm('goldB'))}}
 function newBest(){const s=S();if(s.stage>s.maxStage)s.maxStage=s.stage;if(s.stage>s.best){s.best=s.stage;spendTree();pickStyle();for(const m of[100,200,300,500,750,1000,1500,2000,2500,3000,4000,5000,7500,10000,15000,20000,30000,50000,75000,100000])if(s.best>=m&&st.mile[m]==null)st.mile[m]=+(st.t/3600).toFixed(1)}}
@@ -77,6 +79,8 @@ function playRun(){const s=S();let farm=0,stuck=0,peak=-Infinity;const t0=st.t,s
  buyGold();
  for(let i=0;i<2e6;i++){ownUpdate();const r=stageTry();
   if(P.dbg&&farm===0&&r.tN>120)console.log('slow',s.stage,Math.round(r.tN),r.kn,r.kps.toFixed(3),Math.round(r.tB),r.ok);
+  // a stage that would take over 20 min counts as a wall: no player waits that long (the Embers-rate rule alone never fires there)
+  if(r.tN>(P.slowMax||1200)){r.ok=false;r.tN=P.slowMax||1200;r.kn=Math.min(r.kn,Math.floor(r.kps*r.tN))}
   if(farm===0){pass(r.tN);s.gold=s.gold.add(r.gk.mul(r.kn));W.bondGain(r.kn);buyGold()}
   if(r.ok){if(s.stage%10===0)pickForm();pass(r.tB+.22);s.gold=s.gold.add(r.gb);W.bondGain(5);if(Math.random()<.25)gearDrop();buyGold();
    s.stage++;farm=0;newBest();
@@ -91,7 +95,7 @@ function playRun(){const s=S();let farm=0,stuck=0,peak=-Infinity;const t0=st.t,s
 window.PACE_STEP=()=>{const s=S();const r=playRun();if(r==='stop')return{done:1};st.run++;
  const tap=W.tapDmg(true).mul(P.tps),cd=W.dps(null,true);const share=tap.div(tap.add(cd)).toNumber();
  const e=W.runEmb();if(P.dbg)console.log("rek",s.maxStage);W.rekindle(true);if(P.dbg)console.log("emb");spendEmbers();if(P.dbg)console.log("tree");ownUpdate();pickStyle();spendTree();if(P.dbg)console.log("done");
- const row={run:st.run,h:+(st.t/3600).toFixed(1),runMin:Math.round((st.t-r.t0)/60),from:r.s0,to:r.top,best:s.best,emb:fmt(e),heir:Object.keys(s.h).length,lv:Object.values(s.h).reduce((a,b)=>a+b,0),pts:W.ptsTotal(),style:s.style,tapShare:Math.round(share*100),stars:s.form.slice(0,5).map(id=>(s.cx[id]||{st:0}).st).join(''),nf:(s.nf&&s.nf.ol)||0,stuck:r.stuck||0,dps:W.dps(null,false).log10().toFixed(0),tap:W.tapDmg(false).log10().toFixed(0),bossX:W.dps(null,true).div(W.dps(null,false).max(1e-300)).log10().toFixed(1),cl:s.cl.filter(x=>x>0).join('/'),form:s.form.slice(0,5).join(',')};
+ const row={run:st.run,h:+(st.t/3600).toFixed(1),runMin:Math.round((st.t-r.t0)/60),from:r.s0,to:r.top,best:s.best,emb:fmt(e),heir:Object.keys(s.h).length,lv:Object.values(s.h).reduce((a,b)=>a+b,0),pts:W.ptsTotal(),style:s.style,tapShare:Math.round(share*100),stars:s.form.slice(0,5).map(id=>(s.cx[id]||{st:0}).st).join(''),nf:(s.nf&&s.nf.ol)||0,stuck:r.stuck||0,dps:W.dps(null,false).log10().toFixed(0),tap:W.tapDmg(false).log10().toFixed(0),bossX:W.dps(null,true).div(W.dps(null,false).max(1e-300)).log10().toFixed(1),cl:s.cl.filter(x=>x>0).join('/'),trees:W.TREES.map(t=>t.id+W.TREES.find(x=>x===t).nodes.reduce((a,n)=>a+(s.tree.l[s.tree.a][n.id]||0),0)).join(' '),form:s.form.slice(0,5).join(',')};
  st.log.push(row);return row};
 // probe: how far could this account get with k× one Rekindle's Embers extra? (restores the state afterwards)
 window.PACE_PROBE=(ks)=>{const s=S(),snap=JSON.stringify(s),W2=W;const out={};
