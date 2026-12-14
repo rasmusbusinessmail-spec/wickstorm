@@ -1362,6 +1362,18 @@ details.card.dk.fold>summary{color:#fff4dc}details.card.dk.fold>summary:after{co
 .nf2-dm{color:#c9b8ff}
 .card.dk .omem{border-top:1px solid rgba(255,255,255,.08)}.card.dk .omem b{color:#fff4dc}
 .card.dk .lbl li{color:#f3e2c0;border-color:rgba(255,255,255,.08)}.card.dk .lbl .rk{color:#cbb38c}.card.dk .lbl li.lbm{background:rgba(255,207,74,.16);color:#ffe08a}
+
+/* v75 Nightfall Relics */
+.rl-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:14px;background:radial-gradient(90% 60% at 50% 20%,color-mix(in srgb,var(--ec) 22%,transparent),transparent 70%),#1a110a;border:2px solid color-mix(in srgb,var(--ec) 45%,#4a3220);text-align:center}
+.rl.wk{box-shadow:0 0 14px color-mix(in srgb,var(--ec) 45%,transparent);border-color:var(--ec)}
+.rl-a{position:relative;width:56px;height:56px;animation:rlb 3s ease-in-out infinite}.rl-a svg{width:100%;height:100%;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--ec) 70%,transparent))}
+.rl-a i{position:absolute;right:-14px;bottom:-2px;font:600 11px 'Fredoka',sans-serif;font-style:normal;padding:1px 6px;border-radius:8px;background:#2b1f3d;color:#fff;border:1px solid var(--ec)}
+@keyframes rlb{50%{transform:translateY(-3px)}}
+.rl b{font:600 15px 'Fredoka',sans-serif;color:#fff4dc}.rl small{font-size:12px;color:#cbb38c}.rl small em{font-style:normal;color:#ffcf4a;font-weight:700}
+.rl-bar{position:relative;width:100%;height:16px;border-radius:8px;background:rgba(0,0,0,.45);overflow:hidden}.rl-bar i{display:block;height:100%;background:var(--ec);opacity:.75}.rl-bar span{position:absolute;inset:0;font:600 11px/16px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}
+.rl .btn{width:100%;min-height:38px;font-size:15px;margin-top:2px}
+.nf2-t .rs svg,.rl-mini svg{width:14px;height:14px}.rl-mini{display:flex;margin-right:10px}.rl-mini svg{width:28px;height:28px}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -2400,7 +2412,7 @@ let gStatOpen=false,hColOpen=false,cView='team',cDet=null,teamEd=false,teamSnap=
 let gView='eq',qView='q',gPick=null,gF='all',gSlot='staff';const gSel={w:null,c:null};
 
 /* ---------- state ---------- */
-function fresh(){return{v:1,gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,rods:[null,null,null],fl:{},
+function fresh(){return{v:1,rel:{shade:{l:0,s:0},flame:{l:0,s:0},frost:{l:0,s:0},storm:{l:0,s:0}},gold:D0,stage:1,wave:1,maxStage:1,best:1,wl:1,cl:COMPS.map(c=>c.id==='pip'?1:0),form:['pip'],own:{pip:1},ownv:1,crates:0,fc:0,pond:null,rods:[null,null,null],fl:{},
  tree:{a:0,l:[{},{},{}],v2:1,v3:1,v4:1,v5:1,v6:1,v7:1,v8:1,v9:1},emb:D0,embTot:D0,et:{},h:{},hb:{},att:{},hfav:{},hv2:1,hv3:1,hsp:{},rek:0,farm:false,flare:0,run:0,peak:D0,fails:0,farmKills:0,
  st:{taps:0,glints:0,kills:0,bosses:0,flares:0,moths:0,time:0,skills:0,pulls:0,fish:0,hatch:0,qdone:0,reks:0,wlMax:1},gems:0,wax:0,gv3:1,inv:[],eqc:{},gl:{a:0,l:[{},{},{}]},fs:0,fsSpent:0,fd:{d:'',n:0},gv2:1,uidN:0,sum:{w:{lv:1,n:0,next:55},c:{lv:1,n:0,next:55}},q:{day:'',base:{},done:{},bonus:false},q2:{wk:'',base:{},done:{},bonus:false},ach:{},lg:null,kv2:1,pity:{},tp:null,tpi:0,tpb:-1,login:{n:0,day:''},chestAt:0,cx:{},exp:{},sl:{},style:'none',styF:1,
  mail:[{id:'welcome',t:'Welcome, Warden',txt:'Starglass to get you started. Spend it in the Shop, or to crack eggs early.',g:500,w:30}],set:{snd:true,vib:true,buy:1,autoBoss:true,autoSk:true,autoW:true,autoC:true,autoS:true,autoF:true,autoL:true,autoE:true},last:Date.now(),seen:{},unl:{},ss:null,looks:[],look:''}}
@@ -2416,7 +2428,7 @@ const oilCost=s=>Math.round(s.o*(1+.1*(skL(s)-1)));
 const oilMax=()=>(50+1.2*S.best)*(1+.1*R('lWell'));
 const oilRegen=()=>(.1+.0024*S.best)*(1+.1*R('lWell'))*(sty('ward')?2:1)*kinFx().oil;
 const SKD=id=>SKILLS.find(x=>x.id===id);
-const spw=s=>skPow().mul(Decimal.pow(SKG,skL(s)-1));
+const spw=s=>skPow().mul(Decimal.pow(SKG,skL(s)-1)).mul(relM('shade'));
 // v64 Spell Paths: spell-active bonuses. Normally they apply while their timer runs. In SPAVG mode (heirloom brake, pacing sim)
 // they count at their average (1-u)+u·M, where u is the share of time the spell runs with steady casting, limited by Oil.
 let SPAVG=0;
@@ -2460,11 +2472,20 @@ const bossTeam=()=>!!(en&&en.boss&&S.tp&&S.tpb>=0&&S.tpb!==S.tpi&&S.tp[S.tpb]&&S
 const activeForm=()=>(bossTeam()?S.tp[S.tpb]:S.form).slice(0,slots()).filter(id=>unlockedC(CI[id])&&!isAway(id));
 
 /* ---------- derived ---------- */
+// Nightfall Relics (v75): one per weekly boss; shards come from Nightfall, levels are kept forever
+const RELS=[{k:'shade',n:'Gloam Relic',w:'Spell damage',p:'Lantern'},{k:'flame',n:'Ashen Relic',w:'Tap damage',p:'Flame'},{k:'frost',n:'Rime Relic',w:'Companion damage',p:'Kindred'},{k:'storm',n:'Thunder Relic',w:'Boss damage',p:'Hunter'}];
+const RELN={};RELS.forEach(r=>RELN[r.k]=r);
+const relL=k=>(S.rel&&S.rel[k]&&S.rel[k].l)||0;
+// ×1.25 per level and ×2 at every 10th level
+const relX=L=>Math.pow(1.25,L)*Math.pow(2,Math.floor(L/10));
+const relM=k=>relX(relL(k));
+const relCost=L=>Math.ceil(10*Math.pow(1.15,L));
+const relReady=()=>RELS.some(r=>S.rel&&S.rel[r.k]&&S.rel[r.k].s>=relCost(relL(r.k)));
 const nfMul=()=>S.nf?Math.pow(1.1,S.nf.ol||0)*(1+.05*(S.nf.ward||0)):1;
 const glob=()=>hDmg().mul(hm('heart')).mul(hm('comet')).mul(hx('all')).mul(nfMul()*lgDmg()*kinFx().all*gm('allD')*(B.fury>0?3:1)*(B.after>0?2:1)*spA('sun',()=>RX('lSpot'))*spA('still',()=>RX('hCold'))*spA('mom',()=>RX('hMom'))*trophyM()*spA('gold',()=>R('gGild')?1+R('gGild')/10*Math.max(0,goldMul().log10()):1));
 const trophyM=()=>R('hTrophy')?Math.pow(1.02,Math.min(SPAVG?1e9:S.troph||0,Math.round(10*R('hTrophy')))):1;
-const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(spA('storm',()=>spw(SKD('storm')).mul(hm('jar')).add(1).mul(RX('kCall')))).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*(1+.04*R('kPack')*activeForm().length)*kinFx().comp);
-const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt')*RX('hRoot')*weakM()*(res('h',0)?1.5:1)*(res('h',3)?3:1)*kinFx().boss);
+const compMul=()=>hm('bell').mul(hm('banner')).mul(hx('comp')).mul(spA('storm',()=>spw(SKD('storm')).mul(hm('jar')).add(1).mul(RX('kCall')))).mul(gMul('c')*(1+.1*trk('comp'))*(res('k',0)?1.5:1)*(res('k',3)?3:1)*styM('c')*RX('kRoot')*RX('kStr')*relM('frost')*(1+.04*R('kPack')*activeForm().length)*kinFx().comp);
+const bossMul=()=>hm('gaunt').mul(hm('skull')).mul(hx('boss')).mul(gm('bossD')*(1+.12*trk('boss'))*RX('kHunt')*RX('hRoot')*weakM()*relM('storm')*(res('h',0)?1.5:1)*(res('h',3)?3:1)*kinFx().boss);
 // Weak Spot: bosses below half HP; measurements count it for half the fight
 const weakM=()=>{if(!R('hWeak'))return 1;const M=RX('hWeak');return SPAVG?.5+.5*M:en&&en.boss&&en.hp.lt(en.max.mul(.5))?M:1};
 // boss heirlooms give half their bonus (the square root) against other enemies too, so bosses and normal enemies can't drift far apart
@@ -2531,7 +2552,7 @@ function gearKin(){const first=!S.kv2;S.kv2=1;
 const cDps=i=>ms(S.cl[i]).mul(COMPS[i].b*S.cl[i]*starMul(i)*bondMul(i));
 function dps(ee,boss){let s=D0;for(const id of activeForm()){const i=CI[id];s=s.add(cDps(i).mul(rlh(i)).mul(ssMul(i)*awM(i)))}return s.mul(compMul()).mul(glob()).mul(tgtMul(boss))}
 const dpsN=()=>dps(null,false);
-const tapBase=()=>wTap(S.wl).mul(hm('crown')).mul(hm('cloak')).mul(hm('knuck')).mul(hx('tap')).mul(spA('still',()=>spw(SKD('still')).mul(hm('bowl')).add(1))).mul(glob()).mul((1+.08*trk('tap'))*(res('f',0)?1.5:1)*(res('f',3)?3:1)*(1+(.04+hv('tome'))*mRank())*styM('t')*kinFx().tap*RX('fRoot')*gMul('w')*spA('rain',()=>RX('fDance')));
+const tapBase=()=>wTap(S.wl).mul(hm('crown')).mul(hm('cloak')).mul(hm('knuck')).mul(hx('tap')).mul(spA('still',()=>spw(SKD('still')).mul(hm('bowl')).add(1))).mul(glob()).mul((1+.08*trk('tap'))*(res('f',0)?1.5:1)*(res('f',3)?3:1)*(1+(.04+hv('tome'))*mRank())*styM('t')*kinFx().tap*RX('fRoot')*gMul('w')*relM('flame')*spA('rain',()=>RX('fDance')));
 const tapDmg=boss=>tapBase().add(dpsN().mul(.05+.01*R('fHands'))).mul(tgtMul(boss));
 const critCh=()=>.03+gs('critC')/100+.01*trk('crit')+hv('whet')+.02*R('fCrit')+.01*Math.floor(mRank()/10);
 const glintMul=()=>hm('prism').mul(hx('glint')).mul(spA('frenzy',()=>spw(SKD('frenzy')).mul(.5).add(1))).mul(4*(1+.15*trk('glint'))*(res('f',2)?2:1)*RX('fSpark')*gX('w',0));
@@ -3793,7 +3814,7 @@ function renderPanel0(){
    <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start"><button class="btn ghost" id="exp">Show save code</button><button class="btn ghost" id="imp">Load a save code</button><button class="btn ghost" id="wipe" style="background:linear-gradient(#f07a62,#e0503f);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #8e2318">Start over</button></div><div id="sbox"></div></div>`;
   P.innerHTML=h;
   reg('acN',el=>setText(el,CLD.u?(CLD.name||'Signed in'):'Playing offline'));reg('acS',el=>setText(el,CLD.u?(CLD.u.email||'')+' · saved online':'Progress stays on this device'));reg('acB',el=>setText(el,CLD.u?'Sign out':'Sign in'));
-  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN().mul(.05))],['Flame tree tap bonus',xm(RX('fRoot'))],['Heirloom damage','×'+fmt(hDmg())],['Nightfall (Order power, Dusk Ward)','×'+fmt(nfMul())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Team: Leader, pairs, synergies','×'+kinFx().comp.toFixed(2)],['Boss multiplier',xm(bossMul())],['Gold multiplier',xm(goldMul())],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit',xm(glintMul())],['Boss timer',bossTime()+' s']];
+  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN().mul(.05))],['Flame tree tap bonus',xm(RX('fRoot'))],['Heirloom damage','×'+fmt(hDmg())],['Nightfall (Order power, Dusk Ward)','×'+fmt(nfMul())],...RELS.filter(r=>relL(r.k)).map(r=>[`${r.n} (${r.w.toLowerCase()})`,'×'+fmt(relM(r.k))]),['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Team: Leader, pairs, synergies','×'+kinFx().comp.toFixed(2)],['Boss multiplier',xm(bossMul())],['Gold multiplier',xm(goldMul())],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit',xm(glintMul())],['Boss timer',bossTime()+' s']];
    const v=rows.map(r=>r.join('|')).join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
   reg('stt',el=>{const s=S.st,rows=[['Best stage',S.best],['Taps',fmt(s.taps)],['Glints hit',fmt(s.glints)],['Enemies defeated',fmt(s.kills)],['Bosses defeated',fmt(s.bosses)],['Flares',fmt(s.flares)],['Golden moths',fmt(s.moths)],['Time played',Math.floor(s.time/60)+' min']];
    const v=rows.join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
@@ -3993,7 +4014,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v74 2026-12-14';
+const GAME_V='v75 2026-12-14';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -4038,7 +4059,7 @@ function tick(){
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;dots.shop=UL('chest')&&chestLeft()<=0;
  gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{let m=0;for(const k in S.sl)if(S.sl[k]>m)m=S.sl[k];if(m>(S.st.slMax||0))S.st.slMax=m}{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
- {const qd=$('#qDot'),md=$('#mDot'),qr=UL('quest')?qReady()+wReady()+(loginReady()?1:0):0,ml=UL('quest')?S.mail.length:0;qd.hidden=!qr;setText(qd,String(qr));md.hidden=!ml;setText(md,String(ml));const wk=CLD.u&&UL('order')?nfWk():0,nd=$('#nfDot');nd.hidden=!wk;setText(nd,String(wk));const n=qr+ml+(NF.s&&wk>=NF.s.cap?1:0),dd=$('#menuDot');dd.hidden=!n;setText(dd,String(n));$('#menuBtn').classList.toggle('nw',!!$('#qm .hb.nw'))}
+ {const qd=$('#qDot'),md=$('#mDot'),qr=UL('quest')?qReady()+wReady()+(loginReady()?1:0):0,ml=UL('quest')?S.mail.length:0;qd.hidden=!qr;setText(qd,String(qr));md.hidden=!ml;setText(md,String(ml));const wk=CLD.u&&UL('order')?nfWk():0,nd=$('#nfDot');const rr=CLD.u&&relReady();nd.hidden=!wk&&!rr;setText(nd,wk?String(wk):'!');const n=qr+ml+(NF.s&&wk>=NF.s.cap?1:0),dd=$('#menuDot');dd.hidden=!n;setText(dd,String(n));$('#menuBtn').classList.toggle('nw',!!$('#qm .hb.nw'))}
  const cnt={shop:'!',gear:'!',warden:'!',comp:String(nestReady()+pondReady()),tree:String(ptsFree()),rek:'!'};
  for(const k in dots){const d=document.getElementById('dot-'+k);if(d){d.hidden=!dots[k]||(open&&tab===k);setText(d,cnt[k])}}
  for(const f of UP)f();
@@ -4189,6 +4210,8 @@ const NFS=[{id:'sharp',n:'Sharp Wick',d:L=>`Nightfall damage +${25*L}% (next +${
 const NF={s:null,err:'',t:0,busy:0};
 // Wicks refill 1 per 8 h on the server; estimate locally between syncs
 const NFDM='<svg viewBox="0 0 24 24"><path d="M15.5 3a8.5 8.5 0 1 0 5.5 14.5A7 7 0 0 1 15.5 3z" fill="#b9a6ff" stroke="#3a2414" stroke-width="1.6"/></svg>';
+const relSvg=k=>{const c=ELC[k],g={shade:'<path d="M32 22a10 10 0 1 0 7 17a8 8 0 0 1-7-17z" fill="#fff" opacity=".9"/>',flame:'<path d="M32 20c6 7 8 11 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8c0 4 2 5 3 5c-2-5 0-9 1-13z" fill="#fff" opacity=".9"/>',frost:'<path d="M32 20v24M22 26l20 12M42 26L22 38" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>',storm:'<path d="M35 19l-10 15h7l-4 12l11-16h-7z" fill="#fff" opacity=".9"/>'}[k];
+ return`<svg viewBox="0 0 64 64"><defs><radialGradient id="rg${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="#1a1030"/></radialGradient></defs><path d="M32 4l22 12v32L32 60L10 48V16z" fill="url(#rg${k})" stroke="#3a2414" stroke-width="3" stroke-linejoin="round"/><path d="M32 4v56M10 16l44 32M54 16L10 48" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>${g}</svg>`};
 const nfWk=()=>{const s=NF.s;if(!s)return 0;return Math.min(s.cap,s.wicks+Math.max(0,Math.floor((Date.now()-new Date(s.wick_at))/288e5)))};
 setInterval(()=>{if(CLD.u&&UL('order')&&!document.hidden&&Date.now()-NF.t>6e5)nfSync()},6e4);
 const nfBoss=()=>NFB[(parseInt(((NF.s&&NF.s.week)||'0-0').split('-')[1])||0)%4];
@@ -4206,7 +4229,7 @@ function nfDraw(g,w,h,b,e,arm,bg){const r=Math.min(w*.3,h*.3),x=w*.5,y=h*.52,col
 const nfImgC={};const nfImg=b=>{if(!nfImgC[b.n]){const c=document.createElement('canvas');c.width=c.height=200;nfDraw(c.getContext('2d'),200,200,b,nfE(b),0,false);nfImgC[b.n]=c.toDataURL()}return`<img class="bs" src="${nfImgC[b.n]}" alt="">`};
 async function nfSync(){if(!CLD.u||!sbGet())return;try{const s=await ordRpc('nf_state',{});NF.s=s;NF.err='';NF.t=Date.now();
   S.nf={ol:s.solo?0:s.olv,ward:(s.shop&&s.shop.ward)||0};
-  if(s.gems||s.eggs){const c=await ordRpc('nf_claim',{});if(c.gems){S.gems+=c.gems;toast(`Nightfall: +${c.gems} Starglass`)}if(c.eggs){eggs().glow+=c.eggs;toast(`Nightfall: +${c.eggs} Glowing Egg${c.eggs>1?'s':''}`)}save()}
+  if(s.gems||s.eggs||(s.rel&&Object.keys(s.rel).length)){const c=await ordRpc('nf_claim',{});if(c.rel)for(const k in c.rel)if(RELN[k]&&c.rel[k]>0){S.rel[k].s+=c.rel[k];toast(`Nightfall: +${c.rel[k]} ${RELN[k].n} shards`)}if(c.gems){S.gems+=c.gems;toast(`Nightfall: +${c.gems} Starglass`)}if(c.eggs){eggs().glow+=c.eggs;toast(`Nightfall: +${c.eggs} Glowing Egg${c.eggs>1?'s':''}`)}save()}
  }catch(e){NF.err=e.message}dirty=true}
 async function nfBuy(id){if(NF.busy)return;NF.busy=1;try{await ordRpc('nf_buy',{p_item:id});sfx('buy');toast('Bought!');await nfSync()}catch(e){toast(e.message)}NF.busy=0}
 function nfView(){const s=NF.s;if(NF.err)return`<div class="card dk"><p>${esc(NF.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;if(!s)return`<div class="card dk"><p class="sub">Loading Nightfall…</p></div>`;
@@ -4215,11 +4238,13 @@ function nfView(){const s=NF.s;if(NF.err)return`<div class="card dk"><p>${esc(NF
  let h=`<div class="nf2" style="--ec:${ELC[b.e]}"><div class="nf2-top">${nfImg(b)}<div class="nf2-ht"><small>Nightfall · ${b.el}</small><h2>${b.n}</h2><span>${Math.floor(left/864e5)} d ${Math.floor(left/36e5)%24} h left</span></div><div class="nf2-tier"><small>Tier</small><b>${s.tier}</b></div></div>
   <div class="nf2-hp"><i style="width:${(100*Math.max(0,1-dm/hp)).toFixed(1)}%"></i><span>${fmt(Math.max(0,hp-dm))} / ${fmt(hp)} HP</span></div>
   <div class="nf2-go"><div><div class="nfwk">${Array.from({length:s.cap},(_,i)=>`<i class="${i<wk?'on':''}"></i>`).join('')}</div><small>${wk}/${s.cap} Wicks · ${nextW}</small></div><button class="btn grn" id="nfGo" ${wk<1?'disabled':''}>Fight!</button></div></div>`;
- h+=`<div class="card dk"><div class="row"><h3>Tier rewards ${hw('Nightfall',`A new Nightfall boss rises every Monday. Each fight costs 1 Wick (3 a day) and lasts 30 seconds: break the grey armour, then hit the glowing weak spot for ×3.<br><br>Every tier your ${half?'solo boss':'Order'} clears gives everyone who fought this week ${half?30:60} Starglass and ${half?20:40} Duskmarks, and every 5th tier a Glowing Egg. Each fight gives ${half?10:20} Duskmarks.${half?' Solo bosses pay half; join an Order to share one.':' Cleared tiers also raise the Order level: ×1.1 all damage for every member, up to 5 levels a week, while you stay in the Order.'}`)}</h3><span class="sub">${half?'Solo · half rewards':`${s.members} fighting`}</span></div>
-  <div class="nf2-tr">${[0,1,2,3,4].map(k=>{const t=s.tier+k;return`<div class="nf2-t ${k?'':'now'} ${t%5?'':'big'}"><b>${t}</b><span>${GEMI}${half?30:60}</span><span>${NFDM}${half?20:40}</span>${t%5?'':`<span class="egg">${eggSvg(EGI.glow)}</span>`}</div>`}).join('')}</div></div>`;
+ const rk=s.rk||b.e;
+ h+=`<div class="card dk nf2-rel"><div class="row"><h3>Relics ${hw('Nightfall Relics','Every Nightfall boss guards its own Relic. Fights and cleared tiers drop shards for that week\'s Relic, and the Dusk shop sells shards for any Relic.<br><br>Each level gives ×1.25 to its damage type, and every 10th level doubles it. Relics are yours to keep: they stay through Rekindle and when you change Order.')}</h3><span class="sub">This week: ${RELN[rk].n}</span></div><div class="rl-g">${RELS.map(r=>{const o=S.rel[r.k],c=relCost(o.l),ok=o.s>=c;return`<div class="rl ${r.k===rk?'wk':''}" style="--ec:${ELC[r.k]}"><div class="rl-a">${relSvg(r.k)}<i>Lv ${o.l}</i></div><b>${r.n}</b><small>${r.w} <em>×${fmt(relM(r.k))}</em></small><div class="rl-bar"><i style="width:${Math.min(100,100*o.s/c).toFixed(0)}%"></i><span>${fmt(o.s)}/${fmt(c)}</span></div><button class="btn ${ok?'grn':'ghost'}" data-rlv="${r.k}" ${ok?'':'disabled'}>Level up</button></div>`}).join('')}</div></div>`;
+ h+=`<div class="card dk"><div class="row"><h3>Tier rewards ${hw('Nightfall',`A new Nightfall boss rises every Monday. Each fight costs 1 Wick (3 a day) and lasts 30 seconds: break the grey armour, then hit the glowing weak spot for ×3.<br><br>Every tier your ${half?'solo boss':'Order'} clears gives everyone who fought this week ${half?30:60} Starglass and ${half?20:40} Duskmarks, and every 5th tier a Glowing Egg. Each fight gives ${half?10:20} Duskmarks and ${half?2:3} Relic shards, and every cleared tier ${half?5:10} more shards for everyone who fought.${half?' Solo bosses pay half; join an Order to share one.':' Cleared tiers also raise the Order level: ×1.1 all damage for every member, up to 5 levels a week, while you stay in the Order.'}`)}</h3><span class="sub">${half?'Solo · half rewards':`${s.members} fighting`}</span></div>
+  <div class="nf2-tr">${[0,1,2,3,4].map(k=>{const t=s.tier+k;return`<div class="nf2-t ${k?'':'now'} ${t%5?'':'big'}"><b>${t}</b><span>${GEMI}${half?30:60}</span><span>${NFDM}${half?20:40}</span><span class="rs">${relSvg(rk)}${half?5:10}</span>${t%5?'':`<span class="egg">${eggSvg(EGI.glow)}</span>`}</div>`}).join('')}</div></div>`;
  h+=`<div class="card dk nf2-me"><div><small>Your damage</small><b>${fmt(+s.mine||0)}</b></div><div><small>Best fight</small><b>${fmt(+s.pb||0)}</b></div>${half?'':`<div><small>Order power</small><b>Lv ${s.olv}</b><em>+${s.ogain}/5 this week</em></div>`}</div>`;
  if(s.top.length)h+=`<div class="card dk"><h3>Top damage this week</h3><ol class="lbl">${s.top.map((t,i)=>`<li class="${t.name===CLD.name?'lbm':''}"><span class="rk">${i+1}</span><span class="lbn">${esc(t.name)}</span><span class="sg">${fmt(+t.dmg)}</span></li>`).join('')}</ol></div>`;
- h+=`<div class="card dk nfshop"><div class="row"><h3>Dusk shop</h3><b class="nf2-dm">${fmt(s.marks)} Duskmarks</b></div>${NFS.map(x=>{const L=(s.shop&&s.shop[x.id])||0,c=x.c(L),mx=x.max&&L>=x.max;return`<div class="omem"><div style="flex:1;min-width:0"><b>${x.n}${x.max||x.id==='sharp'||x.id==='ward'?` <span class="sub">Lv ${L}</span>`:''}</b><p class="sub" style="margin:0;white-space:normal">${x.d(L)}</p></div><button class="btn ${s.marks>=c&&!mx?'grn':'ghost'}" data-nfb="${x.id}" ${s.marks<c||mx?'disabled':''}>${mx?'Max':fmt(c)}</button></div>`}).join('')}</div>`;
+ h+=`<div class="card dk nfshop"><div class="row"><h3>Dusk shop</h3><b class="nf2-dm">${fmt(s.marks)} Duskmarks</b></div>${NFS.map(x=>{const L=(s.shop&&s.shop[x.id])||0,c=x.c(L),mx=x.max&&L>=x.max;return`<div class="omem"><div style="flex:1;min-width:0"><b>${x.n}${x.max||x.id==='sharp'||x.id==='ward'?` <span class="sub">Lv ${L}</span>`:''}</b><p class="sub" style="margin:0;white-space:normal">${x.d(L)}</p></div><button class="btn ${s.marks>=c&&!mx?'grn':'ghost'}" data-nfb="${x.id}" ${s.marks<c||mx?'disabled':''}>${mx?'Max':fmt(c)}</button></div>`}).join('')}${RELS.map(r=>`<div class="omem"><span class="rl-mini">${relSvg(r.k)}</span><div style="flex:1;min-width:0"><b>10 ${r.n} shards</b><p class="sub" style="margin:0">You have ${fmt(S.rel[r.k].s)}</p></div><button class="btn ${s.marks>=80?'grn':'ghost'}" data-nfb="rs_${r.k}" ${s.marks<80?'disabled':''}>80</button></div>`).join('')}</div>`;
  return h}
 async function nfFight(){if(NF.busy||!NF.s)return;NF.busy=1;let id;try{id=await ordRpc('nf_start',{})}catch(e){toast(e.message);NF.busy=0;return}
  const b=nfBoss(),E=nfE(b),D=NF.s.d,ARM=40;let dmg=0,arm=ARM,t=30,last=0,wk=null,wkT=1.2,ended=false,t0=performance.now();
@@ -4231,7 +4256,7 @@ async function nfFight(){if(NF.busy||!NF.s)return;NF.busy=1;let id;try{id=await 
   const d=D*(arm>0?.4:1)*(w?3:1);dmg+=d;if(arm>0){arm=Math.max(0,arm-(w?3:1));if(!arm){x.querySelector('#nfAL').textContent='Armour broken!';sfx('crit')}}E.flash=.15;E.kb=w?1:.5;
   fl(px,py,(w?'WEAK! ':'')+fmt(d),w);if(w&&wk){wk.remove();wk=null}sfx('hit');setText(x.querySelector('#nfD'),fmt(dmg));x.querySelector('#nfA').style.width=(100*arm/ARM)+'%'});
  const end=async()=>{if(ended)return;ended=true;try{const r=await ordRpc('nf_finish',{p_id:id,p_dmg:Math.round(dmg)});x.remove();
-   modal(`<h2>${r.cleared?(r.cleared>1?`${r.cleared} tiers cleared!`:'Tier cleared!'):'Fight over'}</h2><p>You dealt <b>${fmt(+r.dmg)}</b> damage.</p><p>+${r.marks} Duskmarks${r.cleared?`, plus ${r.cleared*(NF.s&&NF.s.solo?30:60)} Starglass${r.eggs?` and ${r.eggs} Glowing Egg${r.eggs>1?'s':''}`:''} for everyone who fought this week`:''}.</p>${r.cleared&&r.tier?`<p class="sub">Tier ${r.tier} is up next.</p>`:''}`,[['Nice','grn',null]])}catch(e){x.remove();toast(e.message)}NF.busy=0;nfSync()};
+   modal(`<h2>${r.cleared?(r.cleared>1?`${r.cleared} tiers cleared!`:'Tier cleared!'):'Fight over'}</h2><p>You dealt <b>${fmt(+r.dmg)}</b> damage.</p><p>+${r.marks} Duskmarks${r.cleared?`, plus ${r.cleared*(NF.s&&NF.s.solo?30:60)} Starglass${r.eggs?` and ${r.eggs} Glowing Egg${r.eggs>1?'s':''}`:''} for everyone who fought this week`:''}.</p>${r.shards&&RELN[r.rk]?`<p>+${r.shards} ${RELN[r.rk].n} shards</p>`:''}${r.cleared&&r.tier?`<p class="sub">Tier ${r.tier} is up next.</p>`:''}`,[['Nice','grn',null]])}catch(e){x.remove();toast(e.message)}NF.busy=0;nfSync()};
  x.querySelector('#nfQ').onclick=end;
  const cv=A.querySelector('canvas'),cg=cv.getContext('2d');const loop=n=>{if(ended)return;t=Math.max(0,30-(n-t0)/1000);{const dp=Math.min(2,devicePixelRatio||1),cw=cv.clientWidth,ch=cv.clientHeight;if(cv.width!==Math.round(cw*dp)||cv.height!==Math.round(ch*dp)){cv.width=Math.round(cw*dp);cv.height=Math.round(ch*dp)}cg.setTransform(dp,0,0,dp,0,0);E.flash=Math.max(0,E.flash-.016);E.kb=Math.max(0,E.kb-.08);nfDraw(cg,cw,ch,b,E,arm/ARM,true)}setText(x.querySelector('#nfT'),t.toFixed(1));if(wk){wkT-=.016;if(wkT<=0){wk.remove();wk=null}}else if(Math.random()<.02)weak();if(t<=0){end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 const OCOST=0,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
@@ -4260,6 +4285,7 @@ function ordClick(t){const D=t.dataset;
   ordRpc('order_create',{p_name:n,p_tag:tg,p_emblem:ORD.d.em,p_color:ORD.d.col,p_descr:g('ocD'),p_join:ORD.d.jt,p_min:mn}).then(()=>{S.gems-=OCOST;save();toast(`[${tg}] ${n} is founded!`);ORD.cv='mem';ordLoad()}).catch(e=>toast(e.message));return 1}
  if(t.id==='oeGo'){ordDo('order_edit',{p_descr:document.getElementById('oeD').value,p_emblem:ORD.d.em,p_color:ORD.d.col,p_join:ORD.d.jt,p_min:Math.max(0,Math.floor(+document.getElementById('oeM').value||0))},'Settings saved');return 1}
  if(t.id==='ochGo'){ordSay();return 1}
+ if(D.rlv&&RELN[D.rlv]){const o=S.rel[D.rlv],c=relCost(o.l);if(o.s<c)return 0;o.s-=c;o.l++;sfx('buy');toast(`${RELN[D.rlv].n} Lv ${o.l}: ${RELN[D.rlv].w.toLowerCase()} ×${fmt(relM(D.rlv))}`);gDirty=1;save();dirty=true;return 1}
  if(t.id==='nfGo'){nfFight();return 1}
  if(D.nfb){nfBuy(D.nfb);return 1}
  if(D.oacc){ordDo('order_answer',{p_user:D.oacc,p_accept:true},'Accepted');return 1}
