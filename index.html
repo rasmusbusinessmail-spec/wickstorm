@@ -1259,6 +1259,28 @@ details.fold table{margin-top:10px}
 .sk2.locked{filter:grayscale(.85);opacity:.6}
 .sk2-s svg [stroke='#3a2414']{stroke:#d9c49d}
 .sk2-t{flex-wrap:wrap;row-gap:2px}.sk2-t b{white-space:nowrap}
+
+/* v70 Team tab: dark premium cards */
+.card.dk{background:linear-gradient(170deg,#3b2a1c,#24170e);color:#f3e2c0;border:2px solid #c98a4b;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 0 rgba(0,0,0,.45)}
+.card.dk h3{color:#fff4dc}.card.dk p,.card.dk .sub{color:#cbb38c}
+.card.dk .seg{background:#1a110a;border-color:#5a3b22}.card.dk .seg button{color:#e6d3ae}
+.tm-hd2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.tm-dps{display:flex;align-items:center;gap:4px;margin-top:2px;font:600 13px 'Fredoka',sans-serif;color:#ffcf4a}.tm-dps svg{width:14px;height:14px}
+.tm-hd2 .seg button{padding:6px 7px;font-size:13px}
+.tm-up .tm-r{margin-top:10px;padding:10px 10px 12px;border-radius:14px;background:#1a110a;border:2px solid color-mix(in srgb,var(--r) 45%,#3a2617);box-shadow:inset 0 0 16px color-mix(in srgb,var(--r) 12%,transparent)}
+.tm-up .tm-r+.tm-r{border-top:2px solid color-mix(in srgb,var(--r) 45%,#3a2617)}
+.tm-up .tm-rn b{color:#fff4dc;font:600 15px 'Fredoka',sans-serif}
+.tm-up .tm-rn small{color:#ffcf4a;font-weight:700}.tm-up .tm-rn small.nx{color:#8fe07f;font-weight:600}
+.buy.cap,.buy.cap:disabled{background:#2a1b11;border-color:#5a3b22;box-shadow:none;color:#cbb38c;text-shadow:none;opacity:1}
+.buy.cap small:before{display:none}
+.tm-col .tm-t{background:#1a110a;border-color:color-mix(in srgb,var(--r) 55%,#3a2617);color:#f3e2c0}
+.tm-col .tm-t small{color:#a88f6a}
+.tm-col .tm-t.in{border-color:#4fbf5d;background:#15220f;box-shadow:0 0 10px rgba(79,191,93,.25)}
+.card.dk .kn-pity>span{background:#1a110a;border-color:#5a3b22;color:#f3e2c0}.card.dk .kn-pity small{color:#cbb38c}
+.card.dk.eggc .eodds span{color:#e6d3ae}
+.card.dk .pd-fc{background:#1a110a;border-color:#5a3b22;color:#f3e2c0}.card.dk .pd-fc small{color:#a88f6a}
+.card.dk .pd-fc b{color:#e6d3ae}.card.dk .pd-fc:not(.got) svg{filter:brightness(2.4) saturate(.6);opacity:.75}
+.tm-col h3{margin-bottom:12px}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -3248,7 +3270,7 @@ function pDetail(p){const E=geq(),cu=E[p.s]!=null&&E[p.s]!==p.u?pieceBy(E[p.s]):
      <div class="gbtns2">${eqd?'<span class="eqtag">✓ Equipped</span>':`<button class="btn" data-geq2="${p.u}">Equip</button>`}
      <button class="btn ghost" data-glk="${p.u}">${p.lk?'Unlock':'Lock'}</button><button class="btn danger" data-gsell="${p.u}">Sell for ${sellVal(p).g} ${GEMI}</button></div></div>`}
 function buyBtn(id,label){return`<button class="buy" id="${id}" data-a="${id}"><span id="${id}-l">${label}</span><small id="${id}-c"></small></button>`}
-function regBuy(id,getB){reg(id,el=>{const b=getB();if(b.cap){setText(document.getElementById(id+'-l'),'Level cap');setText(document.getElementById(id+'-c'),'Ascend ★ to raise');el.disabled=true;el.classList.remove('can');return}const l=document.getElementById(id+'-l'),c=document.getElementById(id+'-c');setText(l,'+'+b.n+(b.n>1?' levels':' level'));setText(c,fmt(b.cost)+' Gold');const can=S.gold.gte(b.cost);el.disabled=!can;el.classList.toggle('can',can)})}
+function regBuy(id,getB){reg(id,el=>{const b=getB();if(b.cap){setText(document.getElementById(id+'-l'),'Max level');setText(document.getElementById(id+'-c'),'Ascend ★');el.disabled=true;el.classList.remove('can');el.classList.add('cap');return}el.classList.remove('cap');const l=document.getElementById(id+'-l'),c=document.getElementById(id+'-c');setText(l,'+'+b.n+(b.n>1?' levels':' level'));setText(c,fmt(b.cost)+' Gold');const can=S.gold.gte(b.cost);el.disabled=!can;el.classList.toggle('can',can)})}
 const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
 // spell levels follow the Buy amount row at the top of the Hero tab
 const skB=s=>bulk(c=>skCost(s,c),skL(s),S.gold,S.set.buy,SKMAX-skL(s));
@@ -3330,7 +3352,7 @@ function renderPanel0(){
  }else if(tab==='comp'&&cView==='find'){
   if(S.best<POND_U)h+=`<div class="card locked"><h3>The Pond</h3><p>Reach stage ${POND_U} to go fishing for water companions.</p></div>`;
   else{const R=rods(),nr=pondReady(),ne=[0,1,2].filter(k=>rodOpen(k)&&!R[k]).length,BX=[150,222,294];
-   h+=`<div class="card pd-wrap"><svg class="pd-sc" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2050"/><stop offset="1" stop-color="#e0835e"/></linearGradient><linearGradient id="pdW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86ad"/><stop offset="1" stop-color="#0f3352"/></linearGradient></defs>
+   h+=`<div class="card dk pd-wrap"><svg class="pd-sc" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2050"/><stop offset="1" stop-color="#e0835e"/></linearGradient><linearGradient id="pdW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86ad"/><stop offset="1" stop-color="#0f3352"/></linearGradient></defs>
     <rect width="360" height="70" fill="url(#pdS)"/><circle cx="300" cy="56" r="15" fill="#ffd27a"/><path d="M0 60Q50 40 110 57T230 52T360 58V70H0z" fill="#3b2c55"/><path d="M0 66Q70 54 150 64T360 63V70H0z" fill="#2a2140"/>
     <rect y="68" width="360" height="62" fill="url(#pdW)"/><path d="M286 74h28M291 79h18M296 84h8" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" opacity=".55"/>
     <g class="pd-wv"><path d="M-40 82q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/><path d="M-40 104q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/></g>
@@ -3344,16 +3366,16 @@ function renderPanel0(){
     return`<div class="pd-rod"><b>Rod ${k+1}</b><div class="pd-w"><div class="pd-pb"><i id="pdb${k}"></i></div><small>${BI[r.b].n} · <span id="pdt${k}"></span></small></div></div>`}).join('')}</div>
    ${nr||ne?`<div class="pd-all">${nr?`<button class="btn grn" id="pdAll">Reel all (${nr})</button>`:''}${ne?`<button class="btn" data-pdca="worm">Cast worms (${ne})</button>`:''}</div>`:''}</div>`;
    const FL=S.fl||{},fg=FISH.filter(f=>FL[f.id]).length;
-   h+=`<div class="ttl">Fish log <span style="font-size:14px;color:#f3e2c0">${fg}/${FISH.length} caught</span></div><div class="card"><div class="pd-log">${FISH.map(f=>{const e=FL[f.id];return`<div class="pd-fc ${e?'got':''}" style="--r:${RAR[f.r].c}">${fishSvg(f,!e)}<b>${e?f.n:'???'}</b>${e?`<small>${fmt(e.n)} caught</small><small>Best ${kgTxt(e.kg)}</small>`:`<small>${RAR[f.r].n}</small>`}</div>`}).join('')}</div></div>`}
+   h+=`<div class="ttl">Fish log <span style="font-size:14px;color:#f3e2c0">${fg}/${FISH.length} caught</span></div><div class="card dk"><div class="pd-log">${FISH.map(f=>{const e=FL[f.id];return`<div class="pd-fc ${e?'got':''}" style="--r:${RAR[f.r].c}">${fishSvg(f,!e)}<b>${e?f.n:'???'}</b>${e?`<small>${fmt(e.n)} caught</small><small>Best ${kgTxt(e.kg)}</small>`:`<small>${RAR[f.r].n}</small>`}</div>`}).join('')}</div></div>`}
   P.innerHTML=h;
   for(let k=0;k<3;k++){reg('pdb'+k,el=>{const r=rods()[k];if(r)el.style.width=pct(clamp(1-(r.end-Date.now())/r.dur,0,1))});
    reg('pdt'+k,el=>{const r=rods()[k];if(!r)return;const l=Math.ceil((r.end-Date.now())/1000);if(l<=0){const q=k+':'+r.end;if(pdRe!==q){pdRe=q;dirty=true}return}setText(el,l>=60?`${Math.floor(l/60)} min ${l%60} s`:`${l} s`)})}
  }else if(tab==='comp'&&cView==='eggs'){
-  h+=`<div class="card"><div class="kn-pity">${['wild','glow','star'].map(t=>{const n=pityLeft(t);return`<span><span class="egg">${eggSvg(EGI[t])}</span><b>${EGI[t].n}</b><small>${n?`New companion within ${n} hatch${n>1?'es':''}`:'Everyone found'}</small></span>`}).join('')}</div></div>`;
+  h+=`<div class="card dk"><div class="kn-pity">${['wild','glow','star'].map(t=>{const n=pityLeft(t);return`<span><span class="egg">${eggSvg(EGI[t])}</span><b>${EGI[t].n}</b><small>${n?`New companion within ${n} hatch${n>1?'es':''}`:'Everyone found'}</small></span>`}).join('')}</div></div>`;
   h+=`<div class="nests">${nests().map((n,k)=>{if(S.best<NESTU[k])return`<div class="nest lock"><span class="qm">🔒</span><small>Stage ${NESTU[k]}</small></div>`;if(!n)return`<div class="nest"><span class="straw"></span><small>Empty nest</small></div>`;const e=EGI[n.t],rd=nestLeft(k)<=0;
    return`<div class="nest ${rd?'ready':''}"><span class="egg">${eggSvg(e)}</span><b>${e.n}</b><small id="nt${k}"></small>${rd?`<button class="btn grn" data-hatch="${k}">Hatch!</button>`:`<button class="buy gem" data-noh data-crack="${k}"><span>Crack now</span><small id="nc${k}"></small></button>`}</div>`}).join('')}</div>`;
   h+=`<div class="ttl">Your eggs</div>`;
-  for(const e of EGGS){const n=eggs()[e.id];h+=`<div class="card eggc"><div class="row"><div class="who"><span class="egg big">${eggSvg(e)}</span><div><h3>${e.n} <span class="tag">×${n}</span></h3><p class="sub">Hatches in ${e.min<60?e.min+' min':e.min/60+' h'}</p></div></div><button class="btn" data-egg="${e.id}" ${n&&freeNest()>=0?'':'disabled'}>Put in nest</button></div>
+  for(const e of EGGS){const n=eggs()[e.id];h+=`<div class="card dk eggc"><div class="row"><div class="who"><span class="egg big">${eggSvg(e)}</span><div><h3>${e.n} <span class="tag">×${n}</span></h3><p class="sub">Hatches in ${e.min<60?e.min+' min':e.min/60+' h'}</p></div></div><button class="btn" data-egg="${e.id}" ${n&&freeNest()>=0?'':'disabled'}>Put in nest</button></div>
    <div class="eodds">${eggOdds(e.id).map(o=>`<span style="--r:${RAR[o.k].c}"><i class="rdot"></i>${RAR[o.k].n} ${Math.round(o.p*100)}%: ${o.ids.map(c=>unlockedC(CI[c.id])?esc(c.n.split(' ').pop()):'???').join(', ')}</span>`).join('')}</div></div>`}
   h+=`<div class="sz-foot">${hw('Eggs',`Eggs are rare. Bosses drop them now and then (Wild 0.4%, Glowing 0.08%, Starlit 0.01%; Scout leaders and the Golden Hoard raise this). The first 10 islands you clear each give a Wild Egg, then every 10th island gives a Glowing Egg and every 50th a Starlit Egg. Eggs also come from the free chest, the Season track and sometimes expeditions. Put an egg in a nest to hatch it: Wild 10 min, Glowing 1 h, Starlit 4 h. A new companion joins you, and one you already have gives shards instead. Bad luck is capped: after a few repeats in a row, the next hatch of that egg is always someone new.`)}</div>`;
   P.innerHTML=h;
@@ -3382,14 +3404,14 @@ function renderPanel0(){
   h+=`</div>`;
   // 2) level up: only companions in the team deal damage, so only they are here
   const TI=teamEd?[]:S.form.slice(0,nS).filter(id=>unlockedC(CI[id])).map(id=>CI[id]);
-  if(!teamEd)h+=`<div class="card tm-up"><div class="row"><h3>Level up</h3><span class="st">${IC.paw}<b id="cdps"></b></span></div>${buyMode()}`;
-  if(!teamEd)h+=TI.length?TI.map(i=>{const c=COMPS[i];return`<div class="tm-r"><button class="pw pbtn" data-cd="${c.id}" aria-label="${esc(c.n)} details">${portrait(c.id)}<i class="lv g" id="cl${i}"></i></button><div class="tm-rn"><b>${esc(c.n)}</b><small id="cv${i}"></small><small class="nx" id="cd${i}"></small></div>${buyBtn('bc'+i,'')}</div>`}).join(''):'<p class="sub">Add companions to your team to level them up here.</p>';
+  if(!teamEd)h+=`<div class="card dk tm-up"><div class="tm-hd2"><div><h3>Level up</h3><span class="tm-dps">${IC.paw}<b id="cdps"></b></span></div>${buyMode()}</div>`;
+  if(!teamEd)h+=TI.length?TI.map(i=>{const c=COMPS[i];return`<div class="tm-r" style="--r:${RAR[CR[i]].c}"><button class="pw pbtn" data-cd="${c.id}" aria-label="${esc(c.n)} details">${portrait(c.id)}<i class="lv g" id="cl${i}"></i></button><div class="tm-rn"><b>${esc(c.n)}</b><small id="cv${i}"></small><small class="nx" id="cd${i}"></small></div>${buyBtn('bc'+i,'')}</div>`}).join(''):'<p class="sub">Add companions to your team to level them up here.</p>';
   if(!teamEd)h+=`</div>`;
   // 3) collection: every companion as a tile; tap for details (or to add while editing)
   const own=COMPS.map((c,i)=>i).filter(i=>unlockedC(i)).sort((a,b)=>(CR[b]-CR[a])||(S.cl[b]-S.cl[a])),nf=COMPS.map((c,i)=>i).filter(i=>!unlockedC(i)).sort((a,b)=>CR[a]-CR[b]);
-  h+=`<div class="card tm-col"><div class="row"><h3>Companions <span class="sub">${own.length}/${COMPS.length} found</span></h3></div><div class="tm-grid">`;
+  h+=`<div class="card dk tm-col"><div class="row"><h3>Companions <span class="sub">${own.length}/${COMPS.length} found</span></h3></div><div class="tm-grid">`;
   for(const i of own){const c=COMPS[i],id=c.id,r=ROLE[id],t=inT(id);
-   h+=`<button class="tm-t ${t?'in':''} ${isAway(id)?'aw':''}" ${teamEd?`data-tog="${id}"`:`data-cd="${id}"`} aria-label="${esc(c.n)}">${portrait(id)}<span class="kn-ri" style="--c:${ROLES[r].c}">${ROLES[r].ic()}</span>${t?'<i class="tm-in">✓</i>':teamEd?'<i class="tm-add">+</i>':''}${canAsc(id)?'<i class="tm-dot"></i>':''}<b>${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</b><small>${isAway(id)?'Away':'Lv '+S.cl[i]}</small></button>`}
+   h+=`<button class="tm-t ${t?'in':''} ${isAway(id)?'aw':''}" style="--r:${RAR[CR[i]].c}" ${teamEd?`data-tog="${id}"`:`data-cd="${id}"`} aria-label="${esc(c.n)}">${portrait(id)}<span class="kn-ri" style="--c:${ROLES[r].c}">${ROLES[r].ic()}</span>${t?'<i class="tm-in">✓</i>':teamEd?'<i class="tm-add">+</i>':''}${canAsc(id)?'<i class="tm-dot"></i>':''}<b>${esc(c.id==='bram'?'Bramble':c.n.split(' ').pop())}</b><small>${isAway(id)?'Away':'Lv '+S.cl[i]}</small></button>`}
   for(const i of nf){const c=COMPS[i];h+=`<button class="tm-t q" data-src="${c.id}" aria-label="Not found yet"><span class="tm-qp" style="--r:${RAR[CR[i]].c}">?</span><b style="color:${RAR[CR[i]].c}">${RAR[CR[i]].n}</b><small>Not found</small></button>`}
   h+=`</div></div>`;
   P.innerHTML=h;
@@ -3890,7 +3912,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v69 2026-12-14';
+const GAME_V='v70 2026-12-14';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
