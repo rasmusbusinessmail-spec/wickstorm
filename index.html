@@ -1302,6 +1302,18 @@ details.card.dk.fold>summary{color:#fff4dc}details.card.dk.fold>summary:after{co
 .card.dk .gdet2{background:#1a110a;border-color:#4a3220;color:#f3e2c0}
 .gfoot{margin-top:4px}
 .card.dk .pst{background:#1a110a;border:1px solid #4a3220}.card.dk .pst p{color:#e6d3ae}.card.dk .pst .mn{color:#fff4dc}.card.dk .pst .sig{color:#5fd6c9}.card.dk .pst .up{color:#8fe07f}.card.dk .pst .dn{color:#ff8a7a}.card.dk .gdet2 .sub{color:#cbb38c}
+
+/* v72 Gear: Sets + Craft in one list */
+.gcp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px}
+.gcp b{display:block;font:600 18px 'Fredoka',sans-serif;color:#ffcf4a;text-shadow:var(--ol)}.gcp small{font-size:13px;color:#d9c49d}
+.gfs{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#1a110a;border:2px solid #5a3b22;color:#fff4dc;font:600 15px 'Fredoka',sans-serif}.gfs svg{width:16px;height:16px}
+.gset .spcs{grid-template-columns:repeat(5,44px);justify-content:start;gap:8px;margin-top:10px}
+.gset .spcs .gt{width:44px}
+.gset .spcs .sp small{display:flex;align-items:center;gap:2px;font-size:11px}.gset .spcs .sp small svg{width:10px;height:10px}
+.gact{color:#8fe07f}
+.gcrb{flex:none;display:flex;flex-direction:column;align-items:center;min-width:84px;line-height:1.1}
+.gcrb small{display:flex;align-items:center;gap:3px;font-size:12px}.gcrb small svg{width:12px;height:12px}
+.gcrb:disabled{filter:grayscale(.8);opacity:.55}.gset .spcs .sp:disabled{opacity:.5}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -3480,8 +3492,8 @@ function renderPanel0(){
  }
  if(tab==='gear'){
   for(const p of S.inv)if(p.nw&&!p.sn){p.sn=1;dirty=true}
-  h+=`<div class="wallet stk"><span>${GEMI}<b id="gwG"></b></span><span>${FSI}<b id="gwF"></b></span></div>`;
-  h+=`<div class="seg gseg">${[['eq','Equip'],['sets','Sets'],['craft','Craft']].map(([k,n])=>`<button data-gv="${k}" class="${gView===k?'on':''}">${n}${k==='bag'&&S.inv.some(p=>p.nw)?' •':''}</button>`).join('')}</div>`;
+  if(gView==='craft')gView='sets';
+  h+=`<div class="seg gseg">${[['eq','Equip'],['sets','Sets']].map(([k,n])=>`<button data-gv="${k}" class="${gView===k?'on':''}">${n}${k==='bag'&&S.inv.some(p=>p.nw)?' •':''}</button>`).join('')}</div>`;
   if(gView==='sum')gView='eq';if(false){
    for(const sl of['w','c']){const P=S.sum[sl],prev=P.next-sumNeed(P.lv),od=sumOdds(P.lv),top=od.reduce((m,x,k)=>x>0?k:m,0);
     h+=`<div class="shrine" style="--a:${sl==='w'?'#4a90e8':'#b066e8'}"><div class="sh-art"><div class="starsbg"></div><div class="sh-rays"></div><div class="prt">${PORTAL}</div><div class="sh-item" style="--r:${RAR[5].c}">${GI2[SHS[sl][0]].replace(/var\(--r\)/g,RAR[top].c)}</div><span class="sh-tag">Up to ${RAR[top].n}</span></div>
@@ -3500,8 +3512,6 @@ function renderPanel0(){
     h+=`<div class="card dk slist"><h3>${SLN[gSlot]} <span class="sub">${L.length} owned</span></h3>${L.map(q=>{const eq=E[gSlot]===q.u;return`<div class="prow ${eq?'eq':''} ${gPick===q.u?'sel':''}" style="--r:${RAR[q.r].c}"><button class="prm" data-gpe="${q.u}">${pIco(q)}${q.nw?'<i class="nw"></i>':''}<span class="pi"><b>${q.lk?'🔒 ':''}${pName(q)}</b><span class="rn">${RAR[q.r].n} · item level ${q.il}</span><span class="ms">${stTxt(q.m,mainVal(q))}</span></span></button>${eq?'<span class="eqmini">✓ Equipped</span>':`<button class="btn grn" data-geq2="${q.u}">Equip</button>`}</div>${gPick===q.u?pDetail(q):''}`}).join('')||`<p class="sub">None yet. Bosses drop gear.</p>`}
      ${ns.length?`<div class="sellrow"><span>Spare pieces</span><button class="btn danger" data-gsls="${gSlot}">Sell ${ns.length}</button></div>`:''}</div>`}
    if(SL.some(k=>E[k]!=null))h+=`<details class="card dk fold" ${gStatOpen?'open':''} id="gStatD"><summary>Gear stats</summary><div class="gstat" id="gStat"></div></details>`;
-   const done=SETS.filter(x=>setDone(x.id)).length+UNIQ.filter(u=>S.eqc['u_'+u.id]).length;
-   h+=`<div class="card dk"><div class="row"><div><h3>Set bonuses</h3><p class="sub">${done} active</p></div><button class="btn ghost" data-gv="sets">See sets</button></div></div>`;
   }else if(gView==='bag'){
    const list=S.inv.filter(p=>gF==='all'||p.s===gF).sort((a,b)=>b.r-a.r||mainVal(b)-mainVal(a));
    h+=`<div class="gchips">${['all',...SL].map(k=>`<button data-gf="${k}" class="${gF===k?'on':''}">${k==='all'?'All':SLN[k]}</button>`).join('')}</div><div class="row bagbar"><span class="sub">Bag ${S.inv.length}/${INV}</span><button class="btn danger" id="gSellAll">Sell unequipped…</button></div>`;
@@ -3510,16 +3520,12 @@ function renderPanel0(){
    h+=`<div class="ggrid">${list.map(q=>`<button class="gtile ${gPick===q.u?'sel':''} ${isEq(q.u)?'eq':''}" data-gp="${q.u}">${pIco(q)}${q.nw?'<i class="nw"></i>':''}${q.lk?'<i class="lk">🔒</i>':''}</button>`).join('')||'<p class="sub">Nothing here yet. Bosses have a 25% chance to drop gear. Its item level comes from the stage you beat it on.</p>'}</div>`;
    h+=`<div class="card dk"><h3>Combine</h3>${hw('Combining',`5 unlocked, unequipped pieces of one rarity make 1 random piece of the next rarity. 5 Mythic make an Eternal unique.`)}<div class="gbtns3">${RAR.slice(0,6).map((r,k)=>{const n=S.inv.filter(p=>p.r===k&&!p.lk&&!isEq(p.u)).length;return`<button class="btn ghost" data-gcb="${k}" ${n<5?'disabled':''} style="--r:${r.c}"><i class="rd"></i>${r.n} ${n}/5</button>`}).join('')}</div></div>`;
   }else if(gView==='sets'){
-   h+=`<div class="card dk"><h3>Crafting Power ${cpLv()}</h3><p class="sub">${S.best>=300?`Set bonuses +${cpLv()*5}% · next level every 3,000 Forge Shards crafted`:'Unlocks at stage 300'}</p></div>`;
-   for(const st of SETS){const c=S.eqc[st.id]||{},dn=setDone(st.id);
-    h+=`<div class="card dk gset ${dn?'on':''}" style="--r:${RAR[st.r].c}"><div class="row"><div><span class="rn">${RAR[st.r].n}</span><h3>${st.n} set ${dn?'<span class="atg" style="background:#2f9e5a">Active</span>':''}</h3><p class="sub">${st.b.map(([k,v])=>stTxt(k,v*(1+.05*cpLv()))).join(', ')}</p></div><span class="tag">${setCnt(st.id)}/5</span></div>
-     <div class="spcs">${SL.map(k=>`<span class="sp ${c[k]?'got':''}" title="${SLN[k]}"><div class="gt ${c[k]?'':'no'}" style="--r:${RAR[st.r].c}">${GI2[k]}</div></span>`).join('')}</div></div>`}
+   h+=`<div class="gcp"><div><b>Crafting Power ${cpLv()}</b><small>${S.best>=300?`Set bonuses +${cpLv()*5}%`:'Unlocks at stage 300'}</small></div><span class="gfs">${FSI}<b id="gwF"></b></span></div>`;
+   for(const st of SETS){const c=S.eqc[st.id]||{},dn=setDone(st.id),cc=craftCost(st);
+    h+=`<div class="card dk gset ${dn?'on':''}" style="--r:${RAR[st.r].c}"><div class="row"><div style="min-width:0"><span class="rn">${RAR[st.r].n}${dn?' · <b class="gact">Active</b>':''}</span><h3>${st.n} <span class="sub">${setCnt(st.id)}/5</span></h3><p class="sub">${st.b.map(([k,v])=>stTxt(k,v*(1+.05*cpLv()))).join(', ')}</p></div>${dn?'':`<button class="btn grn gcrb" data-gcr="${st.id}" ${S.fs<cc?'disabled':''}>Craft<small>${FSI}${cc}</small></button>`}</div>
+     <div class="spcs">${SL.map(k=>dn?`<button class="sp got" data-gcr="${st.id}:${k}" ${S.fs<cc?'disabled':''} aria-label="Craft ${SLN[k]}"><div class="gt" style="--r:${RAR[st.r].c}">${GI2[k]}</div><small>${FSI}${cc}</small></button>`:`<span class="sp ${c[k]?'got':''}" title="${SLN[k]}"><div class="gt ${c[k]?'':'no'}" style="--r:${RAR[st.r].c}">${GI2[k]}</div></span>`).join('')}</div></div>`}
    h+=`<div class="ttl">Eternal uniques</div>`;
    for(const U of UNIQ){const got=!!S.eqc['u_'+U.id];h+=`<div class="card dk gset ${got?'on':''}" style="--r:${RAR[6].c}"><div class="row"><div class="who"><div class="gt et ${got?'':'no'}" style="--r:${RAR[6].c};width:48px">${GI2[U.s]}</div><div><h3>${got?U.n:'???'}</h3><p class="sub">${SLN[U.s]} · signature ${stTxt(U.sig[0],U.sig[1])} · found bonus ${U.b.map(([k,v])=>stTxt(k,v)).join(', ')}</p></div></div></div></div>`}
-  }else if(gView==='craft'){
-   for(const st of SETS){const dn=setDone(st.id),cc=craftCost(st);
-    h+=`<div class="card dk gset" style="--r:${RAR[st.r].c}"><div class="row"><div><span class="rn">${RAR[st.r].n}</span><h3>${st.n} set <span class="sub">${setCnt(st.id)}/5</span></h3></div>${dn?'':`<button class="btn" data-gcr="${st.id}" ${S.fs<cc?'disabled':''}>Craft ${cc} ${FSI}</button>`}</div>
-     ${dn?`<div class="spcs">${SL.map(k=>`<button class="sp got" data-gcr="${st.id}:${k}" ${S.fs<cc?'disabled':''}><div class="gt" style="--r:${RAR[st.r].c}">${GI2[k]}</div><small>${cc}</small></button>`).join('')}</div>`:''}</div>`}
    h+=`<div class="sz-foot gfoot">${hw('Crafting',`Crafting an unfinished set gives a random piece you are missing, and the price rises with each piece you have. Once a set is complete, pick any piece at the base price. Forge Shards come from selling gear, the free chest, island clears and finishing all daily or weekly quests.`)}</div>`;
   }
   P.innerHTML=h;
@@ -3934,7 +3940,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v71 2026-12-14';
+const GAME_V='v72 2026-12-14';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
