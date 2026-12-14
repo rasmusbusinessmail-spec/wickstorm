@@ -89,7 +89,7 @@ nav button .dot{position:absolute;top:4px;right:calc(50% - 20px);width:10px;heig
 .card p{margin:3px 0 0;color:var(--inkm);font-size:14px}
 .card .sub{color:var(--inkm)}
 .sub{color:#d9bf94;font-size:13px}
-.ttl{font:600 20px 'Fredoka',sans-serif;color:#ffcf4a;margin:14px 0 8px;text-shadow:var(--ol)}
+.ttl{font:600 21px 'Fredoka',sans-serif;color:#ffcf4a;margin:26px 2px 12px;text-shadow:var(--ol)}
 .buy{border:2px solid #1c3d18;border-radius:12px;padding:6px 12px;min-height:48px;min-width:108px;font:500 16px/1.1 'Fredoka',sans-serif;color:#fff;text-align:center;flex:none;background:linear-gradient(#7fd66f,var(--grn) 45%,#3f9a37);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 0 #1c3d18;text-shadow:var(--ol)}
 .buy small{display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px 'Fredoka',sans-serif}
 .buy small:before{content:'';width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3a8,#ffcf4a 50%,#b77d10);flex:none}
@@ -250,11 +250,11 @@ nav#tabs button[aria-selected=true]{transform:translateY(-5px);filter:brightness
 nav#tabs .lf{display:none}nav#tabs .ls{display:inline}
 .badge{position:absolute;top:3px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:#e0503f;border:2px solid #fff;font:500 12px/16px 'Fredoka',sans-serif;color:#fff;text-align:center;padding:0 4px;font-style:normal;text-shadow:none}
 .badge[hidden]{display:none}
-#side{position:absolute;left:0;right:0;bottom:var(--navh,63px);height:min(66%,600px);transform:translateY(110%);transition:transform .22s ease;z-index:4;border:0;border-top:4px solid var(--wood0);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.55);visibility:hidden}
+#side{position:absolute;left:0;right:0;bottom:var(--navh,63px);height:min(72%,640px,calc(100% - 215px));transform:translateY(110%);transition:transform .22s ease;z-index:4;border:0;border-top:4px solid var(--wood0);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.55);visibility:hidden}
 #side.open{transform:none;visibility:visible}
-#sheetbar{display:flex;padding:10px 12px 2px}
+#sheetbar{display:flex;padding:14px 16px 8px}
 #sheetX{width:40px;height:40px;padding:0;font-size:18px}
-#panel{flex:1;height:auto;padding:8px 10px 24px}
+#panel{flex:1;height:auto;padding:12px 14px 32px}
 @media(max-width:390px){.nm{display:none}#top .cur span{font-size:14px;padding-right:7px}.sr b{font-size:16px}.sk{width:54px;height:54px}#flareBtn{width:60px;height:60px}.auto{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
 
@@ -798,7 +798,7 @@ td{color:var(--inkm)}
 .sellrow .btn{flex:none;min-height:38px;padding:4px 14px;font-size:14px}.bagbar .btn{min-height:36px;padding:4px 14px;font-size:14px}
 .sellopt{margin-top:10px;display:grid;gap:6px}.sellopt div{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:#f3e4c2;font-size:14px}.sellopt b{font:500 15px 'Fredoka',sans-serif}.sellopt span{color:var(--inkm)}
 #mcard p{font-size:15px;line-height:1.5}
-.card{padding:12px 14px;margin-bottom:12px}
+.card{padding:16px;margin-bottom:16px;border-radius:14px}
 .card p{line-height:1.45}
 .card .row{gap:12px}
 
@@ -1215,6 +1215,27 @@ nav#tabs button.nw{position:relative}
 #qm .hb svg{width:28px;height:28px}
 #qm .hb .badge{top:-7px;right:-7px}
 #goal[hidden]{display:none}
+
+/* v68: roomy sheets, icon-only help */
+.hwb.ic{font-size:0;gap:0;padding:0;margin:0 0 0 8px;width:28px;height:28px;min-height:0;justify-content:center;vertical-align:middle;border:0;background:none}
+.hwb.ic i{width:22px;height:22px;font-size:13px;background:#a07850}
+#panel .gseg{margin-bottom:16px}
+#panel>.ttl:first-child{margin-top:4px}
+.tpts .bbar{margin-top:12px;height:8px}
+.tpts .tnext{font-size:12.5px;margin:6px 0 0}
+.tpts #bldN{margin-top:4px;font-weight:600}
+.tdet{position:sticky}
+.tdx{position:absolute;top:-14px;right:-4px;width:30px;height:30px;border-radius:50%;border:2px solid var(--wood0);background:#fbf3df;color:var(--ink);font:600 18px/1 'Fredoka',sans-serif;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.mcb{margin-top:10px;font-size:13.5px}
+details.fold>summary{font:600 18px 'Fredoka',sans-serif;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:'+';font-size:22px;color:var(--inkm)}
+details.fold[open]>summary:after{content:'\2212'}
+details.fold table{margin-top:10px}
+.hcard p{font-size:13.5px}
+.hcard h3 .lvt{display:block;font:600 12.5px 'Fredoka',sans-serif;color:var(--inkm);margin-top:2px}
+.hcard .nx{font-size:12.5px}
+.card.tdet{padding:12px 14px}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -1497,7 +1518,7 @@ const RES={f:[{n:'Spark',d:'Taps ×1.5'},{n:'Rhythm',d:'Every 20th tap hits as h
  h:[{n:'Scent',d:'Damage to bosses ×1.5'},{n:'Stalker',d:'Boss timer +3 s'},{n:'Bloodlust',d:'Monster Skip chance +5%'},{n:'Apex',d:'Damage to bosses ×3'}],
  w:[{n:'Wayfarer',d:'Offline Gold ×1.5'},{n:'Shortcut',d:'Monster Skip chance +5%'},{n:'Nestwarmer',d:'Eggs hatch 20% faster'},{n:'Far Sight',d:'Gold ×1.5'}]};
 const res=(t,i)=>spentIn(t)>=RES_T[i];
-const BUILDS={w:'Pathfinder',l:'Lamplighter',k:'Beastcaller',g:'Goldwarden',h:'Huntmaster',fl:'Sunblade',fk:'Wildfire Warden',fg:'Ember Duelist',kl:'Shepherd of Lights',gl:'Gilded Sage',gk:'Treasure Tamer',fh:'Blade Stalker',hk:'Pack Hunter',gh:'Bounty Hunter',hl:'Spellstalker',hw:'Trailblazer'};
+const BUILDS={w:'Pathfinder',l:'Lamplighter',k:'Beastcaller',g:'Goldwarden',h:'Huntmaster',fl:'Sunblade',fk:'Wildfire Warden',fg:'Ember Duelist',kl:'Shepherd of Lights',gl:'Gilded Sage',gk:'Treasure Tamer',fh:'Blade Stalker',hk:'Pack Hunter',gh:'Bounty Hunter',hl:'Spellstalker',hw:'Trailblazer',f:'Emberblade',fw:'Ash Ranger',kw:'Beast Ranger',gw:'Coin Ranger',lw:'Lamp Ranger'};
 // playstyle label once one path holds more than half the points
 const PSTY={f:'Tap build',k:'Companion build',l:'Spell build',g:'Gold build',h:'Hunter build',w:'Automation build'};
 const SPP={rain:'f',frenzy:'f',storm:'k',sun:'l',gold:'g',still:'h'};
@@ -1508,7 +1529,7 @@ function buildStyle(){const a=TREES.map(t=>[t.id,spentIn(t.id)]),tot=a.reduce((x
 // spell card: which path nodes feed this spell, with their current bonus
 function spPowered(s){const tr=TREES.find(t=>t.id===SPP[s.id]),L=S.tree.l[S.tree.a],ns=tr.nodes.filter(n=>n.sp===s.id&&L[n.id]);
  return `<p class="spb" style="--pc:${tr.col}"><span class="pd"></span>${ns.length?`Powered by ${ns.map(n=>`<b>${n.n} Lv ${L[n.id]}</b> (${esc(n.d(L[n.id]*n.x))})`).join(', ')}`:`Powered by the <b>${tr.n}</b> path in Skills. No ${s.n} skills learned yet.`}</p>`}
-function buildName(){const a=TREES.map(t=>[t.id,spentIn(t.id)]).sort((x,y)=>y[1]-x[1]);if(!a[0][1])return'No build yet';if(a[1][1]>=.6*a[0][1]&&a[1][1]>=3)return BUILDS[[a[0][0],a[1][0]].sort().join('')]||'Wanderer';return BUILDS[a[0][0]]}
+function buildName(){const a=TREES.map(t=>[t.id,spentIn(t.id)]).sort((x,y)=>y[1]-x[1]);if(!a[0][1])return'No build yet';if(a[1][1]>=.6*a[0][1]&&a[1][1]>=3)return BUILDS[[a[0][0],a[1][0]].sort().join('')]||'Wanderer';return BUILDS[a[0][0]]||'Wanderer'}
 const topTier=t=>{let o=1;for(let k=2;k<=5;k++)if(spentIn(t)>=TP(t)[k])o=k;return o};
 const TSP={1:0,2:4,3:10,4:20,5:36},TST={1:0,2:0,3:0,4:0,5:0};
 const TP=id=>{const t=TREES.find(x=>x.id===id);return t&&t.tsp||TSP};
@@ -2929,7 +2950,7 @@ function nodeState(n){const L=S.tree.l[S.tree.a],r=L[n.id]||0,sp=spentIn(n.tree)
  if(n.req&&!(L[n.req]>0))return{r,lock:`Learn ${NODE[n.req].n} first`};
  if(r>=n.max)return{r,full:1};
  const c=lvCost(n,r);return{r,c,can:ptsFree()>=c}}
-const treeSel={f:'fRoot',l:'lRoot',k:'kRoot',g:'gRoot'};
+let tdOpen=false;const treeSel={f:'fRoot',l:'lRoot',k:'kRoot',g:'gRoot'};
 let tab='warden',treeTab='f',UP=[];const skOpen=new Set();// spell cards on the Hero tab: details open when the icon is tapped
 /* ---------- seasons: 4-week themed seasons with a 50-tier reward track ---------- */
 const SS_EPOCH=Date.UTC(2026,11,12),SS_LEN=28*864e5,SS_T=50,SS_QXP=150,SS_DAY=600;
@@ -3193,7 +3214,9 @@ $('#skills').onclick=e=>{const b=e.target.closest('[data-sk]');if(b)castSkill(b.
 const buyMode=()=>`<div class="seg" role="group" aria-label="Buy amount">${[1,10,25,'max'].map(m=>`<button data-mode="${m}" class="${S.set.buy==m?'on':''}">${m==='max'?'Max':'×'+m}</button>`).join('')}</div>`;
 function reg(id,fn){const el=document.getElementById(id);if(el)UP.push(()=>fn(el))}
 function setText(el,v){if(el._v!==v){el._v=v;el.textContent=v}}
-const HWT={};function hw(t,x){HWT[t]=x;return`<button class="hwb" data-hw="${t}"><i>i</i>How it works</button>`}
+const HWT={};function hw(t,x){HWT[t]=x;return`<button class="hwb" data-hw="${t}" aria-label="How it works: ${t}"><i>i</i>How it works</button>`}
+// help inside a card or after a section title becomes a small (i) next to its heading
+function hwIcons(P){P.querySelectorAll('.card .hwb,.ttl+.hwb').forEach(b=>{b.classList.add('ic');const c=b.closest('.card'),h=c?c.querySelector('h3:not([id])'):b.previousElementSibling;if(h&&!h.contains(b)&&!(c&&c.classList.contains('tpts')))h.insertBefore(b,h.querySelector('.sub,.lvt')||null)})}
 function pDetail(p){const E=geq(),cu=E[p.s]!=null&&E[p.s]!==p.u?pieceBy(E[p.s]):null,eqd=E[p.s]===p.u,st=p.set?SETI[p.set]:null;
     const cmp=cu?(cu.m===p.m?(()=>{const d=mainVal(p)-mainVal(cu);return`<span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${fmtS(Math.abs(d))}% vs equipped</span>`})():`<span class="sub">Equipped: ${stTxt(cu.m,mainVal(cu))}</span>`):'';
     return`<div class="card gdet2" style="--r:${RAR[p.r].c}"><div class="who">${pIco(p)}<div style="flex:1;min-width:0"><span class="rn">${RAR[p.r].n}${st?' · '+st.n+' set':''}${p.q?' · Unique':''}</span><h3>${pName(p)}</h3><p class="sub">${SLN[p.s]} · item level ${p.il}</p></div></div>
@@ -3207,19 +3230,18 @@ const wB=()=>bulk(wCost,S.wl,S.gold,S.set.buy);
 const cB=i=>{const cap=capOf(i);if(S.cl[i]>=cap)return{n:0,cost:Infinity,short:true,cap:1};const b=bulk(L=>compCost(i,L),S.cl[i],S.gold,S.set.buy,cap-S.cl[i]);if(S.cl[i]+b.n>cap){let c=D0;for(let L=S.cl[i];L<cap;L++)c=c.add(compCost(i,L));return{n:cap-S.cl[i],cost:c,short:S.gold.lt(c)}}return b};
 
 // a rebuild of the same view keeps the scroll position exactly (the browser's scroll anchoring nudged it down on every new best)
-function renderPanel(){const P=$('#panel'),k0=P._t,y=P.scrollTop;if(open)unlOpen();renderPanel0();if(open){const c=unlCardHtml();if(c)P.insertAdjacentHTML('afterbegin',c)}if(P._t===k0&&P.scrollTop!==y)P.scrollTop=y}
+function renderPanel(){const P=$('#panel'),k0=P._t,y=P.scrollTop;if(open)unlOpen();renderPanel0();hwIcons(P);if(open){const c=unlCardHtml();if(c)P.insertAdjacentHTML('afterbegin',c)}if(P._t===k0&&P.scrollTop!==y)P.scrollTop=y}
 function renderPanel0(){
  UP=[];const P=$('#panel');let h='';{const k=tab+gView+qView+treeTab+cView+(tab==='comp'&&cDet?'|det:'+cDet:'');if(P._t!==k){P._s=P._s||{};const was=P._t||'';P._s[was]=P.scrollTop;const back=was.includes('|det:')&&!k.includes('|det:');P._t=k;P._back=back?(P._s[k]||0):0;P.scrollTop=0;if(P._back)requestAnimationFrame(()=>{P.scrollTop=P._back})}}
  if(tab==='warden'){
   h+=`<div class="row" style="margin-bottom:10px"><span class="sub">Buy amount</span>${buyMode()}</div>`;
   h+=`<div class="card hero"><div class="row"><div class="who"><div class="pw">${WPOR}<i class="lv g" id="wl"></i></div><div><h3>Lantern Warden</h3><div class="stats"><span class="st" title="Tap damage">${IC.sword}<b id="wtap"></b></span><span class="st" title="Crit chance">${IC.crit}<b id="wcrit"></b></span></div><p class="nx" id="wnext"></p></div></div>${buyBtn('bw','')}</div><div class="xp"><i id="wxp"></i><span id="wxpt"></span></div></div>`;
   {const r=mRank();h+=`<div class="card mast"><div class="row"><div><h3>Tap Mastery · rank ${r}</h3>${hw('Tap Mastery',`Every rank: +4% tap damage and +5 combo cap. Every 10 ranks: +1% crit chance. Earned by tapping, and never lost.`)}</div></div><div class="xp"><i id="mxp"></i><span id="mxpt"></span></div>
-   <p style="font-size:13px;margin-top:6px"><b>Combo:</b> keep tapping without a pause to build a combo, worth up to <b>×${(1+comboCap()*(.005+hv('echo'))).toFixed(2)}</b> tap damage at ${comboCap()} taps. Best combo: <b id="mbc"></b>.</p></div>`}
-  h+=S.best<STY_U?`<div class="card"><h3>Warden style</h3><p style="font-size:13px">Unlocks at stage ${STY_U} (best ${S.best}). Pick one big specialty that fits your build: Ember Fist (taps), Lantern Ward (skills), Wild Kin (companions) or Gilded Hand (Gold).</p></div>`
-   :`<div class="card"><h3>Warden style</h3><p id="styD" style="font-size:13px">${STYLES.find(x=>x.id===S.style).d}</p><div class="styl">${STYLES.map(x=>`<button data-sty="${x.id}" class="${S.style===x.id?'on':''}" title="${x.d}">${x.n}</button>`).join('')}</div><p class="sub" style="margin:6px 0 0">${S.styF?'Your next change is free. You get a free change after every Rekindle.':`Changing costs ${STY_COST} Starglass until your next Rekindle.`}</p></div>`;
+   <p class="sub2 mcb">Combo up to <b>×${(1+comboCap()*(.005+hv('echo'))).toFixed(2)}</b> · best <b id="mbc"></b></p></div>`}
+  h+=S.best<STY_U?`<div class="card"><h3>Warden style</h3><p class="sub">Unlocks at stage ${STY_U}</p></div>`
+   :`<div class="card"><h3>Warden style <span class="sub">${S.styF?'next change free':`${STY_COST} Starglass to change`}</span></h3><p id="styD" style="font-size:13px">${STYLES.find(x=>x.id===S.style).d}</p><div class="styl">${STYLES.map(x=>`<button data-sty="${x.id}" class="${S.style===x.id?'on':''}" title="${x.d}">${x.n}</button>`).join('')}</div></div>`;
   h+=`<div class="ttl">Skills</div>${hw('Skills',`Level skills with Gold. Every level multiplies the skill's power by ×1.4, so it grows fast: Lv 10 is ×21, Lv 20 is ×600, Lv 50 is ×14 million. Each level costs about 9× more than the last, so you earn roughly one level per 6 stages of progress. Every 4 levels: −5% cooldown (up to −50% at Lv 41). Levels reset on Rekindle. Keys 1–6 cast them.<br><br>Casting a skill costs Oil. Each skill level adds 10% to its Oil cost. Oil refills over time. Max Oil and refill speed grow with your best stage, and with Deep Well in the Lantern path. Each spell is powered by one Spell Path in Skills (Ember Rain and Glint Frenzy by Flame, Wick Storm by Kindred, Sunburst by Lantern, Golden Hour by Fortune, Stillness by Hunter).`)}`;
   for(const s of SKILLS){const on=S.best>=s.u;h+=`<div class="card skc ${on?'':'locked'}"><div class="row"><div class="who"><button class="ski skt ${skOpen.has(s.id)?'op':''}" data-skx="${s.id}" aria-expanded="${skOpen.has(s.id)}" aria-label="${s.n}: details">${SKI[s.id]}<i>${skOpen.has(s.id)?'−':'i'}</i></button><div><h3>${s.n} ${on?`<span class="lvt" id="skl-${s.id}"></span>`:''}</h3><p class="skt1">${SKT[s.id]}${on?`<b id="skv-${s.id}">${skVal(s)}</b>`:''}</p><div class="skx" ${skOpen.has(s.id)?'':'hidden'}><p id="skd-${s.id}">${esc(s.d(spw(s)))}</p>${on?spPowered(s):''}${on?`<p class="nx" id="skn-${s.id}"></p>`:''}</div><div class="stats">${on?`<span class="st">${NIC.drop}<b id="sko2-${s.id}">${oilCost(s)} Oil</b></span><span class="st">${IC.clock}<b>${Math.round(cdOf(s))} s</b></span>${s.dur?`<span class="st">${IC.hour}<b>${Math.round(durOf(s))} s</b></span>`:''}`:`<span class="st">${IC.lock}<b>Stage ${s.u}</b></span>`}</div></div></div>${on?`<div class="skbb"><button class="buy" data-skl="${s.id}" id="skb-${s.id}"><span>Level up</span><small id="skc2-${s.id}"></small></button><button class="buy mx" data-noh data-sklm="${s.id}" id="skm-${s.id}"><span id="skmn-${s.id}">Max</span><small id="skmc-${s.id}"></small></button></div>`:''}</div></div>`}
-  h+=`<details class="card help"><summary class="g">How to play</summary><ul><li>Tap the battle to attack.</li><li>Tap the sparkles on enemies for a ${xm(glintMul())} crit. They also charge Flare fastest.</li><li>Flare burns through several enemies at once.</li><li>After enough kills a boss with a timer appears. Later stages need more kills.</li><li>Catch the golden moth for a bonus.</li><li>Hold a level-up button to keep buying.</li><li>Keys: Space taps, F fires Flare, 1 to 3 cast skills.</li></ul></details>`;
   P.innerHTML=h;
   reg('mxp',el=>{const r=mRank();el.style.width=pct(r>=100?1:((S.st.taps||0)-mNeed(r))/(mNeed(r+1)-mNeed(r)))});
   reg('mxpt',el=>{const r=mRank();setText(el,r>=100?'Max rank':`${fmt(S.st.taps||0)} / ${fmt(mNeed(r+1))} taps to rank ${r+1}`)});
@@ -3258,7 +3280,6 @@ function renderPanel0(){
   P.innerHTML=h;reg('dDps',el=>setText(el,fmt(cDps(i))+'/s'));reg('dDps2',el=>setText(el,fmt(cDps(i))+'/s'));
   reg('cd'+i,el=>{const b=cB(i),L=S.cl[i];setText(el,L===0?'Not hired yet':!b.n?'Max level for now':`Lv ${L} → ${L+b.n}`)});regBuy('bc'+i,()=>cB(i));
  }else if(tab==='comp'&&cView==='exp'){
-  h+=`<div class="card">${hw('Expeditions',`Pick a boss stage you have already beaten (Auto picks the highest stage they always win) and send up to 3 companions. They fight ${XFIGHT} bosses an hour using their real damage, with the normal 30 s timer. Each win pays that stage's boss Gold, Starglass and Forge Shards, and has a ${Math.round(XGEAR*100)}% chance to drop gear with that stage's item level. Their builds add perks: Gold build +25% Gold, Tap and Glint builds +5% gear chance, Boss and Companion builds +25% power, Flare and Skill builds +50% Forge Shards. They leave your team while away.`)}</div>`;
   if(S.best<11)h+=`<div class="card"><p>Beat the stage 10 boss to unlock expeditions.</p></div>`;
   else CAMPS.forEach((c,ci)=>{const e=S.exp[c],lock=S.best<CAMPU[ci];
    if(lock){h+=`<div class="dest" style="--e:#6b4329"><div class="dh"><h3>Camp ${ci+1}</h3><span class="tag">🔒 Stage ${CAMPU[ci]}</span></div><p class="dd" style="padding-bottom:10px">Reach stage ${CAMPU[ci]} to open this camp.</p></div>`;return}
@@ -3274,8 +3295,9 @@ function renderPanel0(){
     <div class="pick">${av.length?av.map(x=>`<button class="${sel.includes(x.id)?'on':''} " data-xp="${c}:${x.id}" aria-label="${esc(x.n)}">${portrait(x.id)}</button>`).join(''):'<span class="dd">Everyone is busy or not hired yet.</span>'}</div>
     ${sel.length?`<p class="dd">Win chance <b>${Math.round(pv.ch*100)}%</b> · about ${pv.won} of ${pv.fights} fights${pv.tsec<1e9?` · ${pv.tsec<30?'beats a boss in '+(pv.tsec<1?'under 1':Math.round(pv.tsec))+' s':'needs '+fmt(pv.tsec)+' s, timer is 30 s'}`:''}</p>
     <div class="chips"><span>${fmt(pv.gold)} Gold</span>${pv.gc?`<span>~${(pv.won*pv.gc).toFixed(1)} gear · item level ${pv.il}</span>`:''}<span>${FSI} ${pv.f}</span><span>${GEMI} ${pv.g}</span><span>${SHI} ${pv.sh} each</span></div>
-    <p class="dd">${sel.map(id=>`${COMPS[CI[id]].n}: ${XPERK[TK[id][0]][1]}`).join(' · ')}</p>`:`<p class="dd">Tap up to 3 companions.</p>`}
+    <p class="dd">${sel.map(id=>`${COMPS[CI[id]].n}: ${XPERK[TK[id][0]][1]}`).join(' · ')}</p>`:''}
     <div class="df"><span class="dd" style="padding:0">${sel.length?`${sel.length}/3 picked${sel.some(id=>S.form.slice(0,slots()).includes(id))?' · they leave the team while away':''}`:''}</span><button class="btn" data-xs="${c}" ${sel.length&&pv.won?'':'disabled'}>Send</button></div></div>`});
+  h+=`<div class="sz-foot">${hw('Expeditions',`Pick a boss stage you have already beaten (Auto picks the highest stage they always win) and send up to 3 companions. They fight ${XFIGHT} bosses an hour using their real damage, with the normal 30 s timer. Each win pays that stage's boss Gold, Starglass and Forge Shards, and has a ${Math.round(XGEAR*100)}% chance to drop gear with that stage's item level. Their builds add perks: Gold build +25% Gold, Tap and Glint builds +5% gear chance, Boss and Companion builds +25% power, Flare and Skill builds +50% Forge Shards. They leave your team while away.`)}</div>`;
   P.innerHTML=h;
   for(const c of CAMPS){const e=S.exp[c];if(!e)continue;const tot=e.dur||36e5;
    reg('xb-'+c,el=>el.style.width=pct(clamp(1-(e.end-Date.now())/tot,0,1)));
@@ -3297,19 +3319,18 @@ function renderPanel0(){
     return`<div class="pd-rod"><b>Rod ${k+1}</b><div class="pd-w"><div class="pd-pb"><i id="pdb${k}"></i></div><small>${BI[r.b].n} · <span id="pdt${k}"></span></small></div></div>`}).join('')}</div>
    ${nr||ne?`<div class="pd-all">${nr?`<button class="btn grn" id="pdAll">Reel all (${nr})</button>`:''}${ne?`<button class="btn" data-pdca="worm">Cast worms (${ne})</button>`:''}</div>`:''}</div>`;
    const FL=S.fl||{},fg=FISH.filter(f=>FL[f.id]).length;
-   h+=`<div class="ttl">Fish log <span style="font-size:14px;color:#f3e2c0">${fg}/${FISH.length} caught</span></div><div class="card"><div class="pd-log">${FISH.map(f=>{const e=FL[f.id];return`<div class="pd-fc ${e?'got':''}" style="--r:${RAR[f.r].c}">${fishSvg(f,!e)}<b>${e?f.n:'???'}</b>${e?`<small>${fmt(e.n)} caught</small><small>Best ${kgTxt(e.kg)}</small>`:`<small>${RAR[f.r].n}</small>`}</div>`}).join('')}</div><p class="sub pd-sub">Catch every species to fill the Fish page in your Ledger: Pond Master title and ×2 all damage.</p></div>`}
-  {const got=COMPS.filter((c,i)=>unlockedC(i)).length;h+=`<div class="ttl">Collection <span style="font-size:14px;color:#f3e2c0">${got}/${COMPS.length} found</span></div>`;
-   for(let r=0;r<6;r++){const L=COMPS.map((c,i)=>i).filter(i=>CR[i]===r);h+=`<div class="card coll" style="--r:${RAR[r].c}"><h3><i class="rdot"></i>${RAR[r].n}</h3><div class="cgrid">${L.map(i=>{const c=COMPS[i],o=unlockedC(i);return`<button class="colc ${o?'got':''}" ${o?`data-cd="${c.id}"`:`data-csrc="${c.id}"`}>${o?portrait(c.id):'<span class="qm">?</span>'}<b>${o?esc(c.n.split(' ').pop()):'???'}</b><small>${esc(SRC[c.id]==='crate'?'Egg':SRC[c.id]==='pond'?'Pond':SRC[c.id]==='start'?'Starter':'Legend')}</small></button>`}).join('')}</div></div>`}}
+   h+=`<div class="ttl">Fish log <span style="font-size:14px;color:#f3e2c0">${fg}/${FISH.length} caught</span></div><div class="card"><div class="pd-log">${FISH.map(f=>{const e=FL[f.id];return`<div class="pd-fc ${e?'got':''}" style="--r:${RAR[f.r].c}">${fishSvg(f,!e)}<b>${e?f.n:'???'}</b>${e?`<small>${fmt(e.n)} caught</small><small>Best ${kgTxt(e.kg)}</small>`:`<small>${RAR[f.r].n}</small>`}</div>`}).join('')}</div></div>`}
   P.innerHTML=h;
   for(let k=0;k<3;k++){reg('pdb'+k,el=>{const r=rods()[k];if(r)el.style.width=pct(clamp(1-(r.end-Date.now())/r.dur,0,1))});
    reg('pdt'+k,el=>{const r=rods()[k];if(!r)return;const l=Math.ceil((r.end-Date.now())/1000);if(l<=0){const q=k+':'+r.end;if(pdRe!==q){pdRe=q;dirty=true}return}setText(el,l>=60?`${Math.floor(l/60)} min ${l%60} s`:`${l} s`)})}
  }else if(tab==='comp'&&cView==='eggs'){
-  h+=`<div class="card">${hw('Eggs',`Eggs are rare. Bosses drop them now and then (Wild 0.4%, Glowing 0.08%, Starlit 0.01%; Scout leaders and the Golden Hoard raise this). The first 10 islands you clear each give a Wild Egg, then every 10th island gives a Glowing Egg and every 50th a Starlit Egg. Eggs also come from the free chest, the Season track and sometimes expeditions. Put an egg in a nest to hatch it: Wild 10 min, Glowing 1 h, Starlit 4 h. A new companion joins you, and one you already have gives shards instead. Bad luck is capped: after a few repeats in a row, the next hatch of that egg is always someone new.`)}<div class="kn-pity">${['wild','glow','star'].map(t=>{const n=pityLeft(t);return`<span><span class="egg">${eggSvg(EGI[t])}</span><b>${EGI[t].n}</b><small>${n?`New companion within ${n} hatch${n>1?'es':''}`:'Everyone found'}</small></span>`}).join('')}</div></div>`;
+  h+=`<div class="card"><div class="kn-pity">${['wild','glow','star'].map(t=>{const n=pityLeft(t);return`<span><span class="egg">${eggSvg(EGI[t])}</span><b>${EGI[t].n}</b><small>${n?`New companion within ${n} hatch${n>1?'es':''}`:'Everyone found'}</small></span>`}).join('')}</div></div>`;
   h+=`<div class="nests">${nests().map((n,k)=>{if(S.best<NESTU[k])return`<div class="nest lock"><span class="qm">🔒</span><small>Stage ${NESTU[k]}</small></div>`;if(!n)return`<div class="nest"><span class="straw"></span><small>Empty nest</small></div>`;const e=EGI[n.t],rd=nestLeft(k)<=0;
    return`<div class="nest ${rd?'ready':''}"><span class="egg">${eggSvg(e)}</span><b>${e.n}</b><small id="nt${k}"></small>${rd?`<button class="btn grn" data-hatch="${k}">Hatch!</button>`:`<button class="buy gem" data-noh data-crack="${k}"><span>Crack now</span><small id="nc${k}"></small></button>`}</div>`}).join('')}</div>`;
   h+=`<div class="ttl">Your eggs</div>`;
   for(const e of EGGS){const n=eggs()[e.id];h+=`<div class="card eggc"><div class="row"><div class="who"><span class="egg big">${eggSvg(e)}</span><div><h3>${e.n} <span class="tag">×${n}</span></h3><p class="sub">Hatches in ${e.min<60?e.min+' min':e.min/60+' h'}</p></div></div><button class="btn" data-egg="${e.id}" ${n&&freeNest()>=0?'':'disabled'}>Put in nest</button></div>
    <div class="eodds">${eggOdds(e.id).map(o=>`<span style="--r:${RAR[o.k].c}"><i class="rdot"></i>${RAR[o.k].n} ${Math.round(o.p*100)}%: ${o.ids.map(c=>unlockedC(CI[c.id])?esc(c.n.split(' ').pop()):'???').join(', ')}</span>`).join('')}</div></div>`}
+  h+=`<div class="sz-foot">${hw('Eggs',`Eggs are rare. Bosses drop them now and then (Wild 0.4%, Glowing 0.08%, Starlit 0.01%; Scout leaders and the Golden Hoard raise this). The first 10 islands you clear each give a Wild Egg, then every 10th island gives a Glowing Egg and every 50th a Starlit Egg. Eggs also come from the free chest, the Season track and sometimes expeditions. Put an egg in a nest to hatch it: Wild 10 min, Glowing 1 h, Starlit 4 h. A new companion joins you, and one you already have gives shards instead. Bad luck is capped: after a few repeats in a row, the next hatch of that egg is always someone new.`)}</div>`;
   P.innerHTML=h;
   nests().forEach((n,k)=>{if(!n)return;reg('nt'+k,el=>{const m=nestLeft(k);if(m<=0){setText(el,'Ready to hatch!');if(!n._d){n._d=1;dirty=true}return}const hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60,ss=Math.floor(m/1e3)%60;setText(el,hh?`${hh} h ${mm} min`:`${mm}:${String(ss).padStart(2,'0')}`)});reg('nc'+k,el=>setText(el,String(crackCost(k))))});
  }else if(tab==='comp'){tpInit();
@@ -3355,10 +3376,10 @@ function renderPanel0(){
  }
  if(tab==='tree'){
   const tr=TREES.find(t=>t.id===treeTab),L=S.tree.l[S.tree.a];
-  h+=`<div class="card" style="padding:8px 10px"><div class="row"><div><h3 id="spH"></h3><p style="font-size:13px;margin:0">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p>${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Tier 1 skills cost 1 point per level. In higher tiers, the cost doubles every 5 levels. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<p class="bld">Build: <b id="bldN"></b></p><div class="bbar" id="bbar"></div></div><div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div>`;
+  h+=`<div class="card tpts"><div class="row"><div><h3 id="spH"></h3><p class="sub" id="bldN"></p></div><div class="row" style="flex:none;gap:8px">${hw('Skill points',`1 point per ${PTS_EVERY} stages of your best (${S.best}). Kept on Rekindle, and resetting is free.<br><br>Tier 1 skills cost 1 point per level. In higher tiers, the cost doubles every 5 levels. Damage and Gold skills multiply: every level multiplies the bonus again, so it grows faster the higher you go.`)}<div class="seg" title="Loadout" style="flex:none">${[0,1,2].map(i=>`<button data-load="${i}" class="${S.tree.a===i?'on':''}">${'ABC'[i]}</button>`).join('')}</div></div></div><div class="bbar" id="bbar"></div><p class="tnext">Next point at stage ${(Math.floor(S.best/PTS_EVERY)+1)*PTS_EVERY}</p></div>`;
   if(S.spNew)h+=`<div class="card spnew"><div class="who"><span class="ski">${SKI.rain}</span><div><h3>New: Spell Paths</h3><p>Each path now powers one spell: Flame with Ember Rain, Kindred with Wick Storm, Lantern with Sunburst and Oil, Fortune with Golden Hour, and the new <b>Hunter</b> path with Stillness and skipping. Nodes with a ${NIC.flame} only work while their spell is active. Every point was refunded, so build your path.</p></div></div><button class="btn" data-spnew>Got it</button></div>`;
   h+=`<div class="tbr">${TREES.map(t=>`<button data-tt="${t.id}" class="${treeTab===t.id?'on':''}" style="--tc:${t.col}">${NIC[t.ic]}${t.sp?`<i class="tsk">${SKI[t.sp]}</i>`:''}${t.n}<small id="tsp-${t.id}"></small></button>`).join('')}</div>`;
-  h+=`<div class="card resc" style="--tc:${tr.col}"><h3>${tr.n} Resonance <span class="sub">bonuses for points spent in this tree</span></h3><div class="resg">${RES[tr.id].map((r,i)=>`<div class="rs" id="rs-${i}"><b>${RES_T[i]}</b><div><span>${r.n}</span><small>${r.d}</small></div></div>`).join('')}</div></div>`;
+  h+=`<div class="card resc" style="--tc:${tr.col}"><h3>${tr.n} Resonance</h3><div class="resg">${RES[tr.id].map((r,i)=>`<div class="rs" id="rs-${i}"><b>${RES_T[i]}</b><div><span>${r.n}</span><small>${r.d}</small></div></div>`).join('')}</div></div>`;
   const rows=5,HH=RH*rows+6;
   const nc=tr.cols||3,NX=c=>(2*c+1)/(2*nc);
   let ln='';for(const n of tr.nodes)if(n.req){const q=NODE[n.req];ln+=`<line id="tln-${n.id}" x1="${600*NX(q.c)}" y1="${(q.t-1)*RH+53}" x2="${600*NX(n.c)}" y2="${(n.t-1)*RH+53}"/>`}
@@ -3370,7 +3391,7 @@ function renderPanel0(){
   const tt=topTier(tr.id);for(const n of tr.nodes){const hid=n.t>tt+1;h+=`<button class="tn${n.t===5?' cap':''}${hid?' myst':''}${TREEC[n.id]&&!hid?' hasc':''}" data-sel="${n.id}" id="tn-${n.id}" style="left:${NX(n.c)*100}%;top:${(n.t-1)*RH+(n.t===5?20:24)}px"><span class="tc" ${n.sp?`style="--sc:${SPC[n.sp]}"`:''}>${hid?'<i class="qm">?</i>':nIco(n.ic)}${n.sp&&!hid&&!n.ic.startsWith('sk:')?`<i class="tbd">${SKI[n.sp]}</i>`:''}${n.act&&!hid?`<i class="tact" title="Works while the spell is active">${NIC.flame}</i>`:''}</span><b class="tl" id="tnl-${n.id}"></b><span class="tnm">${hid?'???':n.n}</span></button>`}
   h+=`</div></div>`;
   const sn=NODE[treeSel[tr.id]]||tr.nodes[0],shid=sn.t>tt+1;
-  h+=`<div class="card tdet" style="--tc:${tr.col}"><div class="who"><span class="tc">${shid?'<i class="qm">?</i>':nIco(sn.ic)}</span><div style="flex:1;min-width:0"><h3>${shid?'Hidden skill':sn.n} <span class="sub" id="tdL"></span></h3><p id="tdNow"></p><p class="nx" id="tdNext"></p>${(sn.sp||sn.act)&&!shid?`<p class="tact2">${sn.act?NIC.flame:SKI[sn.sp]}${sn.act?`Works while ${actTxt(sn)}`:`Upgrades ${SKD(sn.sp).n}`}</p>`:''}${TREEC[sn.id]&&!shid?`<p class="tfc">${IC.paw} ${S.own[TREEC[sn.id]]?`Found ${COMPS[CI[TREEC[sn.id]]].n}`:'Learning this finds a new companion'}</p>`:''}</div><button class="buy sp" data-tn="${sn.id}" id="tdBuy"><span>Learn</span><small id="tdCost"></small></button></div></div>`;
+  if(tdOpen)h+=`<div class="card tdet" style="--tc:${tr.col}"><div class="who"><span class="tc">${shid?'<i class="qm">?</i>':nIco(sn.ic)}</span><div style="flex:1;min-width:0"><h3>${shid?'Hidden skill':sn.n} <span class="sub" id="tdL"></span></h3><p id="tdNow"></p><p class="nx" id="tdNext"></p>${(sn.sp||sn.act)&&!shid?`<p class="tact2">${sn.act?NIC.flame:SKI[sn.sp]}${sn.act?`Works while ${actTxt(sn)}`:`Upgrades ${SKD(sn.sp).n}`}</p>`:''}${TREEC[sn.id]&&!shid?`<p class="tfc">${IC.paw} ${S.own[TREEC[sn.id]]?`Found ${COMPS[CI[TREEC[sn.id]]].n}`:'Learning this finds a new companion'}</p>`:''}</div><button class="buy sp" data-tn="${sn.id}" id="tdBuy"><span>Learn</span><small id="tdCost"></small></button></div><button class="tdx" data-tdx aria-label="Close">×</button></div>`;
   P.innerHTML=h;
   reg('spH',el=>setText(el,`${ptsFree()} of ${ptsTotal()} points free`));
   reg('bldN',el=>setText(el,buildName()+(buildStyle()?' · '+buildStyle():'')));
@@ -3408,11 +3429,11 @@ function renderPanel0(){
     <div class="doll">${SL.map(k=>{const p=E[k]!=null&&pieceBy(E[k]);return`<button class="dsl ${gSlot===k?'on':''}" data-ges="${k}">${p?pIco(p):`<div class="gt no" style="--r:#a8946f">${GI2[k]}</div>`}${S.inv.some(q=>q.s===k&&q.nw)?'<i class="nw"></i>':''}${S.inv.some(q=>q.s===k&&pUp(q))?UPA:''}<b>${SLN[k]}</b><small>${p?RAR[p.r].n:SLD[k]}</small></button>`}).join('')}</div>
     ${hw('Equipping',`Gear only drops from bosses: each boss has a 25% chance. Rarity odds never change (Common 55%, Uncommon 27%, Rare 12%, Epic 4.5%, Heroic 1.3%, Mythic 0.2%), but the item level is the stage you beat the boss on ÷ 10, so later bosses drop stronger gear. Tap a slot to see every piece you own for it, then tap Equip. Tap a piece for its full stats, Lock and Sell. There is no upgrading: to get stronger gear, beat bosses on later stages. Loadouts A, B and C let you keep a pushing set and a farming set.`)}<div class="row bagbar" style="margin:8px 0 0"><span class="sub">Bag ${S.inv.length}/${INV}</span><button class="btn danger" id="gSellAll">Sell unequipped…</button></div></div>`;
    {const L=S.inv.filter(q=>q.s===gSlot).sort((a,b)=>(E[gSlot]===b.u)-(E[gSlot]===a.u)||b.r-a.r||mainVal(b)-mainVal(a)),ns=slotSellable(gSlot);
-    h+=`<div class="card slist"><h3>${SLN[gSlot]} <span class="sub">${L.length} owned</span></h3>${L.map(q=>{const eq=E[gSlot]===q.u;return`<div class="prow ${eq?'eq':''} ${gPick===q.u?'sel':''}" style="--r:${RAR[q.r].c}"><button class="prm" data-gpe="${q.u}">${pIco(q)}${q.nw?'<i class="nw"></i>':''}<span class="pi"><b>${q.lk?'🔒 ':''}${pName(q)}</b><span class="rn">${RAR[q.r].n} · item level ${q.il}</span><span class="ms">${stTxt(q.m,mainVal(q))}</span></span></button>${eq?'<span class="eqmini">✓ Equipped</span>':`<button class="btn grn" data-geq2="${q.u}">Equip</button>`}</div>${gPick===q.u?pDetail(q):''}`}).join('')||`<p class="sub">No ${SLN[gSlot]} yet. Bosses have a 25% chance to drop gear. Its item level comes from the stage you beat it on.</p>`}
+    h+=`<div class="card slist"><h3>${SLN[gSlot]} <span class="sub">${L.length} owned</span></h3>${L.map(q=>{const eq=E[gSlot]===q.u;return`<div class="prow ${eq?'eq':''} ${gPick===q.u?'sel':''}" style="--r:${RAR[q.r].c}"><button class="prm" data-gpe="${q.u}">${pIco(q)}${q.nw?'<i class="nw"></i>':''}<span class="pi"><b>${q.lk?'🔒 ':''}${pName(q)}</b><span class="rn">${RAR[q.r].n} · item level ${q.il}</span><span class="ms">${stTxt(q.m,mainVal(q))}</span></span></button>${eq?'<span class="eqmini">✓ Equipped</span>':`<button class="btn grn" data-geq2="${q.u}">Equip</button>`}</div>${gPick===q.u?pDetail(q):''}`}).join('')||`<p class="sub">None yet. Bosses drop gear.</p>`}
      ${ns.length?`<div class="sellrow"><span>Sell all unlocked, unequipped ${SLN[gSlot]} pieces</span><button class="btn danger" data-gsls="${gSlot}">Sell ${ns.length}</button></div>`:''}</div>`}
-   h+=`<div class="card"><h3>Gear stats</h3><div class="gstat" id="gStat"></div></div>`;
+   if(SL.some(k=>E[k]!=null))h+=`<div class="card"><h3>Gear stats</h3><div class="gstat" id="gStat"></div></div>`;
    const done=SETS.filter(x=>setDone(x.id)).length+UNIQ.filter(u=>S.eqc['u_'+u.id]).length;
-   h+=`<div class="card"><div class="row"><div><h3>Set bonuses</h3><p class="sub">${done} active. Completed sets stay active even if you unequip or sell the pieces.</p></div><button class="btn ghost" data-gv="sets">See sets</button></div></div>`;
+   h+=`<div class="card"><div class="row"><div><h3>Set bonuses</h3><p class="sub">${done} active</p></div><button class="btn ghost" data-gv="sets">See sets</button></div></div>`;
   }else if(gView==='bag'){
    const list=S.inv.filter(p=>gF==='all'||p.s===gF).sort((a,b)=>b.r-a.r||mainVal(b)-mainVal(a));
    h+=`<div class="gchips">${['all',...SL].map(k=>`<button data-gf="${k}" class="${gF===k?'on':''}">${k==='all'?'All':SLN[k]}</button>`).join('')}</div><div class="row bagbar"><span class="sub">Bag ${S.inv.length}/${INV}</span><button class="btn danger" id="gSellAll">Sell unequipped…</button></div>`;
@@ -3421,11 +3442,11 @@ function renderPanel0(){
    h+=`<div class="ggrid">${list.map(q=>`<button class="gtile ${gPick===q.u?'sel':''} ${isEq(q.u)?'eq':''}" data-gp="${q.u}">${pIco(q)}${q.nw?'<i class="nw"></i>':''}${q.lk?'<i class="lk">🔒</i>':''}</button>`).join('')||'<p class="sub">Nothing here yet. Bosses have a 25% chance to drop gear. Its item level comes from the stage you beat it on.</p>'}</div>`;
    h+=`<div class="card"><h3>Combine</h3>${hw('Combining',`5 unlocked, unequipped pieces of one rarity make 1 random piece of the next rarity. 5 Mythic make an Eternal unique.`)}<div class="gbtns3">${RAR.slice(0,6).map((r,k)=>{const n=S.inv.filter(p=>p.r===k&&!p.lk&&!isEq(p.u)).length;return`<button class="btn ghost" data-gcb="${k}" ${n<5?'disabled':''} style="--r:${r.c}"><i class="rd"></i>${r.n} ${n}/5</button>`}).join('')}</div></div>`;
   }else if(gView==='sets'){
-   h+=`<div class="card"><h3>Crafting Power ${cpLv()}</h3><p class="sub">${S.best>=300?`Every 3,000 Forge Shards spent on crafting adds a level. Each level makes set bonuses 5% stronger. Spent: ${fmt(S.fsSpent||0)}.`:'Unlocks at stage 300. It makes set bonuses stronger as you craft.'}</p></div>`;
+   h+=`<div class="card"><h3>Crafting Power ${cpLv()}</h3><p class="sub">${S.best>=300?`Set bonuses +${cpLv()*5}% · next level every 3,000 Forge Shards crafted`:'Unlocks at stage 300'}</p></div>`;
    for(const st of SETS){const c=S.eqc[st.id]||{},dn=setDone(st.id);
     h+=`<div class="card gset ${dn?'on':''}" style="--r:${RAR[st.r].c}"><div class="row"><div><span class="rn">${RAR[st.r].n}</span><h3>${st.n} set ${dn?'<span class="atg" style="background:#2f9e5a">Active</span>':''}</h3><p class="sub">${st.b.map(([k,v])=>stTxt(k,v*(1+.05*cpLv()))).join(', ')}</p></div><span class="tag">${setCnt(st.id)}/5</span></div>
      <div class="spcs">${SL.map(k=>`<span class="sp ${c[k]?'got':''}" title="${SLN[k]}"><div class="gt ${c[k]?'':'no'}" style="--r:${RAR[st.r].c}">${GI2[k]}</div></span>`).join('')}</div></div>`}
-   h+=`<div class="ttl">Eternal uniques</div><p style="font-size:13px;color:#f3e2c0;margin:-4px 4px 8px">These can't be found right now. Ones you already own keep working.</p>`;
+   h+=`<div class="ttl">Eternal uniques</div>`;
    for(const U of UNIQ){const got=!!S.eqc['u_'+U.id];h+=`<div class="card gset ${got?'on':''}" style="--r:${RAR[6].c}"><div class="row"><div class="who"><div class="gt et ${got?'':'no'}" style="--r:${RAR[6].c};width:48px">${GI2[U.s]}</div><div><h3>${got?U.n:'???'}</h3><p class="sub">${SLN[U.s]} · signature ${stTxt(U.sig[0],U.sig[1])} · found bonus ${U.b.map(([k,v])=>stTxt(k,v)).join(', ')}</p></div></div></div></div>`}
   }else if(gView==='craft'){
    h+=`<div class="card"><h3>Forge</h3>${hw('Crafting',`Crafting an unfinished set gives a random piece you are missing, and the price rises with each piece you have. Once a set is complete, pick any piece at the base price. Forge Shards come from selling gear, the free chest, island clears and finishing all daily or weekly quests.`)}</div>`;
@@ -3481,7 +3502,7 @@ function renderPanel0(){
    if(!S.mail.length)h+=`<p>No mail right now. A gift arrives every day, and shrine level ups send rewards here.</p>`;
    for(const m of S.mail.slice().reverse())h+=`<div class="qrow"><b>${esc(m.t)}</b><button class="buy gem" data-noh data-mc="${m.id}"><span>Claim</span><small>${fmt(m.g)}</small></button><span class="qr">${esc(m.txt)}</span><span class="qr">${m.g?`${GEMI} ${fmt(m.g)}`:''}${m.w?` · ${FSI} ${fmt(wx(m.w))}`:''}</span></div>`;
    h+=`</div>`;}
-  h+=`<details class="card"><summary><b>All ways to earn Starglass</b></summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest on the battle screen every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Wick Ledger: Deeds for stages, bosses, taps and more</li><li>A bonus for each island cleared (every 10 stages)</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
+  h+=`<details class="card fold"><summary>All ways to earn Starglass</summary><ul class="srcs"><li>Daily login calendar (up to 400 on day 7)</li><li>Free chest in the Shop every ${CHEST_H} hours</li><li>Daily quests, weekly quests and their finish bonuses</li><li>Wick Ledger: Deeds for stages, bosses, taps and more</li><li>A bonus for each island cleared (every 10 stages)</li><li>Golden moths sometimes leave Starglass</li><li>First time you find a gear item (Rare and up pay more)</li><li>Rekindling: 2 per base Ember earned (up to 500)</li><li>Mail: daily gift and shrine level rewards</li></ul></details>`;
   P.innerHTML=h;
   if(qView==='q')for(const q of qL()){reg('qp-'+q.id,el=>el.style.width=pct(qProg(q)/q.g));reg('qn-'+q.id,el=>setText(el,`${fmt(qProg(q))} / ${fmt(q.g)}`))}
   if(qView==='q')reg('qT',el=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,hh=Math.floor(m/36e5),mm=Math.floor(m/6e4)%60;setText(el,`New in ${hh} h ${mm} min`)});
@@ -3493,18 +3514,18 @@ function renderPanel0(){
   h+=`<div class="seg gseg">${[['h','Heirlooms'],['a','Attune'],['b','Barrow']].map(([k,n])=>`<button data-rv="${k}" class="${rView===k?'on':''}">${n}${k==='b'&&Object.keys(S.hb).length?` (${Object.keys(S.hb).length})`:''}${k==='a'&&!all?' 🔒':''}</button>`).join('')}</div>`;
   if(rView==='h'){
    const cp=curPool();
-   h+=`<div class="card hsum"><div class="row"><div><h3>Heirlooms <span class="sub">${Object.keys(S.h).length} owned · ${hFound()}/${HEIR.length} found</span></h3>${hw('Heirlooms',`Every heirloom level adds all damage, plus the heirloom's own effect. They are kept forever. Stronger heirlooms cost more per level. Heirlooms can carry you a little past your best stage (the heirloom reach); levels that would take you further cost far more.`)}<p class="sub" style="margin-top:4px">Heirloom reach: stage ${fmt(hTgt())}</p></div><div class="hdm"><b id="hdmV"></b><small>damage</small></div></div></div>`;
+   h+=`<div class="card hsum"><div class="row"><div><h3>Heirlooms <span class="sub">${hFound()}/${HEIR.length}</span></h3>${hw('Heirlooms',`Every heirloom level adds all damage, plus the heirloom's own effect. They are kept forever. Stronger heirlooms cost more per level. Heirlooms can carry you a little past your best stage (the heirloom reach); levels that would take you further cost far more.`)}<p class="sub" style="margin-top:4px">Heirloom reach: stage ${fmt(hTgt())}</p></div><div class="hdm"><b id="hdmV"></b><small>damage</small></div></div></div>`;
    if(cp>=0){const left=HEIR.filter(x=>x.p===cp&&!S.h[x.id]&&!S.hb[x.id]);
-    h+=`<div class="card hdisc" style="--pc:${PCOL[cp]}"><div class="row"><div><h3>Discover · ${POOLS[cp]} pool <span class="sub">${cp+1}/${POOLS.length}</span></h3><p>${left.length} left in this pool.</p>${hw('Discover',`Finds one random heirloom from this pool. Finish it to open the next pool.`)}<div class="hcan">${left.map(x=>hIco(x,'sm')).join('')}</div></div><button class="buy emb" id="hDisc"><span>Discover</span><small id="hDiscC"></small></button></div></div>`}
+    h+=`<div class="card hdisc" style="--pc:${PCOL[cp]}"><div class="row"><div><h3>${POOLS[cp]} pool <span class="sub">${left.length} left</span></h3>${hw('Discover',`Finds one random heirloom from this pool. Finish it to open the next pool.`)}<div class="hcan">${left.map(x=>hIco(x,'sm')).join('')}</div></div><button class="buy emb" id="hDisc"><span>Discover</span><small id="hDiscC"></small></button></div></div>`}
    else h+=`<div class="card"><h3>Every heirloom found</h3><p>Attune them to double their effects.</p></div>`;
-   h+=`<div class="row hbar"><div class="seg" role="group" aria-label="Spend amount">${[['1','+1'],['p1','1%'],['p5','5%'],['p25','25%'],['max','Max']].map(([k,n])=>`<button data-hm="${k}" class="${(S.set.hb||'1')===k?'on':''}">${n}</button>`).join('')}</div><button class="btn ghost" id="hFavAll" title="Level all starred heirlooms">★ Level starred</button></div>`;
+   h+=`<div class="row hbar"><div class="seg" role="group" aria-label="Spend amount">${[['1','+1'],['p1','1%'],['p5','5%'],['p25','25%'],['max','Max']].map(([k,n])=>`<button data-hm="${k}" class="${(S.set.hb||'1')===k?'on':''}">${n}</button>`).join('')}</div><button class="btn ghost" id="hFavAll" title="Level all starred heirlooms">★ Starred</button></div>`;
    const own=HEIR.filter(x=>S.h[x.id]);
    if(!own.length)h+=`<div class="card"><p>No heirlooms yet. Rekindle at stage 25 or later to earn Embers, then Discover your first one.</p></div>`;
    for(const x of own){h+=`<div class="card hcard ${S.att[x.id]?'att':''}"><div class="row"><button class="hib" data-hd="${x.id}" aria-label="${x.n} details">${hIco(x)}</button><div class="hmid"><h3>${x.n} <span class="lvt" id="hl-${x.id}"></span>${S.att[x.id]?' <span class="atg">Attuned</span>':''}</h3><p id="he-${x.id}"></p><p class="nx" id="hn-${x.id}"></p></div><div class="hright"><button class="fav ${S.hfav[x.id]?'on':''}" data-hf="${x.id}" aria-label="Star">★</button><button class="buy emb" data-hu="${x.id}" id="hb-${x.id}"><span id="hbl-${x.id}">Level</span><small id="hc-${x.id}"></small></button></div></div></div>`}
    h+=`<div class="ttl">Collection</div><div class="card"><div class="hcol">${POOLS.map((pn,p)=>`<div class="hpl" style="--pc:${PCOL[p]}"><b>${pn}</b><div>${HEIR.filter(x=>x.p===p).map(x=>S.h[x.id]?`<button class="hib" data-hd="${x.id}">${hIco(x,'sm')}</button>`:S.hb[x.id]?`<span title="Buried">${hIco(x,'sm bur')}</span>`:`<span class="hic sm unk">?</span>`).join('')}</div></div>`).join('')}</div></div>`;
   }
   if(rView==='a'){
-   if(!all)h+=`<div class="card"><h3>Attunements</h3><p>Find all ${HEIR.length} heirlooms to unlock Attunements (${hFound()}/${HEIR.length} so far). Each Attunement doubles one heirloom's own effect. The Ashen Ledger is always first.</p></div>`;
+   if(!all)h+=`<div class="card"><h3>Attunements</h3><p class="sub">Find all ${HEIR.length} heirlooms to unlock (${hFound()}/${HEIR.length})</p></div>`;
    else{const el=HEIR.filter(x=>attOK(x)&&!S.att[x.id]);
     h+=`<div class="card"><div class="row"><div><h3>Attune</h3><p>${el.length} left.</p>${hw('Attune',`Doubles the effect of one heirloom without a level cap, at random. The Ashen Ledger is always first.`)}</div>${el.length?`<button class="buy emb" id="hAtt"><span>Attune</span><small id="hAttC"></small></button>`:''}</div></div>`}
    const at=HEIR.filter(x=>S.att[x.id]);
@@ -3517,15 +3538,15 @@ function renderPanel0(){
   }
   P.innerHTML=h;
   reg('advE',el=>setText(el,'+'+fmt(runEmb())+' Embers'));
-  reg('advT',el=>{const e=runEmb();if(!e.gt(0)){setText(el,S.maxStage<25?`Reach stage 25 in this run to Rekindle. Best this run: ${S.maxStage}.`:`Get past stage ${S.rs} (where this run started) to Rekindle again.`);return}setText(el,`Best this run: stage ${S.maxStage}.${hL('ledger')?` Includes +${pc(hv('ledger'))} from The Ashen Ledger.`:''} You have ${fmt(S.emb)} Embers.`)});
-  reg('advR',el=>{const a=advice();setText(el,a.msg);$('#advc').classList.toggle('go',a.ok)});
+  reg('advT',el=>{const e=runEmb();if(!e.gt(0)){setText(el,S.maxStage<25?`Reach stage 25 in this run to Rekindle. Best this run: ${S.maxStage}.`:`Get past stage ${S.rs} (where this run started) to Rekindle again.`);return}setText(el,`From stage ${S.maxStage} · you have ${fmt(S.emb)}`)});
+  reg('advR',el=>{const a=advice();setText(el,a.ok?a.msg:'');$('#advc').classList.toggle('go',a.ok)});
   reg('rekBtn',el=>{el.disabled=!runEmb().gt(0)});
   if(rView==='h'){
    reg('hdmV',el=>setText(el,'×'+fmt(hDmg())));
    if($('#hDisc'))reg('hDisc',el=>{const c=discCost();setText($('#hDiscC'),fmt(c)+' Embers');el.disabled=S.emb.lt(c);el.classList.toggle('can',S.emb.gte(c))});
    for(const x of HEIR){if(!S.h[x.id])continue;
     reg('hl-'+x.id,el=>setText(el,'Lv '+hL(x.id)+(x.max?'/'+x.max:'')));
-    reg('he-'+x.id,el=>setText(el,`${x.d(hv(x.id))} · all damage ${xm(Decimal.pow(1+hW(x),hL(x.id)))}`));
+    reg('he-'+x.id,el=>setText(el,x.d(hv(x.id))));
     reg('hb-'+x.id,el=>{const q=hBuy(x,true),mx=x.max&&hL(x.id)>=x.max;setText($('#hc-'+x.id),mx?'Maxed':q.n?fmt(q.c):fmt(hCost(x,hL(x.id))));setText($('#hbl-'+x.id),mx?'Max':q.n>1?`+${q.n} Lv`:'Level');const can=!mx&&q.n>0;el.disabled=!can;el.classList.toggle('can',can);
      const nx=$('#hn-'+x.id);if(nx)setText(nx,mx?'':`Next: ${x.d(hvL(x,hL(x.id)+Math.max(1,q.n),S.att[x.id]))}`)})}
   }
@@ -3536,7 +3557,7 @@ function renderPanel0(){
   const keep={};P.querySelectorAll('input[id],textarea[id]').forEach(e=>keep[e.id]=[e.value,document.activeElement===e,e.selectionStart]);
   const me=ORD.me,o=me&&me.order,d=ORD.d;
   const pick=()=>`<div class="ofld">Emblem<div class="opick">${OEM.map(k=>`<button data-oem="${k}" class="${d.em===k?'on':''}" aria-label="${k}">${NIC[k]}</button>`).join('')}</div></div><div class="ofld">Colour<div class="opick">${OCOL.map(c=>`<button data-ocol="${c}" class="${d.col===c?'on':''}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div></div><div class="ofld">Who can join<div class="seg" style="margin-top:4px">${[['open','Anyone'],['request','By request'],['closed','Closed']].map(([k,n])=>`<button data-ojt="${k}" class="${d.jt===k?'on':''}">${n}</button>`).join('')}</div></div>`;
-  if(!CLD.u)h+=`<div class="card"><h3>Orders</h3><p>An Order is a team of up to 30 Wardens. Join one to chat and, soon, to fight together. Orders need an account.</p><button class="btn grn" id="acB">Sign in</button></div>`;
+  if(!CLD.u)h+=`<div class="card"><h3>Orders</h3><p class="sub">Teams of up to 30 Wardens. Sign in to join one.</p><button class="btn grn" id="acB">Sign in</button></div>`;
   else if(ORD.err)h+=`<div class="card"><p>${esc(ORD.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;
   else if(me===undefined)h+=`<div class="card"><p class="sub">Loading…</p></div>`;
   else if(!me){
@@ -3620,30 +3641,31 @@ function renderPanel0(){
  }
  if(tab==='lb'){
   h+=`<div class="seg gseg"><button data-lbk="all" class="${LB.k==='all'?'on':''}">All time</button><button data-lbk="week" class="${LB.k==='week'?'on':''}">This week</button><button data-lbk="season" class="${LB.k==='season'?'on':''}">Season</button></div>`;
-  h+=hw('Leaderboard',`All time ranks Wardens by their best stage ever. This week ranks the highest stage reached since Monday (UTC), so a fresh Rekindle run can still climb. Season ranks Wardens by Season XP this season. Ranks update about every 30 seconds while you play signed in.`);
   const L=LB[LB.k];
-  if(!CLD.u)h+=`<div class="card"><h3>Join the leaderboard</h3><p>Sign in or create an account to get a rank and compete with other Wardens.</p><button class="btn grn" id="acB">Sign in</button></div>`;
+  if(!CLD.u)h+=`<div class="card"><h3>Join the leaderboard</h3><p class="sub">Sign in to get a rank.</p><button class="btn grn" id="acB">Sign in</button></div>`;
   if(LB.err)h+=`<div class="card"><p>${esc(LB.err)}</p><button class="btn ghost" id="lbR">Try again</button></div>`;
   else if(!L)h+=`<div class="card"><p class="sub">Loading ranks…</p></div>`;
   else{const me=L.find(r=>r.me);
    if(CLD.u)h+=`<div class="card lbme"><div><p class="sub" style="margin:0">Your rank</p><div class="lbbig">${me?'#'+me.rank:'–'}</div></div><div style="margin-left:auto;text-align:right"><p class="sub" style="margin:0">${LB.k==='week'?'Best this week':LB.k==='season'?'Season XP':'Best stage'}</p><div class="lbbig">${me?fmt(me.stage):'–'}</div></div></div>`;
    if(!L.length)h+=`<div class="card"><p>No Wardens ranked yet. Be the first!</p></div>`;
    else h+=`<div class="card"><ol class="lbl">${L.filter(r=>r.rank<=100).map(r=>`<li class="${r.me?'lbm':''}"><span class="rk">${r.rank<=3?`<i style="background:${['#ffcf4a','#c9d3dc','#d9915a'][r.rank-1]}">${r.rank}</i>`:r.rank}</span><span class="lbn">${r.lv?`<i class="lglv f${lgFi(r.lv)}">${r.lv}</i>`:''}${r.tag?`<i class="otag">[${esc(r.tag)}]</i>`:''}${esc(r.name)}${TI[r.title]?`<small class="lbt">${TI[r.title].n}</small>`:''}</span><span class="sg">${LB.k==='season'?fmt(r.stage)+' XP':'Stage '+r.stage}</span></li>`).join('')}${me&&me.rank>100?`<li class="lbm"><span class="rk">${me.rank}</span><span class="lbn">${me.lv?`<i class="lglv f${lgFi(me.lv)}">${me.lv}</i>`:''}${esc(me.name)}${TI[me.title]?`<small class="lbt">${TI[me.title].n}</small>`:''}</span><span class="sg">${LB.k==='season'?fmt(me.stage)+' XP':'Stage '+me.stage}</span></li>`:''}</ol></div>`}
+  h+=`<div class="sz-foot">${hw('Leaderboard',`All time ranks Wardens by their best stage ever. This week ranks the highest stage reached since Monday (UTC), so a fresh Rekindle run can still climb. Season ranks Wardens by Season XP this season. Ranks update about every 30 seconds while you play signed in.`)}</div>`;
   P.innerHTML=h;
  }
  if(tab==='more'){
   h+=`<div class="ttl" style="margin-top:0">Account</div><div class="card"><div class="row"><div><b id="acN"></b><p class="sub" id="acS"></p></div><button class="btn ghost" id="acB"></button></div></div>`;
   h+=appCard();
-  h+=`<div class="ttl">Feedback</div><div class="card"><p>Found a bug, or have an idea to make the game better? Tell us. Every message is read.</p><div class="fbb">${FBK.map(([k,n])=>`<button class="btn ghost" data-fb="${k}">${n}</button>`).join('')}</div></div>`;
-  h+=`<div class="ttl">Power breakdown</div><div class="card"><table id="pb"></table></div>`;
+  h+=`<div class="ttl">Feedback</div><div class="card"><div class="fbb">${FBK.map(([k,n])=>`<button class="btn ghost" data-fb="${k}">${n.replace('Report a bug','Bug').replace('Feature idea','Idea').replace('Improvement','Improve')}</button>`).join('')}</div></div>`;
+  h+=`<details class="card fold"><summary>Power breakdown</summary><table id="pb"></table></details>`;
   h+=`<div class="ttl">Settings</div><div class="card">
-   ${[['snd','Sound'],['vib','Vibration on crits and bosses (phones that support it)'],['autoBoss','Retry a failed boss automatically'],['autoW','Auto-upgrade Warden (Apprentice)'],['autoC','Auto-upgrade companions (Quartermaster)'],['autoS','Auto-upgrade spells (Spellwright)'],['autoF','Auto-Flare (Steady Flame)'],['autoL','Auto-pick up loot (Magpie)'],['autoE','Auto-hatch eggs (Hatchkeeper)'],['autoSk','Auto-cast skills (Clockwork Wick)']].map(([k,n])=>{const nd=NODE[AUTOREQ[k]];if(nd&&!R(nd.id)){const tr=TREES.find(t=>t.id===nd.tree);return`<div class="tg lk"><span>${n}<small>${IC.lock} Learn ${nd.n} in the ${tr.n} skill tree</small></span><button class="btn ghost" data-golk="${nd.tree}">Unlock</button></div>`}return`<div class="tg"><span>${n}</span><button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}" aria-label="${n}"></button></div>`}).join('')}</div>`;
+   ${[['snd','Sound'],['vib','Vibration'],['autoBoss','Retry a failed boss automatically'],['autoW','Auto-upgrade Warden (Apprentice)'],['autoC','Auto-upgrade companions (Quartermaster)'],['autoS','Auto-upgrade spells (Spellwright)'],['autoF','Auto-Flare (Steady Flame)'],['autoL','Auto-pick up loot (Magpie)'],['autoE','Auto-hatch eggs (Hatchkeeper)'],['autoSk','Auto-cast skills (Clockwork Wick)']].map(([k,n])=>{const nd=NODE[AUTOREQ[k]];if(nd&&!R(nd.id)){const tr=TREES.find(t=>t.id===nd.tree);return`<div class="tg lk"><span>${n}<small>${IC.lock} Learn ${nd.n} in the ${tr.n} skill tree</small></span><button class="btn ghost" data-golk="${nd.tree}">Unlock</button></div>`}return`<div class="tg"><span>${n}</span><button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}" aria-label="${n}"></button></div>`}).join('')}</div>`;
   h+=`<div class="ttl">Stats</div><div class="card"><table id="stt"></table></div>`;
-  h+=`<div class="ttl">Save</div><div class="card"><p>The game saves in this browser every 10 seconds. Copy a save code to move it to another browser.</p>
+  h+=`<details class="card fold help"><summary>How to play</summary><ul><li>Tap the battle to attack.</li><li>Tap the sparkles on enemies for a ${xm(glintMul())} crit. They also charge Flare fastest.</li><li>Flare burns through several enemies at once.</li><li>After enough kills a boss with a timer appears. Later stages need more kills.</li><li>Catch the golden moth for a bonus.</li><li>Hold a level-up button to keep buying.</li><li>Keys: Space taps, F fires Flare, 1 to 3 cast skills.</li></ul></details>`;
+  h+=`<div class="ttl">Save</div><div class="card">
    <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start"><button class="btn ghost" id="exp">Show save code</button><button class="btn ghost" id="imp">Load a save code</button><button class="btn ghost" id="wipe" style="background:linear-gradient(#f07a62,#e0503f);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #8e2318">Start over</button></div><div id="sbox"></div></div>`;
   P.innerHTML=h;
   reg('acN',el=>setText(el,CLD.u?(CLD.name||'Signed in'):'Playing offline'));reg('acS',el=>setText(el,CLD.u?(CLD.u.email||'')+' · saved online':'Progress stays on this device'));reg('acB',el=>setText(el,CLD.u?'Sign out':'Sign in'));
-  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN().mul(.05))],['Flame tree tap bonus','×'+RX('fRoot').toFixed(2)],['Heirloom damage','×'+fmt(hDmg())],['Nightfall (Order power, Dusk Ward)','×'+fmt(nfMul())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Team: Leader, pairs, synergies','×'+kinFx().comp.toFixed(2)],['Boss multiplier',xm(bossMul())],['Gold multiplier',xm(goldMul())],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit',xm(glintMul())],['Boss timer',bossTime()+' s']];
+  reg('pb',el=>{const rows=[['Warden base tap',fmt(wTap(S.wl))],['Plus 5% of team damage',fmt(dpsN().mul(.05))],['Flame tree tap bonus',xm(RX('fRoot'))],['Heirloom damage','×'+fmt(hDmg())],['Nightfall (Order power, Dusk Ward)','×'+fmt(nfMul())],['Ember Heart','×'+fmt(hm('heart'))],['Staffs (gear)','×'+fmt(gMul('w'))],['Charms (gear)','×'+fmt(gMul('c'))],['Companion multiplier','×'+fmt(compMul())],['Team: Leader, pairs, synergies','×'+kinFx().comp.toFixed(2)],['Boss multiplier',xm(bossMul())],['Gold multiplier',xm(goldMul())],['Tap damage',fmt(tapDmg(false))],['Companion damage per second',fmt(dpsN())],['Glint crit',xm(glintMul())],['Boss timer',bossTime()+' s']];
    const v=rows.map(r=>r.join('|')).join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
   reg('stt',el=>{const s=S.st,rows=[['Best stage',S.best],['Taps',fmt(s.taps)],['Glints hit',fmt(s.glints)],['Enemies defeated',fmt(s.kills)],['Bosses defeated',fmt(s.bosses)],['Flares',fmt(s.flares)],['Golden moths',fmt(s.moths)],['Time played',Math.floor(s.time/60)+' min']];
    const v=rows.join();if(el._v!==v){el._v=v;el.innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}});
@@ -3701,7 +3723,7 @@ $('#panel').addEventListener('click',e=>{
   if(!activeForm().length){modal('<h2>Leave your team empty?</h2><p>Companions only fight while they are in your team. With an empty team you deal tap damage only.</p>',[['Keep editing','ghost',null],['Save anyway','danger',done]]);return}done();return}
  if(t.dataset.load){S.tree.a=+t.dataset.load;dirty=true;buildSkills();return}
  if(t.dataset.spnew!=null){delete S.spNew;dirty=true;return}
- if(t.dataset.tt){treeTab=t.dataset.tt;dirty=true;return}
+ if(t.dataset.tt){treeTab=t.dataset.tt;tdOpen=false;dirty=true;return}
  if(t.dataset.reset){const L=S.tree.l[S.tree.a];TREES.find(x=>x.id===t.dataset.reset).nodes.forEach(n=>delete L[n.id]);dirty=true;return}
  if(t.dataset.login!==undefined){loginModal();return}
  if(t.dataset.sty){const x=STYLES.find(y=>y.id===t.dataset.sty);if(x.id===S.style||S.best<STY_U)return;
@@ -3748,7 +3770,8 @@ $('#panel').addEventListener('click',e=>{
  if(t.dataset.gaw){gAwaken(+t.dataset.gaw);return}
  if(t.dataset.gld){S.gl.a=+t.dataset.gld;gDirty=1;dirty=true;return}
  if(t.dataset.gcr){const [id,sl]=t.dataset.gcr.split(':');gCraft(id,sl||null);return}
- if(t.dataset.sel){treeSel[NODE[t.dataset.sel].tree]=t.dataset.sel;dirty=true;return}
+ if(t.dataset.sel){treeSel[NODE[t.dataset.sel].tree]=t.dataset.sel;tdOpen=true;dirty=true;return}
+ if(t.dataset.tdx!==undefined){tdOpen=false;dirty=true;return}
  if(t.dataset.et){const e=ETREE.find(x=>x.id===t.dataset.et),l=E(e.id),c=etCost(e,l);if(l<e.max&&S.emb.gte(c)){S.emb=S.emb.sub(c);S.et[e.id]=l+1;sfx('buy');dirty=true}return}
  if(t.id==='etReset'){let back=0;ETREE.forEach(e=>{for(let l=0;l<E(e.id);l++)back+=etCost(e,l)});S.emb=S.emb.add(back);S.et={};dirty=true;toast(`Refunded ${back} Embers`);return}
  if(t.id==='rekBtn'){const e=runEmb();if(!e.gt(0))return;modal(`<h2>Rekindle?</h2><p>You will get <b>${fmt(e)} Embers</b> and restart from stage ${rekStart()}. Warden, companion and skill levels reset, but you start with Gold worth 3% of what you spent on Warden and companion levels this run, so you can buy back most of your strength right away. You start at 70% of the stage you reached. Heirlooms, skill trees, gear and companions stay.</p>`,[['Not yet','ghost',null],['Rekindle','',()=>rekindle()]]);return}
@@ -3842,7 +3865,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v67 2026-12-14';
+const GAME_V='v68 2026-12-14';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -3981,7 +4004,7 @@ function appAsk(){if(ATT||S.appAsk||S.best<25||!swReg||open||!$('#modal').hidden
 function appCard(){const st=pushSt();let ins;
  if(isApp())ins=`<p class="sub">✓ Installed as an app.</p>`;
  else if(instEv)ins=`<div class="row"><p class="sub" style="margin:0">Add Wickstorm to your home screen with its own icon.</p><button class="btn grn" id="appIns">Install</button></div>`;
- else if(!swReg)ins=`<p class="sub">Open the game at <b>rasmusbusinessmail-spec.github.io/wickstorm</b> to install it and get reminders.</p>`;
+ else if(!swReg)ins=`<p class="sub">Install from <b>rasmusbusinessmail-spec.github.io/wickstorm</b></p>`;
  else if(isIOS())ins=`<p class="sub">On iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Wickstorm from there to turn on reminders.</p>`;
  else ins=`<p class="sub">Use your browser menu: <b>Install app</b> or <b>Add to Home screen</b>.</p>`;
  let rm=`<div class="tg"><span>Reminders<small>Only when you're away, never 22:00-09:00</small></span><button class="sw" role="switch" aria-checked="${!!st.on}" id="pushT" aria-label="Reminders"></button></div>`;
