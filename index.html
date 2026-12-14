@@ -1340,6 +1340,28 @@ details.card.dk.fold>summary{color:#fff4dc}details.card.dk.fold>summary:after{co
 .card.dk .fav{color:#6b5238}.card.dk .fav.on{color:#ffb92e}
 .card.dk .hpl b{color:#fff4dc}
 #hColD .hcol{margin-top:12px}details.fold>summary .sub{margin-left:6px;margin-right:auto;font-size:13px}
+
+/* v74 Nightfall 2.0 */
+.nf2{margin-bottom:16px;padding:14px;border-radius:16px;color:#f3e2c0;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--ec) 30%,transparent),transparent 60%),linear-gradient(#2b1f3d,#160f22);border:2px solid color-mix(in srgb,var(--ec) 60%,#4a3a6a);box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 20px color-mix(in srgb,var(--ec) 25%,transparent)}
+.nf2-top{display:flex;align-items:center;gap:12px}
+.nf2-top .bs{width:92px;height:92px;flex:none;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ec) 60%,transparent))}
+.nf2-ht{flex:1;min-width:0}.nf2-ht small{font:600 12px 'Fredoka',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#c9b8ff}
+.nf2-ht h2{margin:2px 0;font:600 22px/1.1 'Fredoka',sans-serif;color:#fff}.nf2-ht span{font-size:12.5px;color:#cbbfe6}
+.nf2-tier{flex:none;text-align:center;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15)}.nf2-tier small{display:block;font-size:11px;color:#cbbfe6}.nf2-tier b{font:600 24px 'Fredoka',sans-serif;color:#ffe08a}
+.nf2-hp{position:relative;height:20px;margin-top:12px;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.nf2-hp i{display:block;height:100%;background:linear-gradient(#ff8a7a,#c8362a)}.nf2-hp span{position:absolute;inset:0;text-align:center;font:600 12px/20px 'Fredoka',sans-serif;color:#fff;text-shadow:var(--ol)}
+.nf2-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.nf2-go small{font-size:12.5px;color:#cbbfe6}
+.nf2-go .nfwk{margin:0 0 4px}.nf2-go .nfwk i:not(.on){background:#2a2040;border-color:#4a3a6a}
+.nf2-go .btn{min-width:120px;min-height:52px;font-size:20px}
+.nf2-tr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.nf2-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:#1a110a;border:2px solid #4a3220;font:600 12px 'Fredoka',sans-serif;color:#e6d3ae}
+.nf2-t b{font-size:16px;color:#fff4dc}.nf2-t span{display:flex;align-items:center;gap:2px}.nf2-t svg{width:13px;height:13px}
+.nf2-t.now{border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,207,74,.35)}.nf2-t.big{background:linear-gradient(#2b1f3d,#1a110a);border-color:#9a7ae0}
+.nf2-t .egg svg{width:18px;height:22px}
+.nf2-me{display:flex;gap:8px;justify-content:space-between}.nf2-me>div{flex:1;min-width:0;text-align:center}.nf2-me small{display:block;font-size:11.5px;color:#cbb38c}.nf2-me b{font:600 18px 'Fredoka',sans-serif;color:#ffcf4a}.nf2-me em{display:block;font-style:normal;font-size:11px;color:#8fe07f}
+.nf2-dm{color:#c9b8ff}
+.card.dk .omem{border-top:1px solid rgba(255,255,255,.08)}.card.dk .omem b{color:#fff4dc}
+.card.dk .lbl li{color:#f3e2c0;border-color:rgba(255,255,255,.08)}.card.dk .lbl .rk{color:#cbb38c}.card.dk .lbl li.lbm{background:rgba(255,207,74,.16);color:#ffe08a}
 </style>
 <script async id="sbjs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -1372,6 +1394,7 @@ details.card.dk.fold>summary{color:#fff4dc}details.card.dk.fold>summary:after{co
   <button class="hb" id="qBtn" style="left:8px" aria-label="Daily quests"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H7a2 2 0 0 1-2-2V4z" fill="#fff4d6"/><path d="M5 18a3 3 0 0 0 3 3" fill="none"/></g><g stroke="#8a5a32" stroke-width="1.6" stroke-linecap="round"><path d="M9 8h7M9 12h7M9 16h4"/></g><path d="M16 15l1.5 1.5L21 13" stroke="#4fae44" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Quests<i class="badge" id="qDot" hidden></i></button>
   <button class="hb" id="lbBtn" style="left:8px;top:74px" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcf4a"/><path d="M7 5H3.5c0 3 1.5 5 4 5M17 5h3.5c0 3-1.5 5-4 5" fill="none"/><path d="M10 13h4l.6 4h-5.2z" fill="#e0a020"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a5672f"/></g><path d="M10 5.5l1 2" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round"/></svg>Ranks</button>
   <button class="hb" id="ordBtn" style="left:8px;top:138px" aria-label="Order"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M5 2.5v19" fill="none" stroke-width="2"/><path d="M6 3.5h13l-3 5 3 5H6z" fill="#e0503f"/></g><circle cx="11" cy="8.5" r="2.2" fill="#ffcf4a" stroke="#3a2414" stroke-width="1"/></svg>Order</button>
+  <button class="hb" id="nfBtn" aria-label="Nightfall"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M15.5 3a8.5 8.5 0 1 0 5.5 14.5A7 7 0 0 1 15.5 3z" fill="#b9a6ff"/></g><circle cx="9" cy="10" r="1.2" fill="#3a2414"/><circle cx="12.5" cy="15" r="1" fill="#3a2414"/></svg>Nightfall<i class="badge" id="nfDot" hidden></i></button>
   <button class="hb" id="mBtn" style="right:8px" aria-label="Mailbox"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff4d6"/><path d="M2.5 6.5L12 13l9.5-6.5" fill="none"/></g><circle cx="12" cy="13" r="2.6" fill="#e0503f" stroke="#3a2414" stroke-width="1"/></svg>Mail<i class="badge" id="mDot" hidden></i></button>
   <button class="hb" id="qmSet" aria-label="Settings"><svg viewBox="0 0 24 24"><g stroke="#3a2414" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l2 2.6 3.2-.6.8 3.2 3 1.3-1.3 3 1.3 3-3 1.3-.8 3.2-3.2-.6-2 2.6-2-2.6-3.2.6-.8-3.2-3-1.3 1.3-3-1.3-3 3-1.3.8-3.2 3.2.6z" fill="#cfd6e0"/><circle cx="12" cy="12" r="3.6" fill="#6b7a90"/></g></svg>Settings</button>
   </div>
@@ -3279,7 +3302,7 @@ function gateUI(){if(ATT)return;
  const nw=(sel,id)=>{const e=$(sel);if(e)e.classList.toggle('nw',S.unl[id]===1)};nw('#qBtn','quest');nw('#lbBtn','ranks');nw('#ordBtn','order');nw('#sBtn','season');nw('#meBtn','ledger');
  const k=S.best+'|'+JSON.stringify(S.unl)+UL('tree')+(S.gems>0);if(gateK===k)return;gateK=k;
  const sh=(sel,on)=>document.querySelectorAll(sel).forEach(e=>e.classList.toggle('ulk',!on));
- sh('#qBtn,#mBtn',UL('quest'));sh('#curG',UL('quest')||S.gems>0);sh('#cBtn',UL('chest'));sh('#lbBtn',UL('ranks'));sh('#sBtn',UL('season'));sh('#ordBtn',UL('order'));
+ sh('#qBtn,#mBtn',UL('quest'));sh('#curG',UL('quest')||S.gems>0);sh('#cBtn',UL('chest'));sh('#lbBtn',UL('ranks'));sh('#sBtn',UL('season'));sh('#ordBtn',UL('order'));sh('#nfBtn',UL('order'));
  sh('.mana.oil',UL('spell'));sh('.mana:not(.oil),#flareBtn',UL('flare'));sh('#autoBtn',UL('tree'));sh('#curE,#srGlow',UL('rek'));
  let y=8;for(const id of['qBtn','lbBtn','ordBtn','cBtn']){const b=$('#'+id);if(!b.classList.contains('ulk')){b.style.top=y+'px';y+=56}}
  buildTabs();resize()}
@@ -3299,6 +3322,7 @@ $('#meBtn').onclick=()=>{const t=UL('ledger')?'ledger':'warden';open=!(open&&tab
 $('#qBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='q');tab='quest';qView='q';dirty=true;buildTabs()};
 $('#cBtn').onclick=()=>{audioInit();chestOpen()};
 $('#ordBtn').onclick=()=>{open=!(open&&tab==='ord');tab='ord';dirty=true;buildTabs();if(open)ordLoad()};
+$('#nfBtn').onclick=()=>{ORD.cv='nf';ORD.v='nf';open=true;tab='ord';dirty=true;buildTabs();ordLoad();nfSync()};
 $('#lbBtn').onclick=()=>{open=!(open&&tab==='lb');tab='lb';dirty=true;buildTabs();if(open)lbLoad()};
 $('#sBtn').onclick=()=>{szJump=true;open=!(open&&tab==='season');tab='season';dirty=true;buildTabs()};
 $('#mBtn').onclick=()=>{open=!(open&&tab==='quest'&&qView==='m');tab='quest';qView='m';dirty=true;buildTabs()};
@@ -3969,7 +3993,7 @@ function rekindle(force){
  for(const k in SK)SK[k]=0;for(const k of['fury','after','gh','rain','storm','frenzy','still','spot','mom','twin'])B[k]=0;S.troph=0;
  en=null;respawn=.3;rings.push({x:lantern().x,y:lantern().y,r:10,life:1.2,c:'#ff7a3d'});toast(e.gt(0)?`Rekindled! +${fmt(e)} Embers`:'Rekindled!');save();dirty=true;
 }
-const GAME_V='v73 2026-12-14';
+const GAME_V='v74 2026-12-14';
 const FBK=[['bug','Report a bug'],['feature','Feature idea'],['optimize','Improvement']];
 const FBH={bug:'What happened, and what did you expect? The more detail, the easier it is to fix.',feature:'What would you like to see in the game?',optimize:'What feels slow, confusing or annoying, and how could it be better?'};
 let fbBusy=false;
@@ -4014,7 +4038,7 @@ function tick(){
  const gearDot=S.inv.some(p=>p.nw&&!p.sn);dots.gear=gearDot;dots.shop=UL('chest')&&chestLeft()<=0;
  gateUI();lgTick();if(ssOn())ssCheck();{const d=$('#sDot'),n=ssOn()?ssClaimable().length+ssQReady():0;d.hidden=!n||(open&&tab==='season');setText(d,String(n))}{const m=Math.floor(S.wl/25);if(m<wlMs)wlMs=m;else if(m>wlMs){wlMs=m;if(S.wl<=250&&!ATT){const y=gY()-90*K;addFloat(wardX(),y,'Tap damage ×2.5!','#ffcf4a',26);rings.push({x:wardX(),y:y+30*K,r:20*K,life:.8,c:'#ffcf4a'});shake=Math.max(shake,.18);sfx('flare')}}}S.st.wlMax=Math.max(S.st.wlMax||1,S.wl);{let m=0;for(const k in S.sl)if(S.sl[k]>m)m=S.sl[k];if(m>(S.st.slMax||0))S.st.slMax=m}{const r=mRank();if(S.st.mr==null)S.st.mr=r;if(r>S.st.mr){S.st.mr=r;toast(`Tap Mastery rank ${r}! +4% tap damage`)}}
  {const cb=$('#cBtn'),cl=chestLeft();cb.classList.toggle('ready',cl<=0);setText($('#cT'),cl<=0?'Open!':`${Math.floor(cl/36e5)}:${String(Math.floor(cl/6e4)%60).padStart(2,'0')}`)}
- {const qd=$('#qDot'),md=$('#mDot'),qr=UL('quest')?qReady()+wReady()+(loginReady()?1:0):0,ml=UL('quest')?S.mail.length:0;qd.hidden=!qr;setText(qd,String(qr));md.hidden=!ml;setText(md,String(ml));const n=qr+ml,dd=$('#menuDot');dd.hidden=!n;setText(dd,String(n));$('#menuBtn').classList.toggle('nw',!!$('#qm .hb.nw'))}
+ {const qd=$('#qDot'),md=$('#mDot'),qr=UL('quest')?qReady()+wReady()+(loginReady()?1:0):0,ml=UL('quest')?S.mail.length:0;qd.hidden=!qr;setText(qd,String(qr));md.hidden=!ml;setText(md,String(ml));const wk=CLD.u&&UL('order')?nfWk():0,nd=$('#nfDot');nd.hidden=!wk;setText(nd,String(wk));const n=qr+ml+(NF.s&&wk>=NF.s.cap?1:0),dd=$('#menuDot');dd.hidden=!n;setText(dd,String(n));$('#menuBtn').classList.toggle('nw',!!$('#qm .hb.nw'))}
  const cnt={shop:'!',gear:'!',warden:'!',comp:String(nestReady()+pondReady()),tree:String(ptsFree()),rek:'!'};
  for(const k in dots){const d=document.getElementById('dot-'+k);if(d){d.hidden=!dots[k]||(open&&tab===k);setText(d,cnt[k])}}
  for(const f of UP)f();
@@ -4064,7 +4088,7 @@ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platfo
 const pushOK=()=>!!swReg&&'PushManager' in window&&'Notification' in window;
 const PUSHK='ws-push';// per device, not in the save: {id, token, on, sub, k:{kind:false to mute}}
 const pushSt=()=>{try{return JSON.parse(localStorage.getItem(PUSHK))||{}}catch(e){return{}}},pushSave=o=>{try{localStorage.setItem(PUSHK,JSON.stringify(o))}catch(e){}};
-const PUSHT=[['egg','Eggs ready to hatch'],['chest','Free chest ready'],['daily','Daily reward waiting'],['idle','Idle Gold is full'],['pond','A fish is biting'],['exp','Expedition is back'],['miss','A nudge after 2 days away']];
+const PUSHT=[['egg','Eggs ready to hatch'],['chest','Free chest ready'],['daily','Daily reward waiting'],['idle','Idle Gold is full'],['pond','A fish is biting'],['exp','Expedition is back'],['nf','Nightfall Wicks are full'],['miss','A nudge after 2 days away']];
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushOn(){
  if(!pushOK()){toast(isIOS()&&!isApp()?'On iPhone, add Wickstorm to your Home Screen first, then open it from there':'Reminders work on the game\'s own site in Chrome, Edge, Firefox or Safari');return}
@@ -4098,6 +4122,7 @@ function pushQueue(){const st=pushSt(),k=st.k||{},q=[],now=Date.now();
  if(S.best>=10)add('idle',now+(8+hv('quilt')+R('gHours'))*36e5,'Your Gold pouch is full','Your companions earned all the idle Gold they can hold. Come spend it!');
  if(UL('pond')){const e=ends(rods());if(e.length)add('pond',Math.min(...e),'A fish is biting!','Something is tugging on your line at the Pond.')}
  if(UL('exp')){const e=ends(Object.values(S.exp||{}));if(e.length)add('exp',Math.min(...e),'Your expedition is back','Your companions are home with loot to collect.')}
+ if(NF.s&&CLD.u){const s=NF.s;if(s.wicks<s.cap)add('nf',new Date(s.wick_at).getTime()+(s.cap-s.wicks)*288e5,'Your Wicks are full',`${nfBoss().n} is waiting. Spend your Wicks on the Nightfall boss!`)}
  add('miss',now+48*36e5,'The lantern is flickering','Your companions miss you. Come back and keep the light burning!');
  return q}
 // one-time invite after the first Rekindle stage, when nothing else is on screen
@@ -4162,6 +4187,10 @@ async function enterOnline(u){CLD.u=u;await sbName();
 const NFB=[{n:'Gloamwyrm',el:'Shade',e:'shade',k:{wings:1,horns:1},lb:5},{n:'The Ashen Maw',el:'Flame',e:'flame',k:{spikes:1,wide:1},lb:6},{n:'Rimeheart',el:'Frost',e:'frost',k:{horns:1,spikes:1},lb:4},{n:'Thundercrown',el:'Storm',e:'storm',k:{wings:1,ears:1},lb:3}];
 const NFS=[{id:'sharp',n:'Sharp Wick',d:L=>`Nightfall damage +${25*L}% (next +${25*(L+1)}%)`,c:L=>Math.ceil(60*Math.pow(1.4,L))},{id:'ward',n:'Dusk Ward',d:L=>`All damage in the main game +${5*L}% (next +${5*(L+1)}%). Yours to keep.`,c:L=>Math.ceil(100*Math.pow(1.5,L))},{id:'deep',n:'Deep Wick',d:L=>`Store up to ${6+L} Wicks`,c:L=>Math.ceil(400*Math.pow(2,L)),max:3},{id:'glass',n:'200 Starglass',d:()=>'Delivered right away',c:()=>120},{id:'egg',n:'Glowing Egg',d:()=>'Delivered right away',c:()=>200}];
 const NF={s:null,err:'',t:0,busy:0};
+// Wicks refill 1 per 8 h on the server; estimate locally between syncs
+const NFDM='<svg viewBox="0 0 24 24"><path d="M15.5 3a8.5 8.5 0 1 0 5.5 14.5A7 7 0 0 1 15.5 3z" fill="#b9a6ff" stroke="#3a2414" stroke-width="1.6"/></svg>';
+const nfWk=()=>{const s=NF.s;if(!s)return 0;return Math.min(s.cap,s.wicks+Math.max(0,Math.floor((Date.now()-new Date(s.wick_at))/288e5)))};
+setInterval(()=>{if(CLD.u&&UL('order')&&!document.hidden&&Date.now()-NF.t>6e5)nfSync()},6e4);
 const nfBoss=()=>NFB[(parseInt(((NF.s&&NF.s.week)||'0-0').split('-')[1])||0)%4];
 // Nightfall boss in the battle style: night-tinted battle background, element aura, armour plates, then the normal enemy drawing
 const nfE=b=>({boss:true,el:b.e,k:b.k,seed:1.3,lobes:b.lb,flash:0,sq:0,born:-99,kb:0});
@@ -4180,15 +4209,17 @@ async function nfSync(){if(!CLD.u||!sbGet())return;try{const s=await ordRpc('nf_
   if(s.gems||s.eggs){const c=await ordRpc('nf_claim',{});if(c.gems){S.gems+=c.gems;toast(`Nightfall: +${c.gems} Starglass`)}if(c.eggs){eggs().glow+=c.eggs;toast(`Nightfall: +${c.eggs} Glowing Egg${c.eggs>1?'s':''}`)}save()}
  }catch(e){NF.err=e.message}dirty=true}
 async function nfBuy(id){if(NF.busy)return;NF.busy=1;try{await ordRpc('nf_buy',{p_item:id});sfx('buy');toast('Bought!');await nfSync()}catch(e){toast(e.message)}NF.busy=0}
-function nfView(){const s=NF.s;if(NF.err)return`<div class="card"><p>${esc(NF.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;if(!s)return`<div class="card"><p class="sub">Loading Nightfall…</p></div>`;
- const b=nfBoss(),now=Date.now(),wkEnd=(()=>{const d=new Date();const day=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day+7)})(),left=wkEnd-now;
- const nextW=s.wicks>=s.cap?'':` · next in ${Math.max(0,Math.ceil((new Date(s.wick_at).getTime()+288e5-now)/36e5))} h`;
- let h=`<div class="card nfboss">${nfImg(b)}<div class="oi" style="flex:1;min-width:0"><h3>${b.n}</h3><p class="sub" style="margin:0">${b.el} · Tier ${s.tier} · ends in ${Math.floor(left/864e5)} d ${Math.floor(left/36e5)%24} h</p><div class="nfhp"><i style="width:${(100*Math.max(0,1-s.dmg/s.hp)).toFixed(1)}%"></i><span>${fmt(Math.max(0,s.hp-s.dmg))} / ${fmt(s.hp)}</span></div></div></div>`;
- h+=`<div class="card"><div class="row"><div><h3>Wicks ${s.wicks}/${s.cap}</h3><div class="nfwk">${Array.from({length:s.cap},(_,i)=>`<i class="${i<s.wicks?'on':''}"></i>`).join('')}</div><p class="sub" style="margin:0">One Wick per fight · 3 a day${nextW}</p></div><button class="btn grn" id="nfGo" ${s.wicks<1?'disabled':''}>Fight!</button></div>${hw('Nightfall',`Every week a new Nightfall boss rises. Each fight costs 1 Wick and lasts 30 seconds: tap the boss as fast as you can. Break its armour first (grey), then hit the glowing weak spot for ×3 damage.<br><br>Your Wicks are your own, so switching Order doesn't give you more fights. Every fight gives Duskmarks. Every tier your ${s.solo?'solo boss':'Order'} clears gives everyone who fought this week 30 Duskmarks and 50 Starglass${s.solo?' (half when solo)':''}.${s.solo?'':' It also raises the Order level: +10% all damage (multiplying) for every member, up to 5 levels a week. You only have Order power while you are in that Order.'}`)}</div>`;
- h+=s.solo?`<div class="card"><h3>Solo Nightfall</h3><p>You're not in an Order, so you fight your own boss for half the rewards. Join an Order to share a boss and earn Order power.</p></div>`
-  :`<div class="card"><h3>Order power · level ${s.olv}</h3><p>All members deal <b>×${fmt(Math.pow(1.1,s.olv))}</b> damage while in this Order.</p><p class="sub">This week: +${s.ogain} of 5 levels</p></div>`;
- if(s.top.length)h+=`<div class="card"><h3>Top damage this week</h3><ol class="lbl">${s.top.map((t,i)=>`<li class="${t.name===CLD.name?'lbm':''}"><span class="rk">${i+1}</span><span class="lbn">${esc(t.name)}</span><span class="sg">${fmt(t.dmg)}</span></li>`).join('')}</ol></div>`;
- h+=`<div class="card nfshop"><div class="row"><h3>Dusk shop</h3><b>${fmt(s.marks)} Duskmarks</b></div>${NFS.map(x=>{const L=(s.shop&&s.shop[x.id])||0,c=x.c(L),mx=x.max&&L>=x.max;return`<div class="omem"><div style="flex:1;min-width:0"><b>${x.n}${x.max||x.id==='sharp'||x.id==='ward'?` <span class="sub">Lv ${L}</span>`:''}</b><p class="sub" style="margin:0;white-space:normal">${x.d(L)}</p></div><button class="btn ${s.marks>=c&&!mx?'grn':'ghost'}" data-nfb="${x.id}" ${s.marks<c||mx?'disabled':''}>${mx?'Max':fmt(c)}</button></div>`}).join('')}</div>`;
+function nfView(){const s=NF.s;if(NF.err)return`<div class="card dk"><p>${esc(NF.err)}</p><button class="btn ghost" id="ordR">Try again</button></div>`;if(!s)return`<div class="card dk"><p class="sub">Loading Nightfall…</p></div>`;
+ const b=nfBoss(),now=Date.now(),wkEnd=(()=>{const d=new Date();const day=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day+7)})(),left=wkEnd-now,wk=nfWk();
+ const nextW=wk>=s.cap?'Full':`+1 in ${Math.max(1,Math.ceil((new Date(s.wick_at).getTime()+288e5*(wk-s.wicks+1)-now)/36e5))} h`,hp=+s.hp,dm=+s.dmg,half=s.solo;
+ let h=`<div class="nf2" style="--ec:${ELC[b.e]}"><div class="nf2-top">${nfImg(b)}<div class="nf2-ht"><small>Nightfall · ${b.el}</small><h2>${b.n}</h2><span>${Math.floor(left/864e5)} d ${Math.floor(left/36e5)%24} h left</span></div><div class="nf2-tier"><small>Tier</small><b>${s.tier}</b></div></div>
+  <div class="nf2-hp"><i style="width:${(100*Math.max(0,1-dm/hp)).toFixed(1)}%"></i><span>${fmt(Math.max(0,hp-dm))} / ${fmt(hp)} HP</span></div>
+  <div class="nf2-go"><div><div class="nfwk">${Array.from({length:s.cap},(_,i)=>`<i class="${i<wk?'on':''}"></i>`).join('')}</div><small>${wk}/${s.cap} Wicks · ${nextW}</small></div><button class="btn grn" id="nfGo" ${wk<1?'disabled':''}>Fight!</button></div></div>`;
+ h+=`<div class="card dk"><div class="row"><h3>Tier rewards ${hw('Nightfall',`A new Nightfall boss rises every Monday. Each fight costs 1 Wick (3 a day) and lasts 30 seconds: break the grey armour, then hit the glowing weak spot for ×3.<br><br>Every tier your ${half?'solo boss':'Order'} clears gives everyone who fought this week ${half?30:60} Starglass and ${half?20:40} Duskmarks, and every 5th tier a Glowing Egg. Each fight gives ${half?10:20} Duskmarks.${half?' Solo bosses pay half; join an Order to share one.':' Cleared tiers also raise the Order level: ×1.1 all damage for every member, up to 5 levels a week, while you stay in the Order.'}`)}</h3><span class="sub">${half?'Solo · half rewards':`${s.members} fighting`}</span></div>
+  <div class="nf2-tr">${[0,1,2,3,4].map(k=>{const t=s.tier+k;return`<div class="nf2-t ${k?'':'now'} ${t%5?'':'big'}"><b>${t}</b><span>${GEMI}${half?30:60}</span><span>${NFDM}${half?20:40}</span>${t%5?'':`<span class="egg">${eggSvg(EGI.glow)}</span>`}</div>`}).join('')}</div></div>`;
+ h+=`<div class="card dk nf2-me"><div><small>Your damage</small><b>${fmt(+s.mine||0)}</b></div><div><small>Best fight</small><b>${fmt(+s.pb||0)}</b></div>${half?'':`<div><small>Order power</small><b>Lv ${s.olv}</b><em>+${s.ogain}/5 this week</em></div>`}</div>`;
+ if(s.top.length)h+=`<div class="card dk"><h3>Top damage this week</h3><ol class="lbl">${s.top.map((t,i)=>`<li class="${t.name===CLD.name?'lbm':''}"><span class="rk">${i+1}</span><span class="lbn">${esc(t.name)}</span><span class="sg">${fmt(+t.dmg)}</span></li>`).join('')}</ol></div>`;
+ h+=`<div class="card dk nfshop"><div class="row"><h3>Dusk shop</h3><b class="nf2-dm">${fmt(s.marks)} Duskmarks</b></div>${NFS.map(x=>{const L=(s.shop&&s.shop[x.id])||0,c=x.c(L),mx=x.max&&L>=x.max;return`<div class="omem"><div style="flex:1;min-width:0"><b>${x.n}${x.max||x.id==='sharp'||x.id==='ward'?` <span class="sub">Lv ${L}</span>`:''}</b><p class="sub" style="margin:0;white-space:normal">${x.d(L)}</p></div><button class="btn ${s.marks>=c&&!mx?'grn':'ghost'}" data-nfb="${x.id}" ${s.marks<c||mx?'disabled':''}>${mx?'Max':fmt(c)}</button></div>`}).join('')}</div>`;
  return h}
 async function nfFight(){if(NF.busy||!NF.s)return;NF.busy=1;let id;try{id=await ordRpc('nf_start',{})}catch(e){toast(e.message);NF.busy=0;return}
  const b=nfBoss(),E=nfE(b),D=NF.s.d,ARM=40;let dmg=0,arm=ARM,t=30,last=0,wk=null,wkT=1.2,ended=false,t0=performance.now();
@@ -4200,7 +4231,7 @@ async function nfFight(){if(NF.busy||!NF.s)return;NF.busy=1;let id;try{id=await 
   const d=D*(arm>0?.4:1)*(w?3:1);dmg+=d;if(arm>0){arm=Math.max(0,arm-(w?3:1));if(!arm){x.querySelector('#nfAL').textContent='Armour broken!';sfx('crit')}}E.flash=.15;E.kb=w?1:.5;
   fl(px,py,(w?'WEAK! ':'')+fmt(d),w);if(w&&wk){wk.remove();wk=null}sfx('hit');setText(x.querySelector('#nfD'),fmt(dmg));x.querySelector('#nfA').style.width=(100*arm/ARM)+'%'});
  const end=async()=>{if(ended)return;ended=true;try{const r=await ordRpc('nf_finish',{p_id:id,p_dmg:Math.round(dmg)});x.remove();
-   modal(`<h2>${r.cleared?'Tier cleared!':'Fight over'}</h2><p>You dealt <b>${fmt(r.dmg)}</b> damage.</p><p>+${r.marks} Duskmarks${r.cleared?` and Starglass for everyone who fought this week`:''}.</p>`,[['Nice','grn',null]])}catch(e){x.remove();toast(e.message)}NF.busy=0;nfSync()};
+   modal(`<h2>${r.cleared?(r.cleared>1?`${r.cleared} tiers cleared!`:'Tier cleared!'):'Fight over'}</h2><p>You dealt <b>${fmt(+r.dmg)}</b> damage.</p><p>+${r.marks} Duskmarks${r.cleared?`, plus ${r.cleared*(NF.s&&NF.s.solo?30:60)} Starglass${r.eggs?` and ${r.eggs} Glowing Egg${r.eggs>1?'s':''}`:''} for everyone who fought this week`:''}.</p>${r.cleared&&r.tier?`<p class="sub">Tier ${r.tier} is up next.</p>`:''}`,[['Nice','grn',null]])}catch(e){x.remove();toast(e.message)}NF.busy=0;nfSync()};
  x.querySelector('#nfQ').onclick=end;
  const cv=A.querySelector('canvas'),cg=cv.getContext('2d');const loop=n=>{if(ended)return;t=Math.max(0,30-(n-t0)/1000);{const dp=Math.min(2,devicePixelRatio||1),cw=cv.clientWidth,ch=cv.clientHeight;if(cv.width!==Math.round(cw*dp)||cv.height!==Math.round(ch*dp)){cv.width=Math.round(cw*dp);cv.height=Math.round(ch*dp)}cg.setTransform(dp,0,0,dp,0,0);E.flash=Math.max(0,E.flash-.016);E.kb=Math.max(0,E.kb-.08);nfDraw(cg,cw,ch,b,E,arm/ARM,true)}setText(x.querySelector('#nfT'),t.toFixed(1));if(wk){wkT-=.016;if(wkT<=0){wk.remove();wk=null}}else if(Math.random()<.02)weak();if(t<=0){end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 const OCOST=0,OEM=['flame','sun','paw','sword','shield','star6','moth','coin','crit','drop'],OCOL=['#e0503f','#f0a325','#5fae5a','#3d8fd9','#8a5ad9','#d95a9a','#4fb8b0','#8a6a4a'];
