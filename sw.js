@@ -1,6 +1,8 @@
 // Wickstorm service worker: lets the game install as an app, open offline, and show reminders.
 const C='ws-v1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./icon-192.png'])).then(()=>self.skipWaiting()))});
+// install: cache the page plus every css/js file it links (read from index.html, so the list never goes stale)
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{const r=await fetch('./',{cache:'no-cache'});const t=await r.clone().text();await c.put('./',r);
+ const fs=[...t.matchAll(/(?:src|href)="((?:js|css)\/[^"]+)"/g)].map(m=>'./'+m[1]);await c.addAll(['./manifest.webmanifest','./icon-192.png',...fs])}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // network first, so every update is live at once; the cached copy is only used offline
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

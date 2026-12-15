@@ -1,0 +1,13 @@
+// Wickstorm: CHANGELOG (newest first; every update adds an entry, sent to players as a Mail letter by clMail).
+// Changelog: newest first. Every update adds an entry here; players get it as a letter in Mail (clMail).
+const CHANGELOG=[
+ {v:'v77',d:'2026-12-15',t:'Under the hood',i:['The game is now split into smaller pieces behind the scenes, so we can build and test new features faster.','Nothing changes in how you play, and your save is safe.']},
+ {v:'v76',d:'2026-12-14',t:'Update notes in your Mail',i:['Every update now sends a letter like this one, so you always know what changed.','All past notes are in Menu > What\'s new.']},
+ {v:'v75',d:'2026-12-14',t:'Nightfall Relics',i:['4 Relics, one for each Nightfall boss: Gloam (spell damage), Ashen (tap damage), Rime (companion damage) and Thunder (boss damage).','Fights and cleared tiers drop shards for that week\'s Relic. The Dusk shop sells shards for any Relic.','Each level gives ×1.25 and every 10th level doubles it. Relics stay through Rekindle.']},
+ {v:'v74',d:'2026-12-14',t:'Nightfall 2.0',i:['Tiers now fit your Order\'s size, so they can really be cleared.','Each cleared tier gives everyone who fought 60 Starglass and 40 Duskmarks, plus a Glowing Egg every 5th tier.','Nightfall has its own tile in the menu, showing how many Wicks you have, and the app reminds you when your Wicks are full.','A new Nightfall screen with a tier reward track.']},
+ {v:'v73',d:'2026-12-14',t:'A fresh look for every tab',i:['Hero: skills are on top, with clear damage numbers and one buy button each.','Team, Gear and Rekindle got the dark premium style and simpler layouts.','Gear now has 2 tabs, Equip and Sets, and you craft straight from each set.','Less text everywhere: tap the (i) buttons for help.']},
+ {v:'v67',d:'2026-12-14',t:'Battle screen for phones',i:['Smaller characters and a cleaner HP bar.','Quests, Ranks, Order, Mail and Settings are in the new menu at the top right.','Fight boss is a red button, and the free chest is in the Shop.']},
+ {v:'v66',d:'2026-12-14',t:'Install Wickstorm as an app',i:['Add Wickstorm to your Home Screen and get reminders for eggs, chests, the pond and more.','Choose which reminders you want in Menu > App & reminders.']}];
+const CLV=CHANGELOG[0].v,clN=v=>parseInt(String(v).slice(1))||0;
+// letters for every update newer than the last one this save has seen (at most 3)
+function clMail(o){const last=o.clv?clN(o.clv):(o.best>1?clN(CLV)-1:clN(CLV));CHANGELOG.filter(c=>clN(c.v)>last).slice(0,3).reverse().forEach(c=>S.mail.push({id:'cl-'+c.v,t:`What's new · ${c.v}`,txt:c.t,g:0,w:0,cl:c.i}));if(S.mail.length>40)S.mail.splice(0,S.mail.length-40);S.clv=CLV}
